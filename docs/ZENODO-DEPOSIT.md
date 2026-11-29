@@ -313,7 +313,7 @@ identifier was read from Zenodo's API.
 ## Files in this package
 
 - `.zenodo.json` — metadata for the GitHub-release integration.
-- `zenodo/software-v0.16.0.json` — the software record's metadata.
+- `zenodo/software-v0.16.0.json` — the software record's **manual-fallback** metadata, used only if the record is created through Zenodo's form. The normal path mints it from the GitHub release, which applies root `.zenodo.json`; see `docs/RELEASE-RUNBOOK.md`.
 - `zenodo/paper-01-preprint.json` — Paper 01's record metadata.
 - `zenodo/paper-02-preprint.json` — Paper 02's record metadata.
 - `benchmarks/zenodo_metadata.py` — validates every metadata file against

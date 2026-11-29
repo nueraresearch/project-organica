@@ -80,10 +80,33 @@ git tag -a v0.16.0 -m "Project Organica v0.16.0 — the deposit snapshot"
 git push origin v0.16.0
 gh release create v0.16.0 \
   --title "Project Organica v0.16.0" \
-  --notes-file .scratch/release-notes-0.16.0.md
+  --notes "$(cat <<'NOTES'
+v0.16.0 -- the deposit snapshot.
+
+The engine and its preregistered evidence record, archived from this commit.
+Zenodo mints a version DOI for this release and a concept DOI for all versions:
+cite the concept DOI for the project, a version DOI for this tree.
+
+The manuscripts under papers/ are licensed CC-BY-4.0 (papers/LICENSE); the
+engine and campaign tooling are Apache-2.0 (LICENSE).
+
+The cited-artifact check, the engine pin and the deposit schema validation all
+passed at the tagged commit (see the preconditions above).
+NOTES
+)"
 ```
 
+**The notes are inline and nothing else is needed.** The previous draft pointed
+`--notes-file` at a path under `.scratch/`, which is gitignored and absent on a
+fresh checkout, so the command would have failed at the one moment it matters.
+If you keep a notes file anyway, `--notes-file <path>` replaces `--notes` and
+the rest of the command is unchanged.
+
 **A tag alone mints nothing.** The trigger is the release object.
+
+**Which metadata is used:** root `.zenodo.json`, never
+`zenodo/software-v0.16.0.json`. The latter is the manual fallback for creating
+the record through Zenodo's form, and its notes say so.
 
 **What the mint produces:** Zenodo downloads the repository at the tag as a ZIP,
 applies root `.zenodo.json`, takes `version` from the tag, and publishes a record
