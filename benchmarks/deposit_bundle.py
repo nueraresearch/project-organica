@@ -18,15 +18,16 @@ The reproduction bundle is the reviewer's entry point rather than a fourth
 Zenodo record: it answers "which state was this built from, on what, and how
 do I rebuild it?" without asking anyone to trust a version string.
 
-The software record is archived from the **``v0.12.0`` tag**.  It used to be
-built from the ``v0.10.0`` tag, and that stopped being correct when Paper 01
-gained §4.10: the capacity-1,000 result cites
-``docs/functional_structure_confirmatory.json`` and
-``docs/FUNCTIONAL-STRUCTURE-PREREGISTRATION.md``, both committed after that
-tag, so a v0.10.0 tree cannot carry the evidence its own manuscript cites.
-The ``v0.12.0`` tag is cut at the release-identity commit, so ``SOFTWARE_REF``
-defaults to it and the manifest records the resolved commit SHA as well.
-Nothing here publishes anything.
+The software record is archived from a **resolved commit**, not a tag.  It has
+moved twice for the same reason: the tree has to carry every artifact its own
+manuscripts cite.  The ``v0.10.0`` tag could not carry Paper 01 §4.10's two
+artifacts, and no tag through ``v0.12.0`` carries
+``docs/self_sourced_reference.json``, which Paper 02's reference-rate
+paragraph cites.  ``SOFTWARE_REF`` names the commit at version ``0.16.0`` and
+the manifest records both the ref and its resolved commit SHA
+(``software_commit``); ``software_tag_cut`` is False because no tag is cut --
+tagging is a release act, not a packaging one.  Nothing here publishes
+anything.
 
 The file list is written to ``docs/ZENODO-DEPOSIT.md``'s sibling
 ``.scratch/deposit/MANIFEST.json`` rather than into the metadata JSON, because
@@ -34,8 +35,8 @@ Zenodo's published record schema sets ``additionalProperties: false`` and has
 no ``files`` field: the files are uploaded through the form, and the list
 travels with the record as a document.
 
-    python benchmarks/deposit_bundle.py            # build all three
-    python benchmarks/deposit_bundle.py --check    # check only, build nothing
+    python -m benchmarks.deposit_bundle            # build all three
+    python -m benchmarks.deposit_bundle --check    # check only, build nothing
 
 Everything lands under ``.scratch/deposit/``, which is disposable and
 gitignored.
@@ -60,9 +61,10 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / ".scratch" / "deposit"
 
 #: The version the software record carries, and the ref it is archived from.
-#: ``v0.12.0`` is the deposit version and the latest cut tag, so the archive
-#: is taken from it and the resolved commit SHA is recorded in the manifest.
-SOFTWARE_VERSION = "0.12.0"
+#: ``0.16.0`` is the package version.  ``SOFTWARE_REF`` names the tree the
+#: archive is taken from -- a resolved commit, not a tag -- and the manifest
+#: records its resolved commit SHA and ``software_tag_cut: False``.
+SOFTWARE_VERSION = "0.16.0"
 SOFTWARE_REF = os.environ.get("ORGANICA_SOFTWARE_REF", "v0.12.0")
 
 #: The three records, and the metadata file each one's manifest describes.

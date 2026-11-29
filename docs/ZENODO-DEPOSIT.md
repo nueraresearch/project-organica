@@ -27,17 +27,24 @@ arXiv route can still be taken later without redoing the metadata.
 
 | Record | Type | Version | Metadata file |
 |---|---|---|---|
-| The developmental-structure engine and its preregistered evidence record | software | **v0.12.0** | `zenodo/software-v0.12.0.json` |
+| The developmental-structure engine and its preregistered evidence record | software | **v0.16.0** (untagged; identified by commit) | `zenodo/software-v0.16.0.json` |
 | Paper 01 — Developmental structure formation | publication (preprint) | 1.0.0 | `zenodo/paper-01-preprint.json` |
 | Paper 02 — Persistent structural provenance | publication (preprint) | 1.0.0 | `zenodo/paper-02-preprint.json` |
 
-**The software record carries v0.12.0, archived from its tag.** It carried v0.10.0 until
-2026-11-02, and that stopped being correct when Paper 01 gained §4.10: the capacity-1,000
-result cites `docs/functional_structure_confirmatory.json` and
-`docs/FUNCTIONAL-STRUCTURE-PREREGISTRATION.md`, both committed **after** the v0.10.0 tag, so a
-v0.10.0 tree cannot carry the evidence its own manuscript cites — `python
-benchmarks/deposit_bundle.py --check` fails on a missing artifact. The `v0.12.0` tag is now cut, so the archive is taken from it, and the manifest records the
-resolved commit SHA (`software_commit`).
+**The software record carries v0.16.0, archived from a resolved commit and carrying no tag.**
+It carried v0.10.0 until 2026-11-02 and v0.12.0 from 2026-11-06, each time for the same
+reason: the archived tree has to carry the evidence its own manuscripts cite. **The same check
+moved it again on 2026-11-29.** Paper 02's reference-rate paragraph cites
+`docs/self_sourced_reference.json` — the 0.0 % per-claim reference, re-derived on 2026-11-23
+from the audit-trace probe's 0.16.0 arms — and that file is absent from **every** tag cut
+before it: `v0.6.0` through `v0.12.0`, and `audit-trace-v1`. A `v0.12.0` tree therefore cannot
+carry Paper 02 as it now stands, and `python -m benchmarks.deposit_bundle --check` reported
+**41 cited, 1 missing**. The record is now archived from the resolved commit at version
+**0.16.0** — the version `pyproject.toml`, `organica/__init__.py` and `CITATION.cff` already
+declare, and whose changelog heading still reads *(unreleased)*. **No tag is cut for 0.16.0:**
+tagging is the owner's release act, so the commit SHA (`software_commit` in the manifest) is
+the identifier, which is the pattern the 0.11.0 archive used. The check now reports **0**
+missing.
 
 **The engine is not frozen in this tree, and the record now says so.** The `v0.9.0` tag
 remains the archival reference for the frozen Organica 1 engine and does not move, but the
@@ -67,7 +74,7 @@ creator, license and community as the software record.
 | Creators | Beebe, Jeremy Blain Thompson — Nuera RDL — ORCID `0009-0009-2394-9714` |
 | Communities | Machine Learning — `a08bc0ac-2893-4afd-870a-a77bd348c84c` |
 | Keywords | record-specific; see each metadata file |
-| Related identifiers | the repository URL. The software record is identified by the archived commit SHA (`software_commit` in the deposit manifest), because no `v0.12.0` release object exists and the `v0.10.0` tag has no release URL to enter — see *The route* below. The two paper DOIs are added to the software record as `isDocumentedBy` once they exist. |
+| Related identifiers | the repository URL. The software record is identified by the archived commit SHA (`software_commit` in the deposit manifest), because 0.16.0 carries no tag and no release object exists for `v0.10.0` or `v0.12.0` — see *The route* below. The two paper DOIs are added to the software record as `isDocumentedBy` once they exist. |
 | Notes | see each metadata file — the notes carry the freeze statement and the deposit's file list |
 | Version | the release tag (software) or `1.0.0` (papers) — entered in the form, not in the JSON |
 
@@ -115,31 +122,34 @@ nobody has asked for.
 owner's act and it is one step from publishing, so it was not done here. The
 repository's own statements say which thing they mean, so the gap is recorded
 rather than papered over: **0.12.0 is the latest cut version — dated and tagged
-at `5804e60` on 2026-11-06 — and v0.9.0 is the latest published release.** The
-`v0.12.0` tag ref is not yet on the remote — `git ls-remote --tags origin`
-stops at `v0.10.0` plus `audit-trace-v1` — so publishing it is a separate
-owner step, recorded in `docs/RELEASE-GATE-0.13.0.md` section 3b. The bundles
-below are built from the local tag and the manifest records the resolved
-commit SHA, so nothing here waits on that ref.
+at `5804e60` on 2026-11-06 — and v0.9.0 is the latest published release.** **Corrected 2026-11-29: the `v0.12.0` tag ref *is* on the remote.**
+`git ls-remote --tags origin` returns `v0.12.0` (`df56bc2`, peeled to
+`5804e60`), so the earlier note that it stopped at `v0.10.0` plus
+`audit-trace-v1` is superseded. **A tag is still not a release.** No release
+object exists for `v0.10.0` or for `v0.12.0`, so the Zenodo integration route
+would mint nothing from the ref alone; cutting a release remains the owner's
+separate step, recorded in `docs/RELEASE-GATE-0.13.0.md` section 3b. The
+bundles below are built from the resolved commit and the manifest records it,
+so nothing here waits on a tag or a release.
 
 ### The files
 
 The bundles are built by one command:
 
 ```
-python benchmarks/deposit_bundle.py
+python -m benchmarks.deposit_bundle
 ```
 
 which writes `.scratch/deposit/`, one directory per record, each with its
 files, a `SHA256SUMS` and a `DEPOSIT-MANIFEST.json`. The manifest is
 `.scratch/deposit/MANIFEST.json`.
 
-**Software record (v0.12.0).** the source tree at the archived commit, as one archive,
+**Software record (v0.16.0).** the source tree at the archived commit, as one archive,
 plus the checksums and the manifest:
 
 | File | |
 |---|---|
-| `project-organica-v0.12.0.tar.gz` | `git archive` of the tree at the archived commit |
+| `project-organica-v0.16.0.tar.gz` | `git archive` of the tree at the archived commit |
 | `SHA256SUMS` | checksums of the record's files |
 | `DEPOSIT-MANIFEST.json` | the record's metadata and its file list |
 
@@ -170,12 +180,12 @@ converted to vector PDF by the same tool.
 
 **The file list is checked against the manuscripts.** The deposit checklist
 asked whether the deposit carries the artifacts the manuscript actually
-cites. `benchmarks/deposit_bundle.py --check` parses both manuscripts for the
+cites. `python -m benchmarks.deposit_bundle --check` parses both manuscripts for the
 `docs/` artifacts they name and asks whether each is inside the tree the
 software record carries:
 
 ```
-python benchmarks/deposit_bundle.py --check
+python -m benchmarks.deposit_bundle --check
 ```
 
 The check prints the number of cited artifacts and fails if one is missing, so
@@ -210,10 +220,12 @@ yet; use your best judgement on the rest"*):
 - [x] **`python benchmarks/zenodo_metadata.py` passes.** All four metadata
       files conform to Zenodo's published deposit schema.
 - [x] **The file list is checked against the manuscripts.**
-      `python benchmarks/deposit_bundle.py --check` reports every cited
+      `python -m benchmarks.deposit_bundle --check` reports every cited
       artifact present in the archived tree (it prints the count and fails on
       a missing one).
-- [x] **The software record is archived from the `v0.12.0` tag** (cut 2026-11-06), not a stale tag, and the manifest records the tag's commit.
+- [x] **The software record is archived at v0.16.0 from a resolved commit** (no tag — a
+      release is the owner's act), because Paper 02 cites `docs/self_sourced_reference.json`
+      and no earlier tag carries it; the manifest records that commit. **Moved 2026-11-29.**
 - [x] **The bundles are built and checksummed** by
       `python benchmarks/deposit_bundle.py`, under `.scratch/deposit/`.
 - [x] **The reproduction bundle is built** (2026-11-02): commit, environment, the four
@@ -279,7 +291,7 @@ identifier was read from Zenodo's API.
 ## Files in this package
 
 - `.zenodo.json` — metadata for the GitHub-release integration.
-- `zenodo/software-v0.12.0.json` — the software record's metadata.
+- `zenodo/software-v0.16.0.json` — the software record's metadata.
 - `zenodo/paper-01-preprint.json` — Paper 01's record metadata.
 - `zenodo/paper-02-preprint.json` — Paper 02's record metadata.
 - `benchmarks/zenodo_metadata.py` — validates every metadata file against
