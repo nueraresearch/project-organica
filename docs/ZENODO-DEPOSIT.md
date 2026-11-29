@@ -7,6 +7,16 @@ to leave open has been made — the owner's standing direction on 2026-10-31 was
 been uploaded.** Publishing remains the owner's action alone: Zenodo mints a
 DOI when a record is published, and a DOI is public.
 
+**The deferral has an expiry: 2026-12-06.** The 2026-10-31 direction was recorded
+without a review date, so from 2026-11-02 — the day the package was complete —
+every subsequent day was authorised by a sentence dated 2026-10-31 and nothing
+was scheduled to revisit it. That is the defect this section closes. **On
+2026-12-06 the direction lapses on its own terms:** either the bundles are
+uploaded and the DOIs recorded, or the owner records a *new* dated direction
+saying why not and when it will be reviewed. Silence extends nothing — a lapsed
+direction is an open item, not a standing permission, and re-deciding it is a
+dated act rather than a default. The case is recorded in journal §193.
+
 **Why Zenodo and not arXiv.** The owner's decision of 2026-10-30 was arXiv
 first; the later decision superseded it, and Zenodo is the current venue. The
 two are not exclusive — a Zenodo preprint DOI and an arXiv identifier can
@@ -215,6 +225,9 @@ yet; use your best judgement on the rest"*):
 
 - [ ] **Publish.** Upload each record's bundle and the four metadata files, with the reproduction bundle's `REPRODUCE.md` and `ENVIRONMENT.json` attached to each paper
       through the Zenodo form. This is the step that mints public DOIs.
+      **Expires 2026-12-06** — the 2026-10-31 deferral lapses on that date; a
+      further deferral is a new dated direction with its own reason and review
+      date, never an extension by default (see the status block above).
 - [ ] **Update the ORCID record's GitHub URL.** It still points at
       `github.com/nuerainc`; the live organization is
       `github.com/nueraresearch`. This is an owner action in the ORCID

@@ -11052,3 +11052,38 @@ Earlier CCRE baseline runs demonstrated that structures persist faithfully (TP =
 - **Causality Isolated:** Pruned Control exhibits $\text{TR} = 1.000$ (3.20 cycles), proving that acceleration is 100% caused by consolidated memory structures.
 - **Specificity Demonstrated:** Treatment ($1.00$ cycles, $\text{TR} = 3.200$) outperforms the Orthogonal Control ($1.40$ cycles, $\text{TR} = 2.286$).
 - **Verdict:** `REUSE_DEMONSTRATED` (TR = 3.200, TP = 26.00).
+
+## 193. The first dated case: the package was ready on 2026-11-02, and the DOI was minted elsewhere in under nine hours (2026-11-29)
+
+**This entry records a case about this project's own shipping behavior, at the owner's request, as the first dated instance of the phenomenon described in *Shipment Recognition Failure* (SRF, v1.0.0).** It measures no engine behavior and it moves no cell, seed, threshold, verdict, version or result artifact. It is a record of two clocks.
+
+**The first clock: 27 days.** The dates are the project's own.
+
+| Date | Event | Where it is recorded |
+|---|---|---|
+| 2026-10-27 | Papers 01 and 02 revised as evidence-aligned drafts | `papers/README.md` |
+| 2026-10-29 | Both reach "academic grade" | same |
+| 2026-10-30 | Figures supplied, each generated from a committed artifact and asserting its own values; citations supplied, each read against a primary record | same |
+| 2026-10-31 | Declarations and sole authorship set for submission; the owner's direction recorded as *"do not deposit yet; use your best judgement on the rest"* | `docs/ZENODO-DEPOSIT.md` |
+| 2026-11-02 | The submission package is built and checked: Paper 01 renders to 25 pages and Paper 02 to 14, each with **0** LaTeX errors and **0** overfull boxes, every cited artifact present in the archived tree, checksums and a reproduction bundle naming the archived commit | journal §123, §124; `docs/ZENODO-DEPOSIT.md` |
+| 2026-11-29 | Still not deposited. The inventory reads eight manuscript files and **zero published** | `papers/README.md` |
+
+The interval from a package this project describes as complete except for one step to the date of this entry is **27 days**, and **33** from the first defensible readiness date. No number in between is in dispute: three documents independently call the upload the only open item.
+
+**The second clock: 8 h 20 m.** Same author, same week, a different repository. `nueraresearch/Shipment-Recognition-Failure` was created at **2026-11-28 18:40:43Z**; the commit that records the minted DOI is **2026-11-29 03:01:02Z**. Zenodo `10.5281/zenodo.24641139` carries version 1.0.0 with one file. A 27 KB conceptual paper went from an empty repository to a public, citable DOI in **under nine hours**, while a checked manuscript with a reproduction bundle had not left the workspace in **27 days**.
+
+**The asymmetry the two clocks measure.** This repository ships internally on a schedule: releases through v0.9.0, the v0.10.0 and v0.12.0 tags (neither with a release object), the `audit-trace-v1` freeze, a decision index of 36 records, and eight manuscripts. Its external shipments are **zero** — no DOI, no submission, no reader outside the workspace. Everything here is governed by a protocol: preregistration before cells, gates that can fail, stop conditions, freezes, a version that must describe its commit. **The one irreversible act is the exception.** The act of exposure has no gate, no test, no expiry, and no owner other than the person who is already working on the next phase.
+
+**What the case supports, and what it does not.**
+
+*It is not a recognition failure, and that distinction is the finding.* Readiness was recognized three times, in writing, with dates — and the third recognition is asserted by tests that fail if the package is incomplete. The 2026-10-31 deferral was a recorded decision with a reason, not a perceptual miss. **The defect sits downstream of recognition: the deferral carried no expiry and no review trigger, so it renewed itself by default, and every day after 2026-11-02 was authorised by a sentence dated 2026-10-31.**
+
+*The observed shape is not SRF's drawn loop.* The SRF manuscript (§5) describes delay leaving readiness uncertain, which drives further revision of the same artifact. Here the ready artifacts received exactly one change in 27 days (the §2.2 version-name correction) while the work moved forward into new artifacts: Paper 07, the v0.12.0 tag, the engine pin, the V2 charter and its first cell, the A1 block, the K2 retirement. That is not a loop around one artifact; it is a **queue of unshipped ready artifacts** growing behind a moving front.
+
+*"Many many times" is not supported.* The record shows **one** unambiguous instance of a declared-ready external artifact left unexposed. A plural claim would need a ledger — readiness date, exposure date, per artifact, with the stated reason for each deferral — and no such ledger exists.
+
+*Two consequences for the theory, stated as consequences and not as evidence.* **(a)** SRF's P5 is written for teams, but the case that fires here is the **single-agent** one: the producer is the only authority, and deferral has no social cost and no witness. For an independent, AI-assisted researcher that is arguably the dominant case, and v1.0.0 does not contain it. **(b)** The loop that operated here was **administrative, not perceptual** — the delay left an unread decision, not an uncertainty about readiness — which is P4's shape with a different mechanism.
+
+**What was done about it, and what would make this evidence.** The deferral now carries an expiry: **2026-12-06**, recorded in `docs/ZENODO-DEPOSIT.md` and manual §7.1 action 10, with the rule that silence does not extend it — either the bundles are uploaded and the DOIs recorded, or a new dated direction with its own reason and review date is recorded. That is one line, and it is the only change this entry makes.
+
+This entry is **n = 1, self-observed, and the observer is the subject**. The 2026-11-02 readiness judgment is the project's own; no independent reviewer has judged that the papers were adequate for their stated next evaluation, which is the standard SRF §3 sets before a delay can be classified as SRF rather than as prudent work. So this is a **case record, not a classification**, and it does not establish that the process generalizes. What would raise it: a readiness-to-exposure ledger across every artifact in this repository that reached a declared-ready state, carrying both dates and the stated reason for each deferral, coded by a second reader. That is not written here.
