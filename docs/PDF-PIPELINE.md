@@ -88,6 +88,38 @@ template carried. Each of these was a build failure before it was a repair.
 | `\usepackage{fancyvrb}` and `$highlighting-macros$` | Pandoc emits a code block that carries a class as `\begin{Shaded}\begin{Highlighting}[] ... \end{Highlighting}\end{Shaded}`. Both environments come from pandoc's default template. |
 | `\hypersetup{pdftitle, pdfauthor, pdfsubject, pdfkeywords}` | hyperref fills none of these unless it is asked, so both PDFs opened with an **empty** title bar and imported into a reference manager as an untitled, unattributed document. `pdfusetitle` is not the repair here: this template's `\title` is a `\parbox`, and hyperref would copy the markup. The values arrive as pandoc metadata from `PDF_INFO` in the renderer — the paper's own title, not the project's "Paper 1/2" label — and `verify_pdf_info` reads all four back out of the built file, so "the PDF has a title" is a checked claim rather than an assumption about what hyperref did. Because the title would otherwise live in two places, `verify_title_matches` also asserts that `PDF_INFO`'s title is the manuscript's own level-one heading with the project's "Paper N:" label removed — the heading is the source of truth, so a retitle cannot ship under a stale title. |
 
+## One command for a rebuild
+
+The two PDFs and the deposit package come from different scripts, and the numbers the
+documents quote come from the first of them. One command runs both and prints what has to
+be read:
+
+```bash
+python benchmarks/render_papers.py && python -m benchmarks.deposit_bundle && for log in .scratch/paper-build/*.log; do
+  echo "== ${log##*/}"
+  grep -oE 'Output written on [^ ]+ \([0-9]+ pages?, [0-9]+ bytes\)' "$log" || echo "no 'Output written' line -- check the log"
+  echo "errors: $(grep -cE '^! ' "$log" || true)   overfull hbox: $(grep -c '^Overfull \\hbox' "$log" || true)   underfull hbox: $(grep -c '^Underfull \\hbox' "$log" || true)"
+done
+```
+
+The `&&` chain stops at the first failure: with no pandoc or pdfLaTeX, `render_papers.py`
+exits 1 and no number is printed, so a diagnostic can never be read against a PDF from an
+earlier build. `deposit_bundle` deletes `.scratch/deposit/` and rebuilds it, so the checksums
+in its manifests hash the PDFs this run just produced.
+
+What the output has to say, per paper:
+
+| Line | Required | Why |
+|---|---|---|
+| `Output written on … (N pages, N bytes)` | read it | The page count is the number quoted in `papers/README.md` and in this page. Take it from the output; do not restate an older figure. |
+| `errors: 0` | **0** | Every `! ` line is a compile error, and the build only produces a PDF because `-halt-on-error` stopped it late. |
+| `overfull hbox: 0` | **0** | An overfull box is text past the margin. It is the defect class the build-copy rewrites above exist to remove, so a non-zero count means a manuscript or a rewrite changed. |
+| `underfull hbox` | read, not gated | A stretched line. Cosmetic on its own, but a count that jumps between builds is a table or a code block that reflowed. |
+
+These numbers still do not prove the pages are right: see **It does not look at the pages by
+itself** below. They prove the typesetting is clean, and they are the only source the quoted
+page counts may come from.
+
 ## Build-copy rewrites
 
 The build never edits a manuscript. Each repair below is applied to the copy

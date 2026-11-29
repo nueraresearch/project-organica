@@ -7,6 +7,21 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ## [0.16.0] — (unreleased)
 
+### Added
+
+- **The papers carry their own licence grant.** `papers/LICENSE` states CC-BY-4.0 for
+  `papers/`, and a scope note at the top of the root `LICENSE` splits the tree: Apache-2.0
+  for the engine and tooling, CC-BY-4.0 for `papers/`, `docs/` and `research-journal/`. All
+  eight manuscripts carry a `License` line. Until now the grant existed only in
+  `docs/ZENODO-DEPOSIT.md`, so a reader holding a PDF or the archive had the licence as a
+  record field and nothing more.
+- **`docs/RELEASE-RUNBOOK.md`** — the software-first deposit order, what a release mints and
+  what cannot be undone, with the release-notes command inline so it cannot fail on a file
+  that is not committed.
+- **The rebuild command in `docs/PDF-PIPELINE.md`** — one command rebuilds both PDFs and
+  regenerates `.scratch/deposit/`, then prints each paper's page count, error count and
+  overfull and underfull counts.
+
 ### Changed
 
 - **Prediction admission is support-gated, and the stratified allocation is gone.**
@@ -22,6 +37,19 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   `CONSTRAINT-COOCCURRENCE-A-T1-1` and granted one 20-cell block on 2026-11-20
   (`docs/COOCCURRENCE-A-T1-GRANT.json`). No cell has run. The engine modules under
   `organica/` are re-pinned at 0.16.0.
+
+### Fixed
+
+- **`CITATION.cff` carried v0.12.0's release date under `version: 0.16.0`.** `date-released`
+  is removed rather than corrected: 0.16.0 has no tag, the field is optional in CFF 1.2.0,
+  and a date there would have dated a release that does not exist.
+- **The manuscripts' licence line shipped a dead link.** `[papers/LICENSE](../papers/LICENSE)`
+  resolves in neither the PDF nor the paper directories, so the line now names
+  `papers/LICENSE` as a code span.
+- **The deposited archive was pinned to a commit older than the licence file.**
+  `SOFTWARE_REF` now names `14194de`, where `papers/LICENSE` and the License lines are
+  committed; the cited-artifact check reports 41 cited, 0 missing against it. Previously the
+  archive would have carried both manuscripts with no grant in the tree.
 
 ## Addendum — 2026-11-16: a runtime failure is a pre-committed disposition, not a retry
 
