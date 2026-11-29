@@ -17,6 +17,18 @@ saying why not and when it will be reviewed. Silence extends nothing — a lapse
 direction is an open item, not a standing permission, and re-deciding it is a
 dated act rather than a default. The case is recorded in journal §193.
 
+> **RELEASE HAZARD — 2026-11-29: the Zenodo GitHub app is authorised, so a DOI mints
+> automatically.** Every GitHub **release** on this repository is now archived by Zenodo and
+> minted as a permanent public DOI, with the metadata in the root `.zenodo.json` at that
+> release's commit. **A DOI cannot be un-minted.** Nothing automated here can create one —
+> `.github/workflows/` contains only `tests.yml`, which has no release step — so a mint can
+> only come from a person or an agent running a release command. Two rules follow, and both
+> are the owner's to waive: **(1) no GitHub release without an explicit decision naming the
+> release and the version it mints; (2) the two paper records go first**, because a software
+> release cut before them mints a record whose `isDocumentedBy` links point at DOIs that do
+> not exist yet, and that ordering cannot be repaired afterwards. A tag alone mints nothing;
+> the release object is the trigger. See *The route* below for the decision this supersedes.
+
 **Why Zenodo and not arXiv.** The owner's decision of 2026-10-30 was arXiv
 first; the later decision superseded it, and Zenodo is the current venue. The
 two are not exclusive — a Zenodo preprint DOI and an arXiv identifier can
@@ -99,12 +111,17 @@ leave the paper records pointing at a DOI that does not exist yet.
 
 ### The route — decided: manual deposit
 
-Two facts were verified live on 2026-10-31, and both bear on the route:
+Two facts were verified live on 2026-10-31, and both bore on the route. **The first has
+since changed, and the correction is the more important half of this section.**
 
-- **The repository has zero webhooks.** Zenodo's GitHub integration installs
-  a webhook on the repository it watches. There is none, so **the Zenodo
-  GitHub app is not authorised**, and no release would be picked up
-  automatically.
+- **Superseded 2026-11-29: the Zenodo GitHub app is authorised.** On 2026-10-31 the
+  repository had zero webhooks, so the app was not installed and no release could be
+  picked up. The owner has now connected the repository, so the integration is live and
+  **every future GitHub release mints a DOI automatically**. This is a lasting, one-way
+  change to what a routine repository action means: a release is no longer packaging, it
+  is a permanent public publication. The manual deposit decision recorded below therefore
+  describes how the **papers** are to be deposited, not a claim that the release route is
+  unavailable.
 - **There is no v0.10.0 GitHub release.** `gh release list` shows releases
   only for v0.6.0, v0.7.0, v0.8.0 and v0.9.0; the `v0.10.0` *tag* is on the
   remote, but the release object was never created.
@@ -207,11 +224,12 @@ yet; use your best judgement on the rest"*):
 - [x] **The papers' licence: CC-BY-4.0.** Zenodo's default for a textual
       work and the expected licence for a preprint. The engine stays
       Apache-2.0.
-- [x] **The route: manual deposit** through the Zenodo web form. The Zenodo
-      GitHub app is **not** authorised — the repository has **zero
-      webhooks**, verified live — so the release-based route could not mint
-      anything, and standing the app up would create an automatic minting
-      pipeline nobody asked for.
+- [x] **The route: manual deposit** through the Zenodo web form. *As decided on
+      2026-10-31*, the Zenodo GitHub app was **not** authorised — the repository had
+      **zero webhooks**, verified live — so the release-based route could not mint
+      anything. **Superseded 2026-11-29: the app is authorised and releases now mint
+      automatically**; the manual route stands for the two paper records, and no release
+      is cut before they exist (see the release hazard above).
 - [x] **No GitHub release is cut for v0.10.0.** It is the owner's act and
       one step from publishing. The repository now says plainly that 0.10.0
       is the latest *cut version* and v0.9.0 the latest *published release*.
@@ -251,10 +269,12 @@ yet; use your best judgement on the rest"*):
       record's DOI to each paper record as `isSupplementedBy` and each paper's
       DOI to the software record as `isDocumentedBy`.
 
-**Not needed for this deposit, and therefore not done:** authorising the
-Zenodo GitHub app, and cutting a GitHub release for v0.10.0. Both become
-worth doing when the owner decides that releases should mint DOIs
-automatically — which is a separate decision with a lasting effect.
+**Not needed for this deposit, and therefore not done:** cutting a GitHub release for
+v0.10.0. **The other half of that sentence is now out of date:** the decision it was
+waiting on — whether releases should mint DOIs automatically — **was taken on 2026-11-29,
+and the Zenodo GitHub app is authorised.** The consequence is the release hazard at the top
+of this document: a release now mints a permanent DOI, so no release is cut until the two
+paper records exist.
 
 ## What was read, and how far
 
