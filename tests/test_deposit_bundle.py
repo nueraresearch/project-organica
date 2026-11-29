@@ -16,6 +16,12 @@ anything, and all three are checked here.
    the archive's file list must equal the ref's file list, so a file cannot be
    left out or slipped in.
 
+4. **The archived tree carries the papers' own grant.**  A record whose licence
+   field reads CC-BY-4.0 while the archive holds no licence file and the
+   manuscripts point at none grants a reader nothing they can find.  The check
+   reads the tree at the pin with ``git show``, never the working tree, so a
+   pin that drifts back to a pre-grant commit fails here.
+
 The software record used to be archived from the ``v0.10.0`` tag, and that
 was wrong in a way only check 1 could see: Paper 01 §4.10 cites two artifacts
 committed *after* that tag, so the deposit could not carry the evidence its
@@ -58,6 +64,11 @@ LATE_ARTIFACTS = (
     "docs/functional_structure_confirmatory.json",
     "docs/FUNCTIONAL-STRUCTURE-PREREGISTRATION.md",
 )
+
+#: The commit the archive was pinned to before ``papers/LICENSE`` landed.  The
+#: tree carries both manuscripts and grants nothing, which is the drift the
+#: licence check exists to catch; it is real history, not a fabricated tree.
+PRE_GRANT_REF = "803893c562b430e6e8b3bbeaf5c39a2881933092"
 
 #: The rendered manuscripts the bundles carry, in the order ``PAPERS`` declares.
 #: ``papers/build/`` is gitignored and written by ``benchmarks/render_papers.py``.
@@ -254,9 +265,77 @@ def test_the_papers_carry_the_cc_by_licence(manifest):
     assert manifest["records"]["software"]["license"] == "Apache-2.0"
 
 
+def test_the_pinned_tree_carries_the_papers_grant():
+    """The archive must ship the grant, not only a licence field."""
+    assert deposit_bundle.license_gaps_at() == [], (
+        "the pinned tree does not carry papers/LICENSE and both License lines")
+    tree = deposit_bundle.files_at_ref(deposit_bundle.SOFTWARE_REF)
+    assert deposit_bundle.LICENSE_FILE in tree
+
+
 # ---------------------------------------------------------------------------
 # fail-tests
 # ---------------------------------------------------------------------------
+
+def test_a_pinned_tree_without_the_grant_is_detected():
+    """The check must fire on a real pre-grant tree, not just on paper.
+
+    ``PRE_GRANT_REF`` is the commit the archive was actually pinned to before
+    ``papers/LICENSE`` existed.  Both halves have to be reported: the missing
+    licence file *and* the manuscripts whose own line it backfills, because a
+    record carrying neither would otherwise pass the cited-artifact check.
+    """
+    gaps = deposit_bundle.license_gaps_at(PRE_GRANT_REF)
+    paths = {gap["path"] for gap in gaps}
+    assert deposit_bundle.LICENSE_FILE in paths, (
+        "the pre-grant tree has no papers/LICENSE and the check missed it")
+    for rel in deposit_bundle.PAPERS.values():
+        assert rel in paths, (
+            "%s carried no License line at the pre-grant commit and the "
+            "check missed it" % rel)
+    assert len(gaps) == 1 + len(deposit_bundle.PAPERS), gaps
+
+
+def test_a_manuscript_without_its_license_line_is_detected():
+    """Seed one fault into an otherwise complete tree.
+
+    The tree holds the licence file and both manuscripts, and only one has
+    lost its line -- so a check that merely asked "is papers/LICENSE there?"
+    would pass.  This is the fault seed; the assertions after it are what make
+    the pass of ``test_the_pinned_tree_carries_the_papers_grant`` mean
+    something.
+    """
+    targeted = deposit_bundle.PAPERS["paper-01"]
+    text = (REPO / targeted).read_text(encoding="utf-8")
+    assert deposit_bundle.LICENSE_LINE_RE.search(text), (
+        "the working manuscript no longer carries its License line")
+    stripped = "\n".join(line for line in text.splitlines()
+                         if "**License:**" not in line)
+    assert not deposit_bundle.LICENSE_LINE_RE.search(stripped), (
+        "the seeded fault is invisible: the line survived the strip")
+
+    # The tree is otherwise complete: the licence file and paper 02 are both
+    # there and intact, so the only fault is the stripped line.
+    other = deposit_bundle.PAPERS["paper-02"]
+    other_text = (REPO / other).read_text(encoding="utf-8")
+    tree = {deposit_bundle.LICENSE_FILE, targeted, other}
+    seeded = {targeted: stripped, other: other_text}
+    gaps = deposit_bundle.license_gaps(tree, seeded.__getitem__)
+    assert [gap["path"] for gap in gaps] == [targeted], gaps
+    assert gaps[0]["reason"] == "no '**License:** CC-BY-4.0' line"
+
+    # The same tree with the line restored reports nothing, so the detector is
+    # reading the line and not the file's mere presence.
+    assert deposit_bundle.license_gaps(
+        tree, {targeted: text, other: other_text}.__getitem__) == []
+
+
+def test_the_licence_check_covers_every_paper():
+    """A manuscript added to ``PAPERS`` without a licence line must be caught."""
+    tree = {deposit_bundle.LICENSE_FILE} | set(deposit_bundle.PAPERS.values())
+    gaps = deposit_bundle.license_gaps(tree, lambda rel: "")
+    assert {gap["path"] for gap in gaps} == set(deposit_bundle.PAPERS.values())
+
 
 def test_a_doctored_checksum_is_rejected(manifest):
     broken = copy.deepcopy(manifest)

@@ -21,6 +21,13 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 - **The rebuild command in `docs/PDF-PIPELINE.md`** — one command rebuilds both PDFs and
   regenerates `.scratch/deposit/`, then prints each paper's page count, error count and
   overfull and underfull counts.
+- **The deposit check refuses a tree that carries no grant.**
+  `deposit_bundle --check` now also verifies that `papers/LICENSE` and a
+  `**License:** CC-BY-4.0` line in each manuscript exist at `SOFTWARE_REF`, read with
+  `git show` rather than from the working tree, and exits 1 on either absence; the build
+  path refuses before writing a bundle. The tests seed the fault twice: against
+  `803893c`, the pin the archive used before the grant landed, and against a manuscript
+  copy with its line stripped out of an otherwise complete tree.
 
 ### Changed
 
