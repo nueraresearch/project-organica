@@ -18,7 +18,9 @@ anything, and all three are checked here.
 
 4. **The archived tree carries the papers' own grant.**  A record whose licence
    field reads CC-BY-4.0 while the archive holds no licence file and the
-   manuscripts point at none grants a reader nothing they can find.  The check
+   manuscripts point at none grants a reader nothing they can find.  The file
+   must also *make* that grant: a licence file present and naming a different
+   licence leaves the record's field false while every path exists.  The check
    reads the tree at the pin with ``git show``, never the working tree, so a
    pin that drifts back to a pre-grant commit fails here.
 
@@ -265,12 +267,21 @@ def test_the_papers_carry_the_cc_by_licence(manifest):
     assert manifest["records"]["software"]["license"] == "Apache-2.0"
 
 
+def _license_text() -> str:
+    return (REPO / deposit_bundle.LICENSE_FILE).read_text(encoding="utf-8")
+
+
 def test_the_pinned_tree_carries_the_papers_grant():
-    """The archive must ship the grant, not only a licence field."""
+    """The archive must ship the grant, and the grant must be CC-BY-4.0."""
     assert deposit_bundle.license_gaps_at() == [], (
-        "the pinned tree does not carry papers/LICENSE and both License lines")
+        "the pinned tree does not carry papers/LICENSE, its CC-BY-4.0 grant, "
+        "and both License lines")
     tree = deposit_bundle.files_at_ref(deposit_bundle.SOFTWARE_REF)
     assert deposit_bundle.LICENSE_FILE in tree
+    pinned = deposit_bundle.text_at_ref(deposit_bundle.SOFTWARE_REF,
+                                        deposit_bundle.LICENSE_FILE)
+    assert deposit_bundle.LICENSE_GRANT_RE.search(pinned), (
+        "the licence file in the pinned tree does not grant CC-BY-4.0")
 
 
 # ---------------------------------------------------------------------------
@@ -318,8 +329,10 @@ def test_a_manuscript_without_its_license_line_is_detected():
     # there and intact, so the only fault is the stripped line.
     other = deposit_bundle.PAPERS["paper-02"]
     other_text = (REPO / other).read_text(encoding="utf-8")
+    licence = _license_text()
     tree = {deposit_bundle.LICENSE_FILE, targeted, other}
-    seeded = {targeted: stripped, other: other_text}
+    seeded = {deposit_bundle.LICENSE_FILE: licence,
+              targeted: stripped, other: other_text}
     gaps = deposit_bundle.license_gaps(tree, seeded.__getitem__)
     assert [gap["path"] for gap in gaps] == [targeted], gaps
     assert gaps[0]["reason"] == "no '**License:** CC-BY-4.0' line"
@@ -327,14 +340,54 @@ def test_a_manuscript_without_its_license_line_is_detected():
     # The same tree with the line restored reports nothing, so the detector is
     # reading the line and not the file's mere presence.
     assert deposit_bundle.license_gaps(
-        tree, {targeted: text, other: other_text}.__getitem__) == []
+        tree, {deposit_bundle.LICENSE_FILE: licence,
+               targeted: text, other: other_text}.__getitem__) == []
 
 
 def test_the_licence_check_covers_every_paper():
     """A manuscript added to ``PAPERS`` without a licence line must be caught."""
+    licence = _license_text()
     tree = {deposit_bundle.LICENSE_FILE} | set(deposit_bundle.PAPERS.values())
-    gaps = deposit_bundle.license_gaps(tree, lambda rel: "")
+    gaps = deposit_bundle.license_gaps(
+        tree, lambda rel: licence if rel == deposit_bundle.LICENSE_FILE else "")
     assert {gap["path"] for gap in gaps} == set(deposit_bundle.PAPERS.values())
+
+
+def test_a_licence_file_naming_the_wrong_licence_is_detected():
+    """Present is not granted: seed a licence file that grants something else.
+
+    Every path in this tree exists and both manuscripts state the decided
+    licence, so a check that asked only "is ``papers/LICENSE`` there?" would
+    pass on a deposit whose record claims CC-BY-4.0 and whose archive grants
+    CC-BY-NC-4.0.  The fault is seeded in the SPDX line because that is the
+    machine-readable statement of the grant, and it is the same one line a
+    hand-edit would change.
+    """
+    text = _license_text()
+    assert deposit_bundle.LICENSE_GRANT_RE.search(text), (
+        "the committed licence file does not grant CC-BY-4.0")
+    doctored = text.replace(
+        "SPDX-License-Identifier: CC-BY-4.0",
+        "SPDX-License-Identifier: CC-BY-NC-4.0")
+    assert doctored != text, "the seeded fault changed nothing"
+    assert not deposit_bundle.LICENSE_GRANT_RE.search(doctored), (
+        "the seeded fault is invisible: the wrong licence still matches")
+
+    papers = {rel: (REPO / rel).read_text(encoding="utf-8")
+              for rel in deposit_bundle.PAPERS.values()}
+    tree = {deposit_bundle.LICENSE_FILE} | set(papers)
+    seeded = dict(papers)
+    seeded[deposit_bundle.LICENSE_FILE] = doctored
+    gaps = deposit_bundle.license_gaps(tree, seeded.__getitem__)
+    assert [gap["path"] for gap in gaps] == [deposit_bundle.LICENSE_FILE], gaps
+    assert gaps[0]["reason"] == (
+        "no 'SPDX-License-Identifier: CC-BY-4.0' grant"), gaps
+
+    # Restoring the grant in the same tree reports nothing, so the detector is
+    # reading the licence the file names and not the file's presence.
+    restored = dict(papers)
+    restored[deposit_bundle.LICENSE_FILE] = text
+    assert deposit_bundle.license_gaps(tree, restored.__getitem__) == []
 
 
 def test_a_doctored_checksum_is_rejected(manifest):

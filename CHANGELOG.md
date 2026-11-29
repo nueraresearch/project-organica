@@ -25,9 +25,15 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   `deposit_bundle --check` now also verifies that `papers/LICENSE` and a
   `**License:** CC-BY-4.0` line in each manuscript exist at `SOFTWARE_REF`, read with
   `git show` rather than from the working tree, and exits 1 on either absence; the build
-  path refuses before writing a bundle. The tests seed the fault twice: against
+  path refuses before writing a bundle. The tests seed the fault three ways: against
   `803893c`, the pin the archive used before the grant landed, and against a manuscript
-  copy with its line stripped out of an otherwise complete tree.
+  copy with its line stripped out of an otherwise complete tree. It also checks that the
+  licence file *grants* CC-BY-4.0 — its `SPDX-License-Identifier` line, read at the pin —
+  rather than only that the path exists, because a `papers/LICENSE` naming a different
+  licence leaves the record's `license` field false while every path resolves; a third
+  seeded fault doctors the committed file to `CC-BY-NC-4.0`. The success line now reads
+  `archive licence: papers/LICENSE grants CC-BY-4.0, 2/2 manuscripts carry the CC-BY-4.0
+  line`.
 
 ### Changed
 

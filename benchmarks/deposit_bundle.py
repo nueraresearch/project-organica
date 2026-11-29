@@ -91,10 +91,17 @@ REPRODUCTION = "reproduction"
 #: manuscripts use (``docs/x.json`` and ``../docs/x.json``).
 CITE_RE = re.compile(r"(?:\.\./)?docs/([A-Za-z0-9_.-]+\.(?:md|json|svg))")
 
-#: The grant the papers carry, and the line each manuscript states it on.  A
-#: tree can hold both manuscripts and still grant nothing, which is what the
-#: archive did before ``papers/LICENSE`` landed.
+#: The grant the papers carry, the SPDX grant the licence file must state, and
+#: the line each manuscript states it on.  A tree can hold both manuscripts and
+#: still grant nothing, which is what the archive did before ``papers/LICENSE``
+#: landed -- and a licence file can be present and grant a *different* licence,
+#: which is the other way a record whose licence field reads CC-BY-4.0 can be
+#: false.  The SPDX identifier is the anchor rather than the prose: it is the
+#: machine-readable statement of the grant, so a file naming another licence
+#: anywhere in its text cannot satisfy it.
 LICENSE_FILE = "papers/LICENSE"
+LICENSE_GRANT_RE = re.compile(r"^SPDX-License-Identifier:\s+CC-BY-4\.0\s*$",
+                              re.MULTILINE)
 LICENSE_LINE_RE = re.compile(r"^\*\*License:\*\*\s+CC-BY-4\.0", re.MULTILINE)
 
 
@@ -161,11 +168,17 @@ def license_gaps(tree: set[str], read) -> list[dict]:
     rule can be exercised against a seeded tree without touching git.  A
     manuscript is covered only when its own ``**License:** CC-BY-4.0`` line is
     present: a licence file the manuscripts never name would be a grant a
-    reader of the PDF cannot find.
+    reader of the PDF cannot find.  And the licence file has to *grant*
+    CC-BY-4.0, not merely exist: a file naming a different licence would leave
+    the record's ``license`` field claiming a grant the archive does not make,
+    which is a worse fault than the file's absence because nothing looks wrong.
     """
     gaps = []
     if LICENSE_FILE not in tree:
         gaps.append({"path": LICENSE_FILE, "reason": "absent"})
+    elif not LICENSE_GRANT_RE.search(read(LICENSE_FILE)):
+        gaps.append({"path": LICENSE_FILE,
+                     "reason": "no 'SPDX-License-Identifier: CC-BY-4.0' grant"})
     for key, rel in PAPERS.items():
         if rel not in tree:
             gaps.append({"paper": key, "path": rel, "reason": "absent"})
@@ -532,8 +545,9 @@ def check_only() -> dict:
 
 def _report_license(gaps: list[dict]) -> None:
     if not gaps:
-        print("archive licence: %s present, %d/%d manuscripts carry the "
-              "CC-BY-4.0 line" % (LICENSE_FILE, len(PAPERS), len(PAPERS)))
+        print("archive licence: %s grants CC-BY-4.0, %d/%d manuscripts "
+              "carry the CC-BY-4.0 line" % (LICENSE_FILE, len(PAPERS),
+                                             len(PAPERS)))
         return
     print("archive licence: the tree at %s does not carry the grant"
           % SOFTWARE_REF)
