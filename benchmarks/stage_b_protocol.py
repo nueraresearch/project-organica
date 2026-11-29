@@ -128,6 +128,10 @@ SELF_ARTIFACT = ROOT / "docs" / "stage_b_protocol.json"
 # block overlap itself for exactly the reason this artifact would. It is excluded by path
 # and the exclusion is recorded in the output rather than left for a reader to notice.
 ALLOCATION_ARTIFACT = ROOT / "docs" / "stage_b_allocation.json"
+# The 0.16.0 record allocates the same integers on a different build, so it names the block
+# for exactly the same reason. Excluded by path now, before it is written, so that the act of
+# signing it cannot make the census report the block as consumed.
+ALLOCATION_0_16_0_ARTIFACT = ROOT / "docs" / "stage_b_allocation_0.16.0.json"
 # The block's result carries the 720 allocated seeds it ran, so it names the block for the
 # same reason the allocation record does. Excluded by path, recorded in the output.
 RESULT_ARTIFACT = ROOT / "docs" / "stage_b_runner.json"
@@ -152,7 +156,8 @@ SEED_REGISTRY_ARTIFACT = ROOT / "docs" / "a1_seed_reservations.json"
 # seeds twice. Excluded by path; the exclusion is recorded in the output.
 RK_ARCHIVE_CALIBRATION = ROOT / "docs" / "reusable_knowledge_calibration_unaligned_observer.json"
 RK_ARCHIVE_POSTMORTEM = ROOT / "docs" / "reusable_knowledge_postmortem_unaligned_observer.json"
-EXCLUDED_ARTIFACTS = (SELF_ARTIFACT, ALLOCATION_ARTIFACT, RESULT_ARTIFACT, RERUN_ARTIFACT,
+EXCLUDED_ARTIFACTS = (SELF_ARTIFACT, ALLOCATION_ARTIFACT, ALLOCATION_0_16_0_ARTIFACT,
+                      RESULT_ARTIFACT, RERUN_ARTIFACT,
                       JITTER_ARTIFACT, EARNED_CCRE_ARTIFACT, PRIMING_PROVENANCE_ARTIFACT,
                       SEED_REGISTRY_ARTIFACT, RK_ARCHIVE_CALIBRATION, RK_ARCHIVE_POSTMORTEM)
 
@@ -746,7 +751,8 @@ def build() -> dict:
                           "table marked not_a_result is skipped: it reserves its own "
                           "block's design cells and has consumed no seed.",
             "self_artifact_excluded": "docs/stage_b_protocol.json, "
-                                      "docs/stage_b_allocation.json and "
+                                      "docs/stage_b_allocation.json, "
+                                      "docs/stage_b_allocation_0.16.0.json and "
                                       "docs/stage_b_runner.json, because each records "
                                       "this block and would otherwise overlap it; plus "
                                       "docs/cross_context_reuse_benchmark_earned.json and "

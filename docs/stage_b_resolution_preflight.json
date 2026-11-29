@@ -1,0 +1,362 @@
+{
+  "what_this_is": "The protocol's resolution rule preflighted on the 0.16.0 build, before the allocation record is signed. Four configurations x three consumed design seeds, read from the runner's own cells. No engine ran here, no Stage B seed is allocated and no confirmatory world exists.",
+  "status": {
+    "verdict": "NOT DEMONSTRATED ON THE 0.16.0 DESIGN BLOCK",
+    "failing_configurations": [
+      "2:1",
+      "3:1",
+      "4:1",
+      "6:1"
+    ],
+    "bar_cycles": 3.0,
+    "bar_source": "docs/di_transition_construct.json -> stage_b_measurement_criteria.min_sd_cycles, restated in docs/stage_b_protocol.json -> eligibility.resolution_rule",
+    "threshold_moved": false,
+    "uploads_nothing": "a failing preflight is not a result about onset and does not re-score any verdict; it says the design block does not demonstrate the criterion",
+    "no_engine": "This module runs no engine and allocates no seed."
+  },
+  "design_block": {
+    "cells": 12,
+    "configurations": [
+      "2:1",
+      "3:1",
+      "4:1",
+      "6:1"
+    ],
+    "design_seeds": [
+      20261023,
+      20261024,
+      20261025
+    ],
+    "all_eligible": true,
+    "cells_are": "consumed design-block seeds, smoke only, never Stage B seeds",
+    "confirmatory_worlds_per_configuration": 180
+  },
+  "cells": [
+    {
+      "configuration": "2:1",
+      "seed": 20261023,
+      "onset": 161,
+      "censored": false,
+      "eligible": true,
+      "horizon": 640
+    },
+    {
+      "configuration": "2:1",
+      "seed": 20261024,
+      "onset": 160,
+      "censored": false,
+      "eligible": true,
+      "horizon": 640
+    },
+    {
+      "configuration": "2:1",
+      "seed": 20261025,
+      "onset": 162,
+      "censored": false,
+      "eligible": true,
+      "horizon": 640
+    },
+    {
+      "configuration": "3:1",
+      "seed": 20261023,
+      "onset": 126,
+      "censored": false,
+      "eligible": true,
+      "horizon": 505
+    },
+    {
+      "configuration": "3:1",
+      "seed": 20261024,
+      "onset": 128,
+      "censored": false,
+      "eligible": true,
+      "horizon": 505
+    },
+    {
+      "configuration": "3:1",
+      "seed": 20261025,
+      "onset": 128,
+      "censored": false,
+      "eligible": true,
+      "horizon": 505
+    },
+    {
+      "configuration": "4:1",
+      "seed": 20261023,
+      "onset": 118,
+      "censored": false,
+      "eligible": true,
+      "horizon": 463
+    },
+    {
+      "configuration": "4:1",
+      "seed": 20261024,
+      "onset": 116,
+      "censored": false,
+      "eligible": true,
+      "horizon": 463
+    },
+    {
+      "configuration": "4:1",
+      "seed": 20261025,
+      "onset": 119,
+      "censored": false,
+      "eligible": true,
+      "horizon": 463
+    },
+    {
+      "configuration": "6:1",
+      "seed": 20261023,
+      "onset": 111,
+      "censored": false,
+      "eligible": true,
+      "horizon": 430
+    },
+    {
+      "configuration": "6:1",
+      "seed": 20261024,
+      "onset": 111,
+      "censored": false,
+      "eligible": true,
+      "horizon": 430
+    },
+    {
+      "configuration": "6:1",
+      "seed": 20261025,
+      "onset": 110,
+      "censored": false,
+      "eligible": true,
+      "horizon": 430
+    }
+  ],
+  "by_configuration": {
+    "2:1": {
+      "cells": 3,
+      "onset_defined": 3,
+      "defined_share": 1.0,
+      "defined_share_threshold": 0.9,
+      "defined_share_pass": true,
+      "sd_cycles": 0.816497,
+      "sd_threshold_cycles": 3.0,
+      "sd_pass": false,
+      "sd_share_of_the_bar": 0.2722,
+      "variance_multiple_needed_for_the_bar": 13.5,
+      "iqr_cycles": 1.0,
+      "p25_cycles": 160.5,
+      "p75_cycles": 161.5,
+      "range_cycles": [
+        160,
+        162
+      ],
+      "range_span_cycles": 2,
+      "distinct_values": 3,
+      "share_within_3_cycles_of_median": 1.0,
+      "confirmatory_worlds_per_configuration": 180,
+      "pass": false
+    },
+    "3:1": {
+      "cells": 3,
+      "onset_defined": 3,
+      "defined_share": 1.0,
+      "defined_share_threshold": 0.9,
+      "defined_share_pass": true,
+      "sd_cycles": 0.942809,
+      "sd_threshold_cycles": 3.0,
+      "sd_pass": false,
+      "sd_share_of_the_bar": 0.3143,
+      "variance_multiple_needed_for_the_bar": 10.125,
+      "iqr_cycles": 1.0,
+      "p25_cycles": 127.0,
+      "p75_cycles": 128.0,
+      "range_cycles": [
+        126,
+        128
+      ],
+      "range_span_cycles": 2,
+      "distinct_values": 2,
+      "share_within_3_cycles_of_median": 1.0,
+      "confirmatory_worlds_per_configuration": 180,
+      "pass": false
+    },
+    "4:1": {
+      "cells": 3,
+      "onset_defined": 3,
+      "defined_share": 1.0,
+      "defined_share_threshold": 0.9,
+      "defined_share_pass": true,
+      "sd_cycles": 1.247219,
+      "sd_threshold_cycles": 3.0,
+      "sd_pass": false,
+      "sd_share_of_the_bar": 0.4157,
+      "variance_multiple_needed_for_the_bar": 5.7857,
+      "iqr_cycles": 1.5,
+      "p25_cycles": 117.0,
+      "p75_cycles": 118.5,
+      "range_cycles": [
+        116,
+        119
+      ],
+      "range_span_cycles": 3,
+      "distinct_values": 3,
+      "share_within_3_cycles_of_median": 1.0,
+      "confirmatory_worlds_per_configuration": 180,
+      "pass": false
+    },
+    "6:1": {
+      "cells": 3,
+      "onset_defined": 3,
+      "defined_share": 1.0,
+      "defined_share_threshold": 0.9,
+      "defined_share_pass": true,
+      "sd_cycles": 0.471405,
+      "sd_threshold_cycles": 3.0,
+      "sd_pass": false,
+      "sd_share_of_the_bar": 0.1571,
+      "variance_multiple_needed_for_the_bar": 40.4999,
+      "iqr_cycles": 0.5,
+      "p25_cycles": 110.5,
+      "p75_cycles": 111.0,
+      "range_cycles": [
+        110,
+        111
+      ],
+      "range_span_cycles": 1,
+      "distinct_values": 2,
+      "share_within_3_cycles_of_median": 1.0,
+      "confirmatory_worlds_per_configuration": 180,
+      "pass": false
+    }
+  },
+  "criterion_reachability": {
+    "true_sd_that_puts_the_bar_within_three_standard_errors": 2.614,
+    "2:1": {
+      "chi_square_needed_at_the_design_sd": 2416.5,
+      "chi_square_mean": 179,
+      "chi_square_sd": 18.92,
+      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 3.2
+    },
+    "3:1": {
+      "chi_square_needed_at_the_design_sd": 1812.4,
+      "chi_square_mean": 179,
+      "chi_square_sd": 18.92,
+      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 2.77
+    },
+    "4:1": {
+      "chi_square_needed_at_the_design_sd": 1035.6,
+      "chi_square_mean": 179,
+      "chi_square_sd": 18.92,
+      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 2.1
+    },
+    "6:1": {
+      "chi_square_needed_at_the_design_sd": 7249.5,
+      "chi_square_mean": 179,
+      "chi_square_sd": 18.92,
+      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 5.55
+    }
+  },
+  "prior_block_comparator": {
+    "build": "0.9.0",
+    "artifact": "docs/stage_b_runner.json",
+    "per_config": {
+      "2:1": {
+        "n": 47,
+        "sd_cycles": 16.02598,
+        "iqr_cycles": 26.5,
+        "range_cycles": [
+          479,
+          538
+        ],
+        "distinct_values": 33,
+        "sd_pass_against_the_same_bar": true
+      },
+      "3:1": {
+        "n": 180,
+        "sd_cycles": 20.145983,
+        "iqr_cycles": 27.25,
+        "range_cycles": [
+          280,
+          379
+        ],
+        "distinct_values": 77,
+        "sd_pass_against_the_same_bar": true
+      },
+      "4:1": {
+        "n": 180,
+        "sd_cycles": 13.082118,
+        "iqr_cycles": 15.0,
+        "range_cycles": [
+          230,
+          307
+        ],
+        "distinct_values": 55,
+        "sd_pass_against_the_same_bar": true
+      },
+      "6:1": {
+        "n": 180,
+        "sd_cycles": 10.175928,
+        "iqr_cycles": 12.0,
+        "range_cycles": [
+          200,
+          259
+        ],
+        "distinct_values": 44,
+        "sd_pass_against_the_same_bar": true
+      }
+    },
+    "note": "the same rule applied to that block's realised onsets, where it passed in every configuration. A comparator on another build; it does not re-score that block's NOT SUPPORTED verdict."
+  },
+  "design_record_comparator": {
+    "artifact": "docs/di_transition_construct.json -> stage_b_measurement_criteria",
+    "min_sd_cycles": 3.0,
+    "all_pass": true,
+    "per_config": {
+      "2:1": {
+        "sd_cycles": 27.339022,
+        "iqr_cycles": 37.0,
+        "range_cycles": [
+          475,
+          589
+        ],
+        "sd_pass": true
+      },
+      "3:1": {
+        "sd_cycles": 25.093071,
+        "iqr_cycles": 26.0,
+        "range_cycles": [
+          342,
+          445
+        ],
+        "sd_pass": true
+      },
+      "4:1": {
+        "sd_cycles": 19.300432,
+        "iqr_cycles": 17.25,
+        "range_cycles": [
+          310,
+          391
+        ],
+        "sd_pass": true
+      },
+      "6:1": {
+        "sd_cycles": 12.430965,
+        "iqr_cycles": 14.0,
+        "range_cycles": [
+          289,
+          354
+        ],
+        "sd_pass": true
+      }
+    },
+    "note": "the 0.9.x design records that calibrated the criterion: three cells per configuration on this build are not those records and do not inherit their spread"
+  },
+  "limits": [
+    "three design-block cells per configuration: the SD rests on two degrees of freedom, so this reports the spread it can see and does not estimate the confirmatory block's SD",
+    "the rule is evaluated on the confirmatory block's own realised onsets; the preflight cannot decide that evaluation, only whether the design block demonstrates the criterion beforehand",
+    "the reachability figures assume a normal sample model and take the design-block SD as sigma; they are arithmetic on what was measured, not a prediction of the block",
+    "no threshold was moved: the 3.0-cycle bar is read from the construct record, and changing it would be a protocol amendment with its own pre-registration"
+  ],
+  "engine_version": "0.16.0",
+  "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+  "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+  "runner": "__main__"
+}

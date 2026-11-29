@@ -25,11 +25,18 @@ the executor of that design, not a place to choose it:
 The allocation guard is deliberate and is the most important line in the file.
 
 The 720 confirmatory worlds are pre-assigned, **not allocated**. This module refuses
-to run a confirmatory seed unless `docs/stage_b_allocation.json` says it has been
-allocated, and it refuses the four reserved spares unconditionally. That is not
-defensiveness: running a pre-assigned seed is the act that spends the block, and it
-belongs to the owner (`docs/DECISION-STAGE-B-SEQUENCE.md` §D2 step 3). A runner that
-could silently spend it would make the allocation guard decorative.
+to run a confirmatory seed unless `docs/stage_b_allocation_0.16.0.json` says it has
+been allocated for **this block and this build**, and it refuses the four reserved
+spares unconditionally. That is not defensiveness: running a pre-assigned seed is the
+act that spends the block, and it belongs to the owner
+(`docs/DECISION-STAGE-B-SEQUENCE.md` §D2 step 3). A runner that could silently spend
+it would make the allocation guard decorative.
+
+The identity half matters because the 0.16.0 block is the **second use of the same
+integers**: `docs/stage_b_allocation.json` allocates all 720 of them, on the 0.9.0
+instrument. Read by content alone it would authorise any seed in the block, so a
+record must also name the block it allocates for and the build it was signed against.
+`--self-test` proves the 0.9.0 record is refused.
 
 Modes
 -----
@@ -56,6 +63,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from functools import lru_cache
 import random
 import statistics
 import sys
@@ -86,7 +94,12 @@ SELF_TEST_OUT = ROOT / "docs" / "stage_b_runner_self_test.json"
 CACHE = ROOT / ".scratch" / "stage_b_runner"
 ESTIMATE_OUT = ROOT / "docs" / "stage_b_cost_estimate.json"
 RATE_CHECK_OUT = ROOT / "docs" / "stage_b_rate_check.json"
-ALLOCATION = ROOT / "docs" / "stage_b_allocation.json"
+# The 0.16.0 block's record lives at its own path. The 0.9.0 record stays where it is,
+# because it is what that block ran under and `--verify` still audits that assembly
+# against it -- never against the new one.
+ALLOCATION = ROOT / "docs" / "stage_b_allocation_0.16.0.json"
+LEGACY_ALLOCATION = ROOT / "docs" / "stage_b_allocation.json"
+IDENTITY_FIELDS = ("block", "engine_version", "engine_commit", "engine_sha256")
 
 CLAIMED = ("2:1", "3:1", "4:1", "6:1")
 BLOCK = {"2:1": (700000001, 700000180), "3:1": (700000181, 700000360),
@@ -212,22 +225,72 @@ def config_of(seed: int) -> str | None:
     return None
 
 
-def allocation() -> dict:
-    """The allocation record, or an empty one. Absence means nothing is allocated."""
-    if not ALLOCATION.exists():
-        return {"allocated": False, "seeds": [], "why": "no allocation record exists"}
-    record = json.loads(ALLOCATION.read_text(encoding="utf-8"))
+def allocation(path: str | Path | None = None) -> dict:
+    """The 0.16.0 allocation record, or an empty one. Absence means nothing is allocated."""
+    path = Path(path) if path is not None else ALLOCATION
+    if not path.exists():
+        return {"allocated": False, "seeds": [], "identity": None,
+                "why": "no allocation record exists at %s" % path.name}
+    record = json.loads(path.read_text(encoding="utf-8"))
     record.setdefault("allocated", False)
     record.setdefault("seeds", [])
     return record
 
 
+@lru_cache(maxsize=1)
+def build_identity() -> dict:
+    """The block and build an allocation record has to name to authorise a cell.
+
+    The block is named by the engine version: the 0.16.0 block is the second use of the
+    same 720 integers on this build, so a record naming neither names a different
+    allocation. Resolved once, because the pin cannot change while a process runs.
+    """
+    version = engine_stamp.engine_version()
+    return {"block": version, "engine_version": version,
+            "engine_commit": engine_stamp.pinned_commit(),
+            "engine_sha256": engine_stamp.engine_sha256()}
+
+
+def check_identity(record: dict) -> None:
+    """Refuse a record that does not name this block and this build. Fails closed.
+
+    Read by content alone, the 0.9.0 record allocates every integer in the block, so it
+    would authorise a 0.16.0 cell. This is the check that stops it: a record that does
+    not carry an `identity` naming this block, this engine version, this commit and
+    these engine bytes is a record for a different instrument.
+    """
+    expected = build_identity()
+    identity = record.get("identity")
+    if not isinstance(identity, dict):
+        reason = record.get("why")
+        raise RuntimeError(
+            "the allocation record names no block/build identity"
+            + (" (%s)" % reason if reason else "")
+            + ". A record has to name the block and the build it allocates for: the "
+            "720 integers are the ones the 0.9.0 block spent, so the same seeds on "
+            "another build are a different allocation "
+            "(docs/STAGE-B-ALLOCATION-RECORD-0.16.0.md §1)")
+    for field in IDENTITY_FIELDS:
+        found = identity.get(field)
+        if found != expected[field]:
+            noun = "block" if field == "block" else field.replace("_", " ")
+            raise RuntimeError(
+                "the allocation record names %s %r, not %r: it cannot authorise a %s "
+                "cell. The 720 integers were spent by the 0.9.0 block, so a record "
+                "without this block and build is a different allocation "
+                "(docs/STAGE-B-ALLOCATION-RECORD-0.16.0.md §1)"
+                % (noun, found, expected[field], expected["block"]))
+
+
 def assert_runnable(seed: int, record: dict | None = None) -> None:
-    """Refuse to spend a seed that has not been allocated. The guard is the point.
+    """Refuse to spend a seed not allocated for THIS block and this build.
 
     `record` exists so a control can ask what the guard does under an allocation that
     does not exist, without depending on whether the live record does. A control that
     reads the live record stops testing the guard the moment the owner allocates.
+
+    The identity check runs before the allocation check, so a record for another block
+    or build is refused for that reason rather than reported as an unallocated seed.
     """
     if seed in DESIGN_SEEDS:          # consumed design-block seeds: smoke runs only
         return
@@ -238,14 +301,14 @@ def assert_runnable(seed: int, record: dict | None = None) -> None:
     config = config_of(seed)
     if config is None:
         raise RuntimeError(f"seed {seed} is not in the Stage B block 700000001-700000720")
-    if seed not in DESIGN_SEEDS:
-        record = allocation() if record is None else record
-        if not record["allocated"] or seed not in record["seeds"]:
-            raise RuntimeError(
-                f"seed {seed} is pre-assigned but NOT allocated: {record.get('why', '')}. "
-                "Allocating the block is the owner's act (decision record §D2 step 3), "
-                "and a runner that spent a pre-assigned seed would make the guard "
-                "decorative")
+    record = allocation() if record is None else record
+    check_identity(record)
+    if not record.get("allocated") or seed not in (record.get("seeds") or []):
+        raise RuntimeError(
+            f"seed {seed} is pre-assigned but NOT allocated: {record.get('why', '')}. "
+            "Allocating the block is the owner's act (decision record §D2 step 3), "
+            "and a runner that spent a pre-assigned seed would make the guard "
+            "decorative")
 
 
 def eligible(onset: int | None, horizon: int) -> bool:
@@ -485,20 +548,60 @@ def self_test() -> dict:
     checks: dict[str, object] = {}
 
     # 1. the allocation guard, asked against a counterfactual record so the control does
-    #    not quietly invert the day the owner allocates the block
-    empty = {"allocated": False, "seeds": [], "why": "control: nothing allocated"}
+    #    not quietly invert the day the owner allocates the block. The counterfactual
+    #    carries the real identity, so each control tests the half it is named for.
+    named = {"allocated": True, "seeds": [700000001], "identity": build_identity()}
+    empty = {"allocated": False, "seeds": [], "why": "control: nothing allocated",
+             "identity": build_identity()}
     try:
         assert_runnable(700000001, record=empty)
         checks["refuses_a_seed_under_an_empty_allocation"] = False
     except RuntimeError as exc:
         checks["refuses_a_seed_under_an_empty_allocation"] = "NOT allocated" in str(exc)
-    assert_runnable(700000001, record={"allocated": True, "seeds": [700000001]})
-    checks["accepts_a_seed_under_a_record_that_names_it"] = True
+    assert_runnable(700000001, record=named)
+    checks["accepts_a_seed_under_a_record_that_names_the_block_and_build"] = True
     try:
-        assert_runnable(700000002, record={"allocated": True, "seeds": [700000001]})
+        assert_runnable(700000002, record=named)
         checks["refuses_a_seed_the_record_does_not_name"] = False
     except RuntimeError as exc:
         checks["refuses_a_seed_the_record_does_not_name"] = "NOT allocated" in str(exc)
+
+    # 1b. the identity guard. The subject is the committed 0.9.0 record, read from disk
+    #     rather than reconstructed: read by content alone it allocates every integer in
+    #     the block, so this is the record that would authorise a 0.16.0 cell if the
+    #     guard only counted seeds.
+    if LEGACY_ALLOCATION.exists():
+        legacy = json.loads(LEGACY_ALLOCATION.read_text(encoding="utf-8"))
+        try:
+            assert_runnable(700000001, record=legacy)
+            checks["refuses_the_0_9_0_record"] = False
+        except RuntimeError as exc:
+            checks["refuses_the_0_9_0_record"] = (
+                "names no block/build identity" in str(exc)
+                and 700000001 in legacy.get("seeds", [])
+                and legacy.get("allocated") is True)
+    else:
+        checks["refuses_the_0_9_0_record"] = False
+    try:
+        assert_runnable(700000001, record={"allocated": True, "seeds": [700000001]})
+        checks["refuses_a_record_that_names_no_block_or_build"] = False
+    except RuntimeError as exc:
+        checks["refuses_a_record_that_names_no_block_or_build"] = (
+            "names no block/build identity" in str(exc))
+    other_block = dict(named, identity=dict(build_identity(), block="0.9.0"))
+    try:
+        assert_runnable(700000001, record=other_block)
+        checks["refuses_a_record_that_names_another_block"] = False
+    except RuntimeError as exc:
+        checks["refuses_a_record_that_names_another_block"] = (
+            "names block '0.9.0'" in str(exc))
+    other_build = dict(named, identity=dict(build_identity(), engine_commit="0" * 40))
+    try:
+        assert_runnable(700000001, record=other_build)
+        checks["refuses_a_record_that_names_another_build"] = False
+    except RuntimeError as exc:
+        checks["refuses_a_record_that_names_another_build"] = (
+            "names engine commit" in str(exc))
     try:
         assert_runnable(700000721)
         checks["refuses_a_reserved_spare"] = False
@@ -715,7 +818,11 @@ def verify_assembly(path: str | Path, reps: int | None = None) -> dict:
     """
     doc = json.loads(Path(path).read_text(encoding="utf-8"))
     cells = doc.get("cells") or []
-    record = allocation()
+    # An assembly is checked against the allocation of the block it ran. Only an
+    # explicit 0.16.0 stamp selects the new record: an unstamped artifact is not a
+    # 0.16.0 assembly, so it keeps resolving to the 0.9.0 record it was produced under.
+    legacy = doc.get("engine_version") != build_identity()["block"]
+    record = allocation(LEGACY_ALLOCATION if legacy else ALLOCATION)
     allowed = set(record["seeds"]) if record.get("allocated") else set()
     problems: list[str] = []
     notes: list[str] = []

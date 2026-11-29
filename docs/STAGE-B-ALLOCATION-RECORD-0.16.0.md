@@ -3,6 +3,11 @@
 **Status: DRAFT — AWAITING OWNER SIGNATURE. NOTHING IS ALLOCATED, NO CELL HAS RUN, AND NO SEED
 HAS BEEN DRAWN BY THIS DOCUMENT.**
 
+**A resolution-rule preflight run on 2026-11-29 does not pass.** On all **twelve** design-block
+cells the within-configuration onset SD is **0.47–1.25** cycles against the protocol's **3.0**-cycle
+floor, while the same rule passes on the 0.9.0 block's realised onsets. That is a protocol-level
+finding for the owner (§7.1), not a parameter of this record: no threshold, seed, build or prior
+verdict was changed.
 
 **Dated:** 2026-11-24. **Prepared by:** the agent, at the owner's request. **The decision is the
 owner's; the wording of this record is not.** This is the record the owner signs; the machine file a
@@ -157,8 +162,9 @@ parameter in them. Two inherited facts the owner should have in view:
 
 - **The `2:1` shortfall is a property of the 0.9.0 clock and build.** That block scored 47 of 180
   `2:1` worlds; a repeat on the same clock reproduced that fraction by construction (§D14). The
-  0.16.0 onset distribution is **unmeasured**, so the scoreable fraction of each arm on this build is
-  unknown until the block runs — it is not carried over from the 0.9.0 block.
+  0.16.0 onset distribution is now measured on twelve design-block cells and does **not** carry the
+  0.9.x spread (§7.1), but the scoreable fraction of each arm on this build is still unknown until
+  the block runs — it is not carried over from the 0.9.0 block.
 - **The 0.05-nat effect gap is a model, not an identity** (linear in standardised units, across-world
   SD 0.05). Authorising the block does not make it an identity.
 
@@ -191,12 +197,19 @@ deliberate invocation of the runner.
 
 These are preconditions, not parameters, and none of them is satisfied by signing:
 
-1. **The machine record exists at its own path.** This signed document is written as
-   `docs/stage_b_allocation_0.16.0.json` with `allocated: true` and the 720 seeds, and the 0.9.0
-   `docs/stage_b_allocation.json` is left untouched. The runner currently reads only the 0.9.0 path;
-   pointing it at the 0.16.0 record is a code change made **after** signature, and until it exists
-   the allocation cannot spend a seed.
+1. **The machine record exists at its own path, and names this block and build.** The signed
+   document is written as `docs/stage_b_allocation_0.16.0.json`, and the 0.9.0
+   `docs/stage_b_allocation.json` is left untouched. The runner now reads **only** the 0.16.0 path,
+   and it refuses any record that does not carry an `identity` naming **this** block and **this**
+   build — `{"block": "0.16.0", "engine_version": "0.16.0", "engine_commit": …,
+   "engine_sha256": …}`, the block and the three build fields this record's header names —
+   alongside `allocated: true` and the 720 seeds.
 
+   That check is not a formality. The 720 integers are the ones the 0.9.0 block spent, and its
+   record allocates every one of them with `allocated: true`; read by content alone it would
+   authorise a 0.16.0 cell. `--self-test` reads that committed file and proves it is refused, and
+   refuses in the same way a record naming another block, another commit, or no identity at all.
+   What remains is the signature and the file: the agent writes neither.
 2. **A preflight on this build.** `benchmarks.stage_b_runner --self-test` passes, and one consumed
    design-block seed demonstrates that the withholding world, the confirmed-onset predictor and the
    `revision_held_out` endpoint run on 0.16.0. A design-block cell is smoke, not a Stage B cell.
@@ -213,6 +226,58 @@ These are preconditions, not parameters, and none of them is satisfied by signin
    paragraph, §11 and the review-sequencing line were restated to match, with a dated correction note in
    §11. No parameter, horizon, seed, criterion or verdict changed — a status correction owed whether or
    not this allocation is signed.
+
+5. **The resolution rule holds on this build — preflight run 2026-11-29, and it does not pass.**
+   `python -m benchmarks.stage_b_resolution_preflight` applies the protocol's own criterion —
+   within-configuration onset SD of at least **3.0** cycles, reported with the IQR, range and
+   distinct-value count — to all **twelve** design-block cells on 0.16.0. Every configuration fails
+   it (§7.1). This is not build work the agent can close, and no threshold was moved: the bar is read
+   from `docs/di_transition_construct.json`, and it is the number the 0.9.x calibrations passed. The
+   decision it leaves with the owner is named in §7.1.
+
+### 7.1 Resolution-rule preflight on 0.16.0 — does not pass (2026-11-29)
+
+The protocol states the criterion in `docs/stage_b_protocol.json` →
+`eligibility.resolution_rule`. `benchmarks/stage_b_resolution_preflight.py` applies it with the
+construct record's own distribution function and its own bar to the twelve design-block cells (four
+configurations × seeds `20261023`–`20261025`), and writes
+`docs/stage_b_resolution_preflight.json` stamped `engine_version 0.16.0`, `engine_commit 716da31`.
+All twelve cells are uncensored and eligible, so this is not censoring: onset is defined everywhere
+and it lands in a one-to-three-cycle band.
+
+| configuration | onsets (cycles) | SD | IQR | range | distinct | SD as a share of the bar | pass |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `2:1` | 161, 160, 162 | **0.816** | 1.0 | 160–162 | 3 | 0.27 | **no** |
+| `3:1` | 126, 128, 128 | **0.943** | 1.0 | 126–128 | 2 | 0.31 | **no** |
+| `4:1` | 118, 116, 119 | **1.247** | 1.5 | 116–119 | 3 | 0.42 | **no** |
+| `6:1` | 111, 111, 110 | **0.471** | 0.5 | 110–111 | 2 | 0.16 | **no** |
+
+The same rule applied to the **0.9.0** block's realised onsets passes in every configuration — SD
+**16.03** (`2:1`, n = 47), **20.15**, **13.08**, **10.18** (n = 180) — and the construct record's
+0.9.x calibration passes at SD **12.4–27.3**. Those onsets span 200–538 cycles; the 0.16.0 cells
+span 110–162. The change is the build, not the rule.
+
+Three readings, kept apart:
+
+- **What is measured.** The design block does not demonstrate the criterion. That is all the twelve
+  cells say, and it is said with the protocol's own definition rather than a new one.
+- **What it implies for the block.** Under a normal sample model, a 180-world block whose true SD
+  were the design-block value would need its realised variance to be **5.8–40.5×** that estimate to
+  clear 3.0. The bar would come within three standard errors of its sampling distribution only if
+  the twelve cells understated the true SD by **2.1–5.6×**. The preflight does not decide the
+  confirmatory block's realisation; it says the design block is not a demonstration, and a pass
+  would need a spread these cells do not show.
+- **What it does not do.** It does not re-score the 0.9.0 verdict, does not move the 3.0-cycle bar,
+  does not declare the block void, and does not choose between the owner's options. It runs no
+  engine and allocates no seed. It also does not turn the earlier "110–162 in smoke" observation
+  into a result: three cells per configuration rest on two degrees of freedom, which is why the
+  artifact reports the reachability arithmetic and states it as arithmetic.
+
+**The decision this leaves to the owner, not the agent:** whether to sign an allocation whose
+predictor has not demonstrated its own resolution criterion on this build; to re-centre the clock or
+redesign the world so onset varies again; or to amend the criterion in the protocol — a dated
+amendment with its own pre-registration, not an edit to this record. Signing resolves none of the
+three.
 
 ## 8. Signature
 
@@ -243,5 +308,9 @@ block.
 | 0.16.0 rate, 6.49 / 6.62 h, engine stamp | `docs/stage_b_cost_estimate_0.16.0.json` |
 | 0.16.0 per-configuration rates, non-proportionality | `docs/stage_b_rate_check_0.16.0.json` |
 | reliability 0.50, ladder, conjunction rows | `docs/stage_b_protocol.json` → `sample_size` |
+| 0.16.0 onset SD, IQR, range, distinct values, reachability | `docs/stage_b_resolution_preflight.json` |
+| the 3.0-cycle bar and its 0.9.x calibration | `docs/di_transition_construct.json` → `stage_b_measurement_criteria` |
+| the rule as the protocol states it | `docs/stage_b_protocol.json` → `eligibility.resolution_rule` |
+| 0.9.0 realised onset SD by configuration | `docs/stage_b_runner.json` → `cells` |
 | frozen hypothesis, endpoint, eligibility | `docs/STAGE-B-PROTOCOL.md` §§1–4 |
 | build identity | `docs/stage_b_protocol.json` → `engine_version`, `engine_commit`, `engine_sha256` |

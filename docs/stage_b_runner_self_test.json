@@ -2,8 +2,12 @@
   "what_this_is": "The runner's own controls: the allocation guard, the eligibility arithmetic, the scoring shape, and an analysis that both detects a planted relation and fails to detect a flat one. No engine ran and no seed was touched.",
   "checks": {
     "refuses_a_seed_under_an_empty_allocation": true,
-    "accepts_a_seed_under_a_record_that_names_it": true,
+    "accepts_a_seed_under_a_record_that_names_the_block_and_build": true,
     "refuses_a_seed_the_record_does_not_name": true,
+    "refuses_the_0_9_0_record": true,
+    "refuses_a_record_that_names_no_block_or_build": true,
+    "refuses_a_record_that_names_another_block": true,
+    "refuses_a_record_that_names_another_build": true,
     "refuses_a_reserved_spare": true,
     "accepts_a_consumed_design_block_seed": true,
     "eligible_exactly_when_the_follow_up_fits": true,
@@ -18,5 +22,9 @@
   "passed": true,
   "prng_state": 20261107,
   "alpha": 256.0,
-  "no_engine": "No engine ran and no Stage B seed was read or written."
+  "no_engine": "No engine ran and no Stage B seed was read or written.",
+  "engine_version": "0.16.0",
+  "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+  "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+  "runner": "__main__"
 }
