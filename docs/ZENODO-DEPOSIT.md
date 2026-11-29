@@ -27,7 +27,9 @@ dated act rather than a default. The case is recorded in journal §193.
 > release and the version it mints; (2) the two paper records go first**, because a software
 > release cut before them mints a record whose `isDocumentedBy` links point at DOIs that do
 > not exist yet, and that ordering cannot be repaired afterwards. A tag alone mints nothing;
-> the release object is the trigger. See *The route* below for the decision this supersedes.
+> the release object is the trigger. See *The route* below for the decision this supersedes, and
+> `docs/RELEASE-RUNBOOK.md` — **software first** — for the procedure to follow when the
+> time comes.
 
 **Why Zenodo and not arXiv.** The owner's decision of 2026-10-30 was arXiv
 first; the later decision superseded it, and Zenodo is the current venue. The

@@ -2,6 +2,7 @@
 
 **Authors:** Jeremy et al. (Nuera Research)  
 **Draft status:** Hypothesis and evidence review, 2026-10-27; revised 2026-11-06 to record the Tier-1 mechanism ablations reported in Paper 07. Not submitted or published.  
+**License:** CC-BY-4.0 — © 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See [`papers/LICENSE`](LICENSE).
 **Scope:** Candidate curiosity mechanisms. Their internal direction is now measured; no causal efficacy claim is made for an external outcome.
 
 ## Abstract
