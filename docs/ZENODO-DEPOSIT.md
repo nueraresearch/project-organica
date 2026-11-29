@@ -41,12 +41,15 @@ arXiv route can still be taken later without redoing the metadata.
 
 | Record | Type | Version | Metadata file |
 |---|---|---|---|
-| The developmental-structure engine and its preregistered evidence record | software | **v0.16.0** (untagged; identified by commit) | `zenodo/software-v0.16.0.json` |
+| The developmental-structure engine and its preregistered evidence record | software | **v0.16.0** — **tagged** if the release is cut first (the normal path), **untagged** if the record is created by hand first; whichever runs, the version is 0.16.0 | root `.zenodo.json` (release) / `zenodo/software-v0.16.0.json` (manual fallback) |
 | Paper 01 — Developmental structure formation | publication (preprint) | 1.0.0 | `zenodo/paper-01-preprint.json` |
 | Paper 02 — Persistent structural provenance | publication (preprint) | 1.0.0 | `zenodo/paper-02-preprint.json` |
 
-**The software record carries v0.16.0, archived from a resolved commit and carrying no tag.**
-It carried v0.10.0 until 2026-11-02 and v0.12.0 from 2026-11-06, each time for the same
+**The software record carries v0.16.0, on whichever of two paths runs first.** If the GitHub
+release is cut before the record exists, the tag names the version and Zenodo's integration
+mints the record from root `.zenodo.json`. If the record is created by hand first, no tag
+exists and the archive is taken from a resolved commit, whose SHA (`software_commit` in the
+manifest) is the identifier. It carried v0.10.0 until 2026-11-02 and v0.12.0 from 2026-11-06, each time for the same
 reason: the archived tree has to carry the evidence its own manuscripts cite. **The same check
 moved it again on 2026-11-29.** Paper 02's reference-rate paragraph cites
 `docs/self_sourced_reference.json` — the 0.0 % per-claim reference, re-derived on 2026-11-23
@@ -55,10 +58,11 @@ before it: `v0.6.0` through `v0.12.0`, and `audit-trace-v1`. A `v0.12.0` tree th
 carry Paper 02 as it now stands, and `python -m benchmarks.deposit_bundle --check` reported
 **41 cited, 1 missing**. The record is now archived from the resolved commit at version
 **0.16.0** — the version `pyproject.toml`, `organica/__init__.py` and `CITATION.cff` already
-declare, and whose changelog heading still reads *(unreleased)*. **No tag is cut for 0.16.0:**
-tagging is the owner's release act, so the commit SHA (`software_commit` in the manifest) is
-the identifier, which is the pattern the 0.11.0 archive used. The check now reports **0**
-missing.
+declare, and whose changelog heading still reads *(unreleased)*. **Whether a tag is cut for
+0.16.0 is the owner's release act, not a step in this document.** Until it is, the commit SHA
+(`software_commit` in the manifest) is the identifier, which is the pattern the 0.11.0 archive
+used; once it is, the tag is the identifier and `docs/RELEASE-RUNBOOK.md` is the procedure.
+The check now reports **0** missing.
 
 **The engine is not frozen in this tree, and the record now says so.** The `v0.9.0` tag
 remains the archival reference for the frozen Organica 1 engine and does not move, but the

@@ -2,7 +2,7 @@
 
 **Author:** Jeremy Beebe (Nuera RDL) — https://orcid.org/0009-0009-2394-9714 — jeremy@nueraresearch.com
 **Draft status:** First draft, 2026-11-06. Numbers in the three results tables are checked mechanically against `docs/verdicts.json` and `docs/phase_k_results.json` by `tests/test_reversals_paper_numbers.py`. No external citation is made in this draft; see §9. Not submitted or published.
-**License:** CC-BY-4.0 — © 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See [`papers/LICENSE`](LICENSE).
+**License:** CC-BY-4.0. Copyright 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See `papers/LICENSE`.
 **Scope:** Organica 1; the five preregistered architecture predictions of Ablation Study 2, and the matched mechanism ablations of Phase K.
 **Repository:** [`nueraresearch/project-organica`](https://github.com/nueraresearch/project-organica), branch `master`.
 
