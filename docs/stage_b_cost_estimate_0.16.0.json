@@ -1,0 +1,118 @@
+{
+  "estimated": true,
+  "planning_only": true,
+  "no_seed_allocated": true,
+  "worlds": 720,
+  "cycles_total": 366120,
+  "measured_seconds_per_cycle": {
+    "min": 0.054242,
+    "mean": 0.063806,
+    "max": 0.074053
+  },
+  "measured_from": [
+    {
+      "configuration": "2:1",
+      "design_block_cell": 20261023,
+      "cycles": 639,
+      "seconds": 41.64
+    },
+    {
+      "configuration": "2:1",
+      "design_block_cell": 20261024,
+      "cycles": 639,
+      "seconds": 47.32
+    },
+    {
+      "configuration": "2:1",
+      "design_block_cell": 20261025,
+      "cycles": 639,
+      "seconds": 43.53
+    },
+    {
+      "configuration": "3:1",
+      "design_block_cell": 20261023,
+      "cycles": 504,
+      "seconds": 34.93
+    },
+    {
+      "configuration": "3:1",
+      "design_block_cell": 20261024,
+      "cycles": 504,
+      "seconds": 32.73
+    },
+    {
+      "configuration": "4:1",
+      "design_block_cell": 20261023,
+      "cycles": 462,
+      "seconds": 25.69
+    },
+    {
+      "configuration": "4:1",
+      "design_block_cell": 20261024,
+      "cycles": 462,
+      "seconds": 29.79
+    },
+    {
+      "configuration": "6:1",
+      "design_block_cell": 20261023,
+      "cycles": 429,
+      "seconds": 23.27
+    },
+    {
+      "configuration": "6:1",
+      "design_block_cell": 20261024,
+      "cycles": 429,
+      "seconds": 24.18
+    },
+    {
+      "configuration": "6:1",
+      "design_block_cell": 20261025,
+      "cycles": 429,
+      "seconds": 28.22
+    }
+  ],
+  "per_configuration": {
+    "2:1": {
+      "worlds": 180,
+      "cycles_per_world": 639,
+      "serial_hours": 2.04
+    },
+    "3:1": {
+      "worlds": 180,
+      "cycles_per_world": 504,
+      "serial_hours": 1.61
+    },
+    "4:1": {
+      "worlds": 180,
+      "cycles_per_world": 462,
+      "serial_hours": 1.47
+    },
+    "6:1": {
+      "worlds": 180,
+      "cycles_per_world": 429,
+      "serial_hours": 1.37
+    }
+  },
+  "serial_hours": 6.49,
+  "serial_hours_spread": {
+    "low": 5.52,
+    "high": 7.53
+  },
+  "wall_hours_by_workers": {
+    "1": 6.53,
+    "2": 3.26,
+    "4": 1.63,
+    "8": 1.63
+  },
+  "cpu_count": 4,
+  "parallel_efficiency": 0.994,
+  "assumptions": [
+    "cost is proportional to the cycles a cell processes, which three cells of one configuration cannot test",
+    "every configuration costs the same per cycle; the measured rate is from 6:1 only",
+    "wall clock assumes linear speedup up to the CPU count scaled by the measured two-worker efficiency, with no I/O contention and no pause"
+  ],
+  "engine_version": "0.16.0",
+  "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+  "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+  "runner": "__main__"
+}

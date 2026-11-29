@@ -496,9 +496,9 @@ def build() -> dict:
     return {
         "what_this_is": "The Stage B protocol's arithmetic: block size, run horizon "
                         "and seed block, assembled from the construct record and "
-                        "checked against it. No confirmatory Stage B engine run or "
-                        "seed allocation, and no relation between onset and behaviour "
-                        "computed.",
+                        "checked against it. It allocates no seed and runs no engine "
+                        "itself: the 0.9.0 block's 720-world run is recorded in "
+                        "docs/stage_b_runner.json, and no 0.16.0 world has run.",
         "status": {
             "authorised": True,
             "authorised_on": "2026-11-03",
@@ -534,12 +534,35 @@ def build() -> dict:
                                               "record exists "
                                               "(benchmarks/stage_b_runner.py)",
                 "worlds_generated": 0,
+                "worlds_generated_note": "as of the 2026-11-03 resolution; the 0.9.0 "
+                                         "block generated its 720 worlds on "
+                                         "2026-11-04 (docs/stage_b_runner.json)",
                 "resolves_when": "a dated decision records which world family the run uses and "
                                  "what the predictor or endpoint becomes in it",
             },
             "seeds_allocated": 0,
             "worlds_run": 0,
-            "statement": "Stage B is authorised by the owner on 2026-11-03 (docs/AUTHORISATION-STAGE-B.md). The block remains a candidate: authorisation is a decision and allocating it is a separate act. No confirmatory Stage B world has run and no relation has been computed.",
+            "counts_scope": "both counts are for the 0.16.0 block only: no seed of the "
+                            "724-integer block has been allocated and no 0.16.0 "
+                            "world has run. They are not a statement about the "
+                            "0.9.0 block, which ran",
+            "prior_block": {
+                "block": "the 0.9.0 Stage B block",
+                "allocated_on": "2026-11-03",
+                "ran_on": "2026-11-04",
+                "worlds_run": 720,
+                "eligible_scored": 587,
+                "verdict": "NOT SUPPORTED",
+                "artifact": "docs/stage_b_runner.json",
+                "results_page": "docs/stage_b_results.md",
+                "re_scored": False,
+                "is_a_replication": False,
+                "note": "the 0.16.0 block is a second use of the same pre-assigned "
+                        "seeds on a different engine, not a replication of this "
+                        "verdict (docs/STAGE-B-ALLOCATION-RECORD-0.16.0.md section 1; "
+                        "docs/DECISION-STAGE-B-SEQUENCE.md section D15)",
+            },
+            "statement": "Stage B is authorised by the owner on 2026-11-03 (docs/AUTHORISATION-STAGE-B.md). The 0.9.0 block was allocated on 2026-11-03 and ran on 2026-11-04: 720 worlds, 587 eligible and scored, verdict NOT SUPPORTED (docs/stage_b_runner.json; docs/stage_b_results.md), and that verdict is not re-scored. No seed of the 724-integer block is allocated to 0.16.0 and no 0.16.0 world has run; the 0.16.0 allocation record is drafted and unsigned (docs/STAGE-B-ALLOCATION-RECORD-0.16.0.md).",
         },
         "predictor": {
             "name": "confirmed onset of DI",
@@ -882,8 +905,10 @@ def build() -> dict:
             "closed_form_reproduces_it": floor_worlds == PUBLISHED_FLOOR,
             "status_field_as_published": signres.get("status"),
         },
-        "no_engine": "No engine ran, no seed was spent, no world was generated, and no "
-                     "coefficient was computed. This artifact is a protocol.",
+        "no_engine": "No engine ran to write this artifact: no seed was spent, no world "
+                     "was generated and no coefficient was computed here. The 0.9.0 "
+                     "block's 720-world run is a separate artifact "
+                     "(docs/stage_b_runner.json); no 0.16.0 world has run.",
     }
 
 

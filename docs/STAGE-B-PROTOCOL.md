@@ -1,7 +1,12 @@
 # Stage B — protocol, complete draft for independent methods review
 
-**Status: AUTHORISED, NOT RUN. Stage B was authorised on 2026-11-03; no seed is allocated and no world has
-run.** The authorisation is [`docs/AUTHORISATION-STAGE-B.md`](AUTHORISATION-STAGE-B.md); this document
+**Status: AUTHORISED; THE 0.9.0 BLOCK RAN AND RETURNED `NOT SUPPORTED`; THE 0.16.0 BLOCK IS DRAFTED AND
+UNSIGNED.** Stage B was authorised on 2026-11-03. The 0.9.0 block spent the 720 pre-assigned seeds on
+2026-11-04: **720 worlds, 587 eligible and scored, `NOT SUPPORTED`**
+([`docs/stage_b_runner.json`](stage_b_runner.json), [`docs/stage_b_results.md`](stage_b_results.md)), and that
+verdict is not re-scored here. No seed of the 724-integer block is allocated to 0.16.0, no 0.16.0 world has run,
+and [`docs/STAGE-B-ALLOCATION-RECORD-0.16.0.md`](STAGE-B-ALLOCATION-RECORD-0.16.0.md) is drafted and unsigned.
+The authorisation is [`docs/AUTHORISATION-STAGE-B.md`](AUTHORISATION-STAGE-B.md); this document
 specifies the run it permits. Every number here is written by
 `benchmarks/stage_b_protocol.py` into `docs/stage_b_protocol.json`, and `tests/test_stage_b_protocol.py` asserts
 this document against that artifact.
@@ -11,8 +16,9 @@ onset means*; this document specifies *what would be done with it*, and it reope
 parameter comes from the construct record it is cited rather than restated, because a protocol that copies a
 constant is a second place for it to drift.
 
-**One thing this document cannot say, and does not:** whether the relation exists. **No relation between onset
-and behaviour has been computed** — not on the 240 stored records, not on any new world. That is the design's
+**One thing this document cannot say, and does not:** whether the relation exists on 0.16.0. The 0.9.0 block did
+run it and returned **`NOT SUPPORTED`** (720 worlds, 587 scored, 2026-11-04); **no relation has been computed on
+0.16.0** — not on any stored record, not on any 0.16.0 world. That is the design's
 central discipline: the predictor was fixed on measurement grounds precisely so that this study could test it
 without first having to decide what it means while looking at the outcome.
 
@@ -686,11 +692,21 @@ corrections**, because a record that shows only its final favourable numbers has
 
 ## 11. State
 
-**Stage B is authorised, and it has not been run.** The owner recorded the authorisation on 2026-11-03 against
-commit `d16d8ae`, in [`docs/AUTHORISATION-STAGE-B.md`](AUTHORISATION-STAGE-B.md), after the three machine passes
-recorded in §D5 of [`docs/DECISION-STAGE-B-SEQUENCE.md`](DECISION-STAGE-B-SEQUENCE.md). **No seed is allocated, no
-world is generated, no run is started and no result exists**: an authorisation is a decision and the allocation it
-permits is a separate act. §7 of `docs/INDEPENDENT-METHODS-REVIEW.md` **stays empty**, so the evidence preceding
+**Stage B is authorised. The 0.9.0 block ran and returned `NOT SUPPORTED`; the 0.16.0 block is drafted and
+unsigned.** The owner recorded the authorisation on 2026-11-03 against commit `d16d8ae`, in
+[`docs/AUTHORISATION-STAGE-B.md`](AUTHORISATION-STAGE-B.md), after the three machine passes recorded in §D5 of
+[`docs/DECISION-STAGE-B-SEQUENCE.md`](DECISION-STAGE-B-SEQUENCE.md). The 0.9.0 block was allocated on 2026-11-03
+and ran 720 worlds on 2026-11-04 (587 eligible and scored, `NOT SUPPORTED`; `docs/stage_b_runner.json`), and that
+verdict is not re-scored here. For **0.16.0**: **no seed is allocated, no 0.16.0 world is generated, no 0.16.0 run
+is started and no result exists** — an authorisation is a decision and the allocation it permits is a separate
+act, and [`docs/STAGE-B-ALLOCATION-RECORD-0.16.0.md`](STAGE-B-ALLOCATION-RECORD-0.16.0.md) is the unsigned draft
+of that act.
+
+**Status correction, 2026-11-27.** This section's earlier wording said Stage B "has not been run" and that no
+result exists. That was true when it was written on 2026-11-02 and false from 2026-11-04, when the 0.9.0 block
+ran. The correction records the block's own verdict and changes no parameter: the hypothesis, predictor, endpoint,
+four falsifiers, outcomes table, reliability assumption, ladder, horizons, cost arithmetic and the 720 pre-assigned
+seeds are exactly as they were. §7 of `docs/INDEPENDENT-METHODS-REVIEW.md` **stays empty**, so the evidence preceding
 this run is three machine passes from two model families and no independent human review, and any publication must
 say so rather than leave it to be inferred.
 
@@ -739,6 +755,6 @@ Three properties of that route are recorded here because a later reader will loo
 - **A pre-pass can stop the run and cannot start it.** A blocking finding fixes the protocol and restarts the
   sequence. A clean finding is not a licence: the licence is step 2, and it is the owner's.
 
-**Stage B is authorised, but not by this section.** No seed is allocated, no world is generated, no run is started and
-no relation between onset and behaviour has been computed. What has changed is that the route no longer depends on
-finding a person who satisfies §2.
+**Stage B is authorised, but not by this section.** For the 0.16.0 block no seed is allocated, no world is
+generated, no run is started and no relation has been computed; the 0.9.0 block ran and its verdict is recorded in
+§11. What has changed is that the route no longer depends on finding a person who satisfies §2.

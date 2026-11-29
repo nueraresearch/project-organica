@@ -3,6 +3,7 @@
 **Status: DRAFT — AWAITING OWNER SIGNATURE. NOTHING IS ALLOCATED, NO CELL HAS RUN, AND NO SEED
 HAS BEEN DRAWN BY THIS DOCUMENT.**
 
+
 **Dated:** 2026-11-24. **Prepared by:** the agent, at the owner's request. **The decision is the
 owner's; the wording of this record is not.** This is the record the owner signs; the machine file a
 runner reads is a separate dated artifact (see §7).
@@ -59,30 +60,54 @@ the record and not of the fine print:
 | bound if every world ran 600 cycles | **144,000** | `stage_b_protocol.json` → `cost.cycles_if_every_world_ran_600` |
 | relative to Phase L | **2.5925×** | `stage_b_protocol.json` → `cost.relative_to_phase_l` |
 
-### 2.2 Measured rate, and the two committed totals
+### 2.2 Measured rate on 0.16.0
 
-`docs/stage_b_cost_estimate.json` measures **10 design-block cells** at
-**0.235431–0.318279 s/cycle** (mean **0.286542**) and reports **29.14 serial hours**
-(23.94–32.37), or **3.67 wall hours on eight workers** at the measured two-worker efficiency of
-0.994. Its cycle total is **366,120**, from per-world counts of 639 / 504 / 462 / 429.
+`docs/stage_b_cost_estimate_0.16.0.json` re-times the **same 10 design-block cells** on the shipped
+build, run with `--no-cache` and one cell at a time: **0.054242–0.074053 s/cycle**, mean
+**0.063806**, which is **4.49× faster** than the 0.9.x rate below. The cells are consumed design
+seeds (`20261023`–`20261025`), not Stage B seeds; nothing was allocated and no confirmatory world
+ran. The measurement is stamped `engine_version 0.16.0`, `engine_commit 716da31`.
 
-**The two committed totals differ by 7,200 cycles and the difference is not a re-measurement.** It is
-the horizon set: the protocol multiplies its median horizons (649/514/472/439) by 180, and the cost
-estimate multiplies the per-world counts it was built from (639/504/462/429) by 180. This record does
-not silently choose one. Restated at 373,320 cycles the measured rate gives **24.4–33.0 serial
-hours** (29.7 at the mean, 3.7 on eight workers); at 366,120 it gives the committed 29.14 / 3.67.
+| total cycles | where it comes from | 0.9.x at 0.286542 s/cycle | 0.16.0 at 0.063806 s/cycle |
+| --- | --- | --- | --- |
+| **366,120** | the estimate's per-world counts, 639/504/462/429 | **29.14 serial h** (23.94–32.37) | **6.49 serial h** (5.52–7.53) |
+| **373,320** | the protocol's median horizons, 649/514/472/439 | **29.71 serial h** | **6.62 serial h** (5.62–7.68) |
+| the 7,200-cycle difference | 720 worlds × 10 cycles | 0.57 h | **0.13 h** |
+
+At the same two-worker efficiency of 0.994 the 0.16.0 rate gives **1.63 wall hours on four workers**
+at 366,120 cycles and **1.66** at 373,320. Per configuration at the protocol's horizons: `2:1`
+**2.07 h**, `3:1` **1.64 h**, `4:1` **1.51 h**, `6:1` **1.40 h**.
+
+**The 7,200-cycle difference is not a re-measurement.** It is the horizon set: the protocol
+multiplies its median horizons by 180, and the cost estimate multiplies the per-world counts it was
+built from (horizon − 1, because the last test cycle is scored from the window it opens) by 180. This
+record still does not choose one: 6.49 and 6.62 are the same measurement applied to both totals.
+
+The 0.9.x artifacts (`docs/stage_b_cost_estimate.json`, `docs/stage_b_rate_check.json`) are left
+exactly as committed, because they are the record of what that build cost. The 0.16.0 measurement is
+written beside them as `docs/stage_b_cost_estimate_0.16.0.json` and
+`docs/stage_b_rate_check_0.16.0.json`, and neither replaces the other.
 
 ### 2.3 What the cost is not
 
-- **It is not measured on 0.16.0.** Both the rate check and the estimate predate this build and carry
-  **no engine stamp** (`engine_version` is absent from both artifacts). The 0.16.0 pipeline is not the
-  pipeline those ten cells ran.
+- **It is measured on one machine, one serial run per cell, and one build.** The ten cells above ran
+  one at a time on a **4-CPU** VM; the 0.9.x artifact recorded **8 CPUs**, and its cells did not record
+  how many workers shared the machine, so the wall-hour columns are not like-for-like across machines.
+  Only the seconds-per-cycle figures are compared here. The parallel efficiency of 0.994 is carried
+  from the 0.9.x two-worker smoke and was **not** re-measured on this build, so 1.63 wall hours is a
+  projection from a serial measurement, not a parallel one.
+- **The rate is not the only thing that changed between the builds.** In the same ten smoke cells the
+  onsets on 0.16.0 are **110–162 cycles**, against 219–530 on the design block, and the `2:1` seed
+  `20261023` that was **censored** there confirms at 161. That is a design difference seen in smoke,
+  **not a Stage B result**: it does not re-score 0.9.0, it is not a measurement of onset, and the
+  horizons in §2.1 are still the 0.9.x medians. It is why precondition 2 exists.
 - **It is planning-only and wall-clock only.** No monetary cost is claimed, no cluster is named, and
-  the estimate's own assumptions say the per-cycle rate is measured from one configuration and that
-  wall clock assumes linear speedup with no I/O contention.
-- **It must be re-measured before the first cell**, with the runner's own `--rate-check` and
-  `--estimate` on this build. Until then the honest restatement is a range: **≈24–33 serial hours,
-  ≈3.7–7.3 wall hours at 8/4 workers, 373,320 cycles at the protocol's horizons.**
+  the estimate assumes the per-cycle rate transfers across configurations through the cycle count.
+  `docs/stage_b_rate_check_0.16.0.json` still returns `proportional_within_measured_range: false`,
+  exactly as the 0.9.x check did, so that assumption remains untested by this measurement.
+- **It has to be re-run if the machine or the build changes.** 0.063806 s/cycle is a property of this
+  build on this hardware: a campaign on other hardware, or on a later build, re-runs `--rate-check`
+  and `--estimate` rather than quoting it.
 
 ## 3. The reliability assumption, restated
 
@@ -171,15 +196,23 @@ These are preconditions, not parameters, and none of them is satisfied by signin
    `docs/stage_b_allocation.json` is left untouched. The runner currently reads only the 0.9.0 path;
    pointing it at the 0.16.0 record is a code change made **after** signature, and until it exists
    the allocation cannot spend a seed.
+
 2. **A preflight on this build.** `benchmarks.stage_b_runner --self-test` passes, and one consumed
    design-block seed demonstrates that the withholding world, the confirmed-onset predictor and the
    `revision_held_out` endpoint run on 0.16.0. A design-block cell is smoke, not a Stage B cell.
-3. **A measured cost on this build.** `--rate-check` and `--estimate` are re-run on 0.16.0 so the cost
-   in §2 is measured rather than inherited from cells that predate the build.
-4. **The protocol's status block stops saying "NOT RUN".** `docs/stage_b_protocol.json` and
-   `docs/STAGE-B-PROTOCOL.md` currently carry `seeds_allocated: 0`, `worlds_run: 0` and "No
-   confirmatory Stage B world has run", which the 2026-11-04 block already contradicts. That is a
-   factual correction owed whether or not this allocation is signed.
+3. **A measured cost on this build — done 2026-11-27.** `--rate-check` and `--estimate` were re-run
+   on 0.16.0 over the ten design-block cells and written to `stage_b_cost_estimate_0.16.0.json` and
+   `stage_b_rate_check_0.16.0.json`: **0.063806 s/cycle**, **6.49 serial hours** at the estimate's
+   366,120 cycles and **6.62** at the protocol's 373,320. What remains open is not the measurement but
+   its scope — one 4-CPU machine, one serial run per cell, and a parallel efficiency carried from the
+   0.9.x smoke (§2.3). Re-run it if the campaign runs on different hardware or a later build.
+4. **The protocol's status block stops saying "NOT RUN" — done 2026-11-27.** `docs/stage_b_protocol.json`
+   now scopes `seeds_allocated: 0` and `worlds_run: 0` to the 0.16.0 block and records the 0.9.0 block
+   under `status.prior_block`: 720 worlds, 587 eligible and scored, `NOT SUPPORTED`, `re_scored: false`,
+   `is_a_replication: false`. `docs/STAGE-B-PROTOCOL.md`'s header, its "no relation has been computed"
+   paragraph, §11 and the review-sequencing line were restated to match, with a dated correction note in
+   §11. No parameter, horizon, seed, criterion or verdict changed — a status correction owed whether or
+   not this allocation is signed.
 
 ## 8. Signature
 
@@ -205,8 +238,10 @@ block.
 | 720 remain spent; repeat not authorised | `docs/DECISION-STAGE-B-SEQUENCE.md` §D14 |
 | later engine is a different instrument | `docs/DECISION-STAGE-B-SEQUENCE.md` §D15 |
 | horizons, 373,320 cycles, 2.5925× | `docs/stage_b_protocol.json` → `clock`, `cost` |
-| 366,120 cycles, 0.286542 s/cycle, 29.14 h | `docs/stage_b_cost_estimate.json` |
-| measured rate ranges and non-proportionality | `docs/stage_b_rate_check.json` |
+| 366,120 cycles, 0.286542 s/cycle, 29.14 h (**0.9.x**, historical) | `docs/stage_b_cost_estimate.json` |
+| 0.9.x rate ranges and non-proportionality | `docs/stage_b_rate_check.json` |
+| 0.16.0 rate, 6.49 / 6.62 h, engine stamp | `docs/stage_b_cost_estimate_0.16.0.json` |
+| 0.16.0 per-configuration rates, non-proportionality | `docs/stage_b_rate_check_0.16.0.json` |
 | reliability 0.50, ladder, conjunction rows | `docs/stage_b_protocol.json` → `sample_size` |
 | frozen hypothesis, endpoint, eligibility | `docs/STAGE-B-PROTOCOL.md` §§1–4 |
 | build identity | `docs/stage_b_protocol.json` → `engine_version`, `engine_commit`, `engine_sha256` |

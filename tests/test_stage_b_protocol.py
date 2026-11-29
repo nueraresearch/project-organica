@@ -143,7 +143,21 @@ def test_authorised_but_nothing_is_spent(stage, text):
 
     assert "No engine ran" in stage["no_engine"]
 
-    assert "**Status: AUTHORISED, NOT RUN." in text
+    assert "**Status: AUTHORISED; THE 0.9.0 BLOCK RAN" in text
+
+    prior = stage["status"]["prior_block"]
+
+    assert prior["worlds_run"] == 720 and prior["eligible_scored"] == 587
+
+    assert prior["verdict"] == "NOT SUPPORTED" and prior["re_scored"] is False
+
+    assert prior["is_a_replication"] is False
+
+    assert "0.16.0 block only" in stage["status"]["counts_scope"]
+
+    assert "not re-scored" in stage["status"]["statement"]
+
+    assert "no 0.16.0 world has run" in stage["status"]["statement"]
 
     assert "candidate block is not an allocation" in text
 
@@ -151,15 +165,24 @@ def test_authorised_but_nothing_is_spent(stage, text):
 
 
 
-def test_no_relation_has_been_computed(stage, text):
+def test_no_relation_has_been_computed_on_0_16_0(stage, text):
 
-    """The design's whole discipline: the predictor was fixed before any outcome."""
+    """The design's discipline, scoped to the build this protocol is for.
 
-    assert "no relation between onset and behaviour" in stage["what_this_is"].lower()
+    The 0.9.0 block did compute the relation and returned NOT SUPPORTED, so the
+    unscoped claim that none has been computed is stale. What must stay true is that
+    no relation exists on 0.16.0 and that the block that ran is recorded, not hidden.
+    """
+
+    assert "no 0.16.0 world has run" in stage["what_this_is"].lower()
+
+    assert stage["status"]["prior_block"]["verdict"] == "NOT SUPPORTED"
 
     flat = " ".join(text.lower().split())   # the sentence wraps across a line
 
-    assert "no relation between onset and behaviour has been computed" in flat
+    assert "no relation has been computed on 0.16.0" in flat
+
+    assert "not supported" in flat
 
 
 

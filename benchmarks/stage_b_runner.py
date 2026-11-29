@@ -860,6 +860,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="ask whether a cell's cost is per cycle or per world")
     parser.add_argument("--estimate", action="store_true",
                         help="project the block's wall clock from cells that have run")
+    parser.add_argument("--estimate-out",
+                        help="where --estimate writes (default docs/stage_b_cost_estimate.json)")
+    parser.add_argument("--rate-check-out",
+                        help="where --rate-check writes (default docs/stage_b_rate_check.json)")
     parser.add_argument("--no-cache", action="store_true")
     parser.add_argument("--budget", type=float, default=None)
     args = parser.parse_args(argv)
@@ -915,7 +919,8 @@ def main(argv: list[str] | None = None) -> int:
         cells = [json.loads(p.read_text(encoding="utf-8"))
                  for p in sorted(CACHE.glob("cell_*.json"))]
         result = rate_proportionality(cells)
-        RATE_CHECK_OUT.write_text(json.dumps(engine_stamp.stamp(result), indent=2) + "\n", encoding="utf-8")
+        target = Path(args.rate_check_out) if args.rate_check_out else RATE_CHECK_OUT
+        target.write_text(json.dumps(engine_stamp.stamp(result), indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result, indent=2))
         return 0
 
@@ -930,7 +935,8 @@ def main(argv: list[str] | None = None) -> int:
                 done = sum(c["engine_seconds"] for c in smoke["cells"])
                 efficiency = done / smoke["wall_seconds"] / smoke["workers"]
         result = cost_estimate(cells, efficiency=efficiency)
-        ESTIMATE_OUT.write_text(json.dumps(engine_stamp.stamp(result), indent=2) + "\n", encoding="utf-8")
+        target = Path(args.estimate_out) if args.estimate_out else ESTIMATE_OUT
+        target.write_text(json.dumps(engine_stamp.stamp(result), indent=2) + "\n", encoding="utf-8")
         print(json.dumps({k: v for k, v in result.items() if k != "measured_from"},
                          indent=2))
         return 0

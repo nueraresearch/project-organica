@@ -1,0 +1,79 @@
+{
+  "checked": true,
+  "cells": 10,
+  "configurations": [
+    "2:1",
+    "3:1",
+    "4:1",
+    "6:1"
+  ],
+  "fit": {
+    "slope_seconds_per_cycle": 0.090353,
+    "intercept_seconds": -13.28,
+    "r_squared": 0.9267
+  },
+  "per_configuration": {
+    "2:1": {
+      "cells": 3,
+      "cycles_per_cell": [
+        639
+      ],
+      "rate_min": 0.065164,
+      "rate_mean": 0.069113,
+      "rate_max": 0.074053,
+      "seconds": [
+        41.64,
+        47.32,
+        43.53
+      ]
+    },
+    "3:1": {
+      "cells": 2,
+      "cycles_per_cell": [
+        504
+      ],
+      "rate_min": 0.06494,
+      "rate_mean": 0.067123,
+      "rate_max": 0.069306,
+      "seconds": [
+        34.93,
+        32.73
+      ]
+    },
+    "4:1": {
+      "cells": 2,
+      "cycles_per_cell": [
+        462
+      ],
+      "rate_min": 0.055606,
+      "rate_mean": 0.060043,
+      "rate_max": 0.064481,
+      "seconds": [
+        25.69,
+        29.79
+      ]
+    },
+    "6:1": {
+      "cells": 3,
+      "cycles_per_cell": [
+        429
+      ],
+      "rate_min": 0.054242,
+      "rate_mean": 0.058796,
+      "rate_max": 0.065781,
+      "seconds": [
+        23.27,
+        24.18,
+        28.22
+      ]
+    }
+  },
+  "shared_rate_interval": null,
+  "proportional_within_measured_range": false,
+  "decision_rule": "proportional iff the per-configuration rate ranges intersect; declared before the cells it judges were run",
+  "what_this_cannot_show": "a per-world charge that scales with the cycle count is indistinguishable from a per-cycle charge here, because no cell varies its cycle count inside a configuration; and a cell does not record how many workers shared the machine, so a cross-configuration difference may be load rather than configuration",
+  "engine_version": "0.16.0",
+  "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+  "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+  "runner": "__main__"
+}

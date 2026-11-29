@@ -85,7 +85,8 @@ def test_the_capacity_table_keeps_its_unknowns() -> None:
 
 
 def test_stage_b_compute_figure_agrees_with_the_artifact() -> None:
-    estimate = json.loads((ROOT / "docs" / "stage_b_cost_estimate.json").read_text(encoding="utf-8"))
+    estimate = json.loads(
+        (ROOT / "docs" / "stage_b_cost_estimate_0.16.0.json").read_text(encoding="utf-8"))
     hours = estimate["cycles_total"] * estimate["measured_seconds_per_cycle"]["mean"] / 3600
     assert f"about {round(hours)} hours" in text().lower(), round(hours)
 

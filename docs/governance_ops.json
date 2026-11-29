@@ -93,13 +93,13 @@
         "docs/DIVERGENCE-MECHANISM-RESULTS.md": "d71a0c5a43c18ad48f8fd3d3a7b577c2b0044523ceff83237756b49f37b155cf"
       },
       "claim:C007": {
-        "docs/CONTEXT.md": "9c84289a087f94e9c640f0ab6dcc36c3ecf40dd60e0be8366b0bcddb3bd63b8f"
+        "docs/CONTEXT.md": "d107a91719245d6412a1ca0e6b2ce268c6228f2e95a58e7f3ed5226bc9d493f1"
       },
       "claim:C008": {
-        "docs/CONTEXT.md": "9c84289a087f94e9c640f0ab6dcc36c3ecf40dd60e0be8366b0bcddb3bd63b8f"
+        "docs/CONTEXT.md": "d107a91719245d6412a1ca0e6b2ce268c6228f2e95a58e7f3ed5226bc9d493f1"
       },
       "claim:C009": {
-        "docs/CONTEXT.md": "9c84289a087f94e9c640f0ab6dcc36c3ecf40dd60e0be8366b0bcddb3bd63b8f"
+        "docs/CONTEXT.md": "d107a91719245d6412a1ca0e6b2ce268c6228f2e95a58e7f3ed5226bc9d493f1"
       },
       "claim:C010": {
         "docs/FORCE-MATRIX-RESULTS.md": "733a4a4a2748d4b028aa994d89fe5b9e6c8ad292194317bfb32bd267484bf75c",
@@ -309,7 +309,7 @@
         "docs/AI-REVIEW-2026-11-02.md": "d43b96a497fd0c43537f62f3a8b2c6ecbf268295fd20bf39d3854d57a9d3165e",
         "docs/AI-REVIEW-2026-11-03.md": "1aef1c41bbb4f7d3ece7134d6dbff6065bfa79299f850918e680d641675eaf3e",
         "docs/AI-REVIEW-2026-11-03-chatgpt.md": "7fd3f5cf03da6f8dbadc027c9bcd49f9f083074c3ee2f71aadf3bb40e7dd3f05",
-        "docs/STAGE-B-PROTOCOL.md": "f581cfd89a2ad475f53222f35e794e378ba6014ab251c16f6f50eab04d0b5c5d"
+        "docs/STAGE-B-PROTOCOL.md": "851ed8e49ac0772f6c027ec3d7110ea19f696c455c47d139fe0f6d4374deed74"
       },
       "decision:DECISION-STORE-TIME-ROLE-RECORD": {
         "docs/transfer_provenance.json": "d64aa6bbae1f9924aa914f6fca755440ed0ce72be2d8676f5fc2ffbca455dae9",
