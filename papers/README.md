@@ -19,6 +19,20 @@ The manifesto's original agenda names four papers. `00` is a philosophical frami
 
 **The next milestone is the deposit of Papers 01 and 02** — the upload, which mints a public DOI and is the owner's action alone. The inventory now reads eight manuscript files and still zero published, and the published count will keep reading zero until a DOI exists: *ready to deposit* is a property of a package, not of the inventory.
 
+## Building the deposit from a fresh workspace
+
+The PDFs and bundles are disposable — `papers/build/` and `.scratch/deposit/` are gitignored — and neither pandoc nor pdfLaTeX is part of this repository. One command re-creates all of it:
+
+```bash
+python -m benchmarks.paper_build            # pinned toolchain, both PDFs, four bundles, manifest
+python -m benchmarks.paper_build --check    # exit 1 if anything is absent or its checksum moved
+python -m benchmarks.zenodo_upload          # the upload payload, in one place, with the checklist
+```
+
+`benchmarks/paper_toolchain.py` installs **pandoc 3.14** and **TinyTeX 2026.12** from pinned, SHA-256-verified archives under `$ORGANICA_PAPER_TOOLS` (default `~/.cache/organica-paper-tools`), outside the repository because `.scratch/` is discarded by a restore. The template's required styles are checked after installation, so a missing style fails at setup rather than mid-paper.
+
+`python -m benchmarks.zenodo_upload` assembles the upload payload into `zenodo-upload/`: the two paper bundles, the software archive, the reproduction files and the three metadata records, with a `MANIFEST.json` of every file's checksum and a generated checklist naming the files and the order to publish them in — the software record first, then the two papers, whose DOIs are added to the record's metadata afterwards. It is gitignored; `--check` recomputes every checksum.
+
 ## Two maps, kept side by side
 
 **Research-program structure is not publication structure.** The layer map below orients a reader; it does not decide what gets published, and **not every item in the empirical layer is itself a paper**.

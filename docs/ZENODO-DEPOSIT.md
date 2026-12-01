@@ -24,9 +24,12 @@ dated act rather than a default. The case is recorded in journal §193.
 > `.github/workflows/` contains only `tests.yml`, which has no release step — so a mint can
 > only come from a person or an agent running a release command. Two rules follow, and both
 > are the owner's to waive: **(1) no GitHub release without an explicit decision naming the
-> release and the version it mints; (2) the two paper records go first**, because a software
-> release cut before them mints a record whose `isDocumentedBy` links point at DOIs that do
-> not exist yet, and that ordering cannot be repaired afterwards. A tag alone mints nothing;
+> release and the version it mints; (2) the software record goes first and the two papers
+> follow**, because one release mints that record and makes it citable the same day, and its
+> `isDocumentedBy` links to the papers are added afterwards — a published record's metadata
+> stays editable, while its files do not. The papers-first order this block carried until
+> 2026-12-01 rested on the opposite belief, that the links could not be repaired; it is
+> corrected here rather than quietly dropped. A tag alone mints nothing;
 > the release object is the trigger. See *The route* below for the decision this supersedes, and
 > `docs/RELEASE-RUNBOOK.md` — **software first** — for the procedure to follow when the
 > time comes.
@@ -110,10 +113,17 @@ required. The engine stays **Apache-2.0**, which is what `LICENSE` and
 manuscripts too, change the `license` field in both paper metadata files and
 re-run `python benchmarks/zenodo_metadata.py`.
 
-**Decided: the deposit order is the papers first.** A preprint DOI establishes
-priority and can be cited in a journal submission, and the software record can
-then carry `isDocumentedBy` links back to both papers. The reverse order would
-leave the paper records pointing at a DOI that does not exist yet.
+**Decided on 2026-10-31, superseded 2026-11-29: the deposit order changed from the
+papers first to the software record first.** The original reasoning was that a
+preprint DOI establishes priority and can be cited in a journal submission, so
+the software record could carry `isDocumentedBy` links that resolved on the day
+it was minted — the reverse order was believed to leave a record pointing at DOIs
+that did not exist yet. Authorising the Zenodo GitHub app changed the cost of
+that wait: metadata stays editable after publication while files do not, so the
+links can be added later at no cost, and software first buys a citable artifact
+on the first day. `docs/RELEASE-RUNBOOK.md` §0 is the procedure; the manual step
+for the two papers is unchanged, and the checklist `python -m
+benchmarks.zenodo_upload` generates states the same order.
 
 ### The route — decided: manual deposit
 
@@ -166,6 +176,13 @@ python -m benchmarks.deposit_bundle
 which writes `.scratch/deposit/`, one directory per record, each with its
 files, a `SHA256SUMS` and a `DEPOSIT-MANIFEST.json`. The manifest is
 `.scratch/deposit/MANIFEST.json`.
+
+The upload payload is assembled in one place by `python -m benchmarks.zenodo_upload`:
+`zenodo-upload/` holds the four bundles under numbered directories, the three metadata
+files under `metadata/`, a checksummed `MANIFEST.json` and a `README.md` checklist naming
+the files and the order to upload them in (the software record first, then the two papers;
+the paper DOIs are added to the record's metadata afterwards). The directory is gitignored;
+`--check` recomputes every checksum.
 
 **Software record (v0.16.0).** the source tree at the archived commit, as one archive,
 plus the checksums and the manifest:
@@ -239,8 +256,10 @@ yet; use your best judgement on the rest"*):
 - [x] **No GitHub release is cut for v0.10.0.** It is the owner's act and
       one step from publishing. The repository now says plainly that 0.10.0
       is the latest *cut version* and v0.9.0 the latest *published release*.
-- [x] **The order: the papers first**, so their DOIs exist before the
-      software record links to them with `isDocumentedBy`.
+- [x] **The order: the software record first, then the two papers**
+      (superseded 2026-11-29; papers first was the decision of 2026-10-31). The
+      `isDocumentedBy` links are added to the record's metadata afterwards,
+      which stays editable after publication.
 - [x] **`python benchmarks/zenodo_metadata.py` passes.** All four metadata
       files conform to Zenodo's published deposit schema.
 - [x] **The file list is checked against the manuscripts.**

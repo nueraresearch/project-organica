@@ -4107,7 +4107,7 @@
     "self_artifact_excluded": "docs/stage_b_protocol.json, docs/stage_b_allocation.json, docs/stage_b_allocation_0.16.0.json and docs/stage_b_runner.json, because each records this block and would otherwise overlap it; plus docs/cross_context_reuse_benchmark_earned.json and docs/cross_context_reuse_priming_provenance.json, which re-measure the block already consumed by docs/cross_context_reuse_benchmark.json; plus docs/a1_seed_reservations.json, a registry of reserved-but-unspent blocks: an integer there is a reservation, not a consumed seed",
     "harvest_rule": "every integer under a key naming a seed, including integers held in lists; the earlier walker missed list-held seeds and undercounted the corpus",
     "scan_outside_docs": {
-      "files_scanned": 10,
+      "files_scanned": 15,
       "with_seed_keys": {},
       "overlap_with_block": [],
       "note": "The same rule run over the rest of the tree, so the width of the scan is measured rather than assumed. A file outside docs/ that names a seed in the block appears here instead of being missed silently."
