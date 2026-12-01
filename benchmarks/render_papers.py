@@ -26,6 +26,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+try:
+    from benchmarks import paper_toolchain
+except ImportError:  # run as a script
+    import paper_toolchain  # type: ignore
+
 REPO = Path(__file__).resolve().parent.parent
 TEMPLATE = Path(__file__).resolve().parent / "paper-template.tex"
 BUILD = REPO / ".scratch" / "paper-build"
@@ -33,10 +38,12 @@ OUT = REPO / "papers" / "build"
 
 #: Where pandoc and pdfLaTeX live on this machine, if they are not on PATH.
 PANDOC_CANDIDATES = [
+    paper_toolchain.pandoc_bin(),
     Path(os.environ.get("LOCALAPPDATA", "")) / "Pandoc" / "pandoc.exe",
     Path("pandoc"),
 ]
 LATEX_CANDIDATES = [
+    paper_toolchain.latex_bin(),
     Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "MiKTeX" /
     "miktex" / "bin" / "x64" / "pdflatex.exe",
     Path("pdflatex"),
@@ -158,53 +165,97 @@ def fix_table_captype(tex_path: Path) -> int:
 
 CODE_SPAN_RE = re.compile(r"\\texttt\{([^{}]*)\}")
 
+#: A span longer than this has no natural break and must be given one.
+LONG_SPAN = 24
+
+#: In a narrow column, a run between separators longer than this is also split
+#: between characters, because a 43 pt column cannot hold it otherwise.
+LONG_RUN = 10
+
+#: Code spans are broken after each ``/`` and after each escaped underscore.
+SEPARATOR_RE = re.compile(r"(?<=/)|(?<=\\_)")
+
+#: Environments whose text is set in a narrow column.  A break inside one goes
+#: at a separator; body text may break between characters, which is what keeps
+#: a paragraph listing several paths from turning into loose, underfull lines.
+NARROW_ENVS = ("longtable", "tabular", "tabular*", "supertabular")
+NARROW_BEGIN_RE = re.compile(
+    r"\\begin\{(%s)\}" % "|".join(re.escape(name) for name in NARROW_ENVS))
+NARROW_END_RE = re.compile(
+    r"\\end\{(%s)\}" % "|".join(re.escape(name) for name in NARROW_ENVS))
+
+
+def _split_between_characters(text: str) -> str:
+    """Allow a break between any two characters, keeping escapes whole.
+
+    Splitting between a backslash and the underscore after it turns the escape
+    into a line break plus an unescaped underscore, which is a LaTeX error.
+    """
+    units: list[str] = []
+    i = 0
+    while i < len(text):
+        width = 2 if text[i] == "\\" and i + 1 < len(text) else 1
+        units.append(text[i:i + width])
+        i += width
+    return "\\allowbreak{}".join(units)
+
+
+def _breakable_span(inner: str, narrow: bool) -> str:
+    """The span with break opportunities inserted for its column width.
+
+    In a table cell the breaks go at the separators the identifier already has,
+    and only a run longer than ``LONG_RUN`` is split between characters.  That
+    order is what keeps Paper 02's acceptance-criteria cell from setting
+    ``..._is_c`` / ``..._axi`` / ``s``: breaking at the underscores first leaves
+    the last line as ``axis`` instead of a single letter.
+
+    In body text the whole span is split between characters, which gives TeX
+    enough break points that a line of several paths is not stretched into an
+    underfull box.
+    """
+    if len(inner) <= LONG_SPAN:
+        inner = inner.replace("/", "/\\allowbreak{}")
+        return inner.replace("\\_", "\\_\\allowbreak{}")
+    runs = [run for run in SEPARATOR_RE.split(inner) if run]
+    if narrow:
+        pieces = [_split_between_characters(run) if len(run) > LONG_RUN else run
+                  for run in runs]
+    else:
+        pieces = [_split_between_characters(run) for run in runs]
+    return "\\allowbreak{}".join(pieces)
+
 
 def make_code_spans_breakable(tex_path: Path) -> int:
-    """Let a long texttt path wrap at its slashes instead of overflowing.
+    """Let long texttt spans wrap instead of overrunning the margin.
 
-    Pandoc writes inline code as texttt{...}, and TeX has no break opportunity
-    inside one: a repository path is a single unbreakable box.  The first build
-    put ten of them into the margin, the widest by 140 pt.  Inserting
-    allowbreak after each slash gives the line a place to end without
-    hyphenating a path or changing a glyph.
+    Pandoc writes inline code as ``\\texttt{...}``, and TeX has no break
+    opportunity inside one: a repository path is a single unbreakable box.  The
+    first build put ten of them into the margin, the widest by 140 pt.
 
-    Length, not shape, decides the treatment.  A span over 24 characters is
-    broken between characters, as \seqsplit does, whether or not it looks like
-    a path: Paper 02's acceptance-criterion table is four columns of test names,
-    each a single 40-plus-character token with no slash in it, and the earlier
-    version of this function returned those untouched unless they contained a
-    slash.  The table then ran 209 pt into the margin with no break opportunity
-    anywhere in the column.  Shorter spans are broken only at a slash or an
-    underscore escape, so ordinary words in code are not sprinkled with break
-    points they do not need.
+    The treatment depends on where the span sits, which is why this walks the
+    file line by line and tracks the table environments rather than rewriting
+    every span the same way.  One rule for the whole document cannot be right:
+    character-level breaks are what a paragraph of paths needs, and they are
+    what made a narrow table cell break a test name into a single trailing
+    letter.
 
     The committed manuscript is untouched; this rewrites the build copy only.
     Returns the number of spans examined.
     """
-    raw = tex_path.read_text(encoding="utf-8")
-
-    def replace(match: re.Match) -> str:
-        inner = match.group(1)
-        if len(inner) > 24:
-            # A long path, hash or identifier: allow a break between any two
-            # characters, as \seqsplit does.
-            units, i = [], 0
-            while i < len(inner):
-                # Keep an escape ("\\_") in one piece: splitting between the
-                # backslash and the underscore turns the escape into a line break
-                # and an unescaped underscore, which is a LaTeX error.
-                width = 2 if inner[i] == "\\" and i + 1 < len(inner) else 1
-                units.append(inner[i:i + width])
-                i += width
-            return "\\texttt{%s}" % "\\allowbreak{}".join(units)
-        inner = inner.replace("/", "/\\allowbreak{}")
-        inner = inner.replace("\\_", "\\_\\allowbreak{}")
-        return "\\texttt{%s}" % inner
-
-    out = CODE_SPAN_RE.sub(replace, raw)
-    if out != raw:
-        tex_path.write_text(out, encoding="utf-8")
-    return len(CODE_SPAN_RE.findall(raw))
+    text = tex_path.read_text(encoding="utf-8")
+    depth = 0
+    out: list[str] = []
+    for line in text.splitlines(keepends=True):
+        narrow = depth > 0 or NARROW_BEGIN_RE.search(line) is not None
+        depth += len(NARROW_BEGIN_RE.findall(line))
+        depth = max(0, depth - len(NARROW_END_RE.findall(line)))
+        out.append(CODE_SPAN_RE.sub(
+            lambda match: "\\texttt{%s}" % _breakable_span(match.group(1), narrow),
+            line))
+    rewritten = "".join(out)
+    if rewritten != text:
+        tex_path.write_text(rewritten, encoding="utf-8")
+    return len(CODE_SPAN_RE.findall(text))
 
 
 LONGTABLE_RE = re.compile(
