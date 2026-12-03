@@ -12,12 +12,13 @@ abstract: >-
   natural selection.
 type: software
 version: 0.16.0
-# 0.15.0 is unreleased working-tree work: the prediction budget's split into named allocations (E1) is
-# in the engine, with no behaviour change. The deposit is 0.12.0, cut and tagged on 2026-11-06; `date-released` below is that tag
-# date. v0.9.0 remains the archival reference for the frozen Organica 1 engine alone; the engine in
-# this tree has advanced past that freeze (see CHANGELOG.md and docs/V1-FREEZE.md), and v0.10.0 is
-# the previous cut tag, with no GitHub release page.
-date-released: "2026-11-06"
+# 0.16.0 is unreleased working-tree work: the prediction budget's split into named allocations (E1)
+# and the support-gated admission. No tag is cut for 0.16.0, so `date-released` is omitted -- it is
+# optional in CFF 1.2.0 -- rather than carrying v0.12.0's date under 0.16.0's version number. The
+# deposit record is archived at 0.16.0 from a resolved commit (see docs/ZENODO-DEPOSIT.md). v0.12.0
+# is the latest cut tag (2026-11-06) and v0.10.0 the previous one, neither with a GitHub release
+# page. v0.9.0 remains the archival reference for the frozen Organica 1 engine alone; the engine in
+# this tree has advanced past that freeze (see CHANGELOG.md and docs/V1-FREEZE.md).
 license: Apache-2.0
 repository-code: "https://github.com/nueraresearch/project-organica"
 url: "https://github.com/nueraresearch/project-organica"

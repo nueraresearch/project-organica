@@ -2,6 +2,7 @@
 ## A Philosophical Foundation for Project Organica
 
 **Draft status:** Philosophical framing; not submitted or published. **Audited against the frozen engine and the V1 record on 2026-10-29.** Corrected in that audit: the generation count (the hierarchy spans **eight generational primitives above a G0 experience substrate**, not "eight generations" over nine rows); **Law II**, which the frozen engine does not satisfy; **Law III**, which the engine violates; **Law V**, whose formula the engine applies two ways and whose direction a pre-registered prediction reversed; the abstract's claims of unbroken lineage and of spontaneous generation; and the reference list, whose titles were stale and whose "pre-prints" label was false. **This document is still not ready to circulate**: it is now *accurate*, but it is not yet the recast position paper the project needs, and its literature engagement is still absent. See `docs/USER-MANUAL.md` finding 33.
+**License:** CC-BY-4.0. Copyright 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See `papers/LICENSE`.
 **Jeremy** — Nuera Research  
 October 2026
 

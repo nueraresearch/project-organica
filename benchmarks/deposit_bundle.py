@@ -2,9 +2,11 @@
 manuscripts.
 
 The deposit is **not** made here and nothing is uploaded.  This builds the
-three bundles, writes their manifests and checksums, and answers the one
-question the deposit checklist leaves open: *does the software record carry
-every artifact the manuscripts cite?*
+three bundles, writes their manifests and checksums, and answers the two
+questions the deposit checklist leaves open: *does the software record carry
+every artifact the manuscripts cite?* and *does it carry the papers' own
+grant?*  The second exists because the first was once answered yes by a tree
+that shipped both manuscripts without the CC-BY-4.0 file they point at.
 
 Four bundles:
 
@@ -18,15 +20,16 @@ The reproduction bundle is the reviewer's entry point rather than a fourth
 Zenodo record: it answers "which state was this built from, on what, and how
 do I rebuild it?" without asking anyone to trust a version string.
 
-The software record is archived from the **``v0.12.0`` tag**.  It used to be
-built from the ``v0.10.0`` tag, and that stopped being correct when Paper 01
-gained §4.10: the capacity-1,000 result cites
-``docs/functional_structure_confirmatory.json`` and
-``docs/FUNCTIONAL-STRUCTURE-PREREGISTRATION.md``, both committed after that
-tag, so a v0.10.0 tree cannot carry the evidence its own manuscript cites.
-The ``v0.12.0`` tag is cut at the release-identity commit, so ``SOFTWARE_REF``
-defaults to it and the manifest records the resolved commit SHA as well.
-Nothing here publishes anything.
+The software record is archived from a **resolved commit**, not a tag.  It has
+moved twice for the same reason: the tree has to carry every artifact its own
+manuscripts cite.  The ``v0.10.0`` tag could not carry Paper 01 §4.10's two
+artifacts, and no tag through ``v0.12.0`` carries
+``docs/self_sourced_reference.json``, which Paper 02's reference-rate
+paragraph cites.  ``SOFTWARE_REF`` names the commit at version ``0.16.0`` and
+the manifest records both the ref and its resolved commit SHA
+(``software_commit``); ``software_tag_cut`` is False because no tag is cut --
+tagging is a release act, not a packaging one.  Nothing here publishes
+anything.
 
 The file list is written to ``docs/ZENODO-DEPOSIT.md``'s sibling
 ``.scratch/deposit/MANIFEST.json`` rather than into the metadata JSON, because
@@ -34,8 +37,8 @@ Zenodo's published record schema sets ``additionalProperties: false`` and has
 no ``files`` field: the files are uploaded through the form, and the list
 travels with the record as a document.
 
-    python benchmarks/deposit_bundle.py            # build all three
-    python benchmarks/deposit_bundle.py --check    # check only, build nothing
+    python -m benchmarks.deposit_bundle            # build all three
+    python -m benchmarks.deposit_bundle --check    # check only, build nothing
 
 Everything lands under ``.scratch/deposit/``, which is disposable and
 gitignored.
@@ -60,10 +63,11 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / ".scratch" / "deposit"
 
 #: The version the software record carries, and the ref it is archived from.
-#: ``v0.12.0`` is the deposit version and the latest cut tag, so the archive
-#: is taken from it and the resolved commit SHA is recorded in the manifest.
-SOFTWARE_VERSION = "0.12.0"
-SOFTWARE_REF = os.environ.get("ORGANICA_SOFTWARE_REF", "v0.12.0")
+#: ``0.16.0`` is the package version.  ``SOFTWARE_REF`` names the tree the
+#: archive is taken from -- a resolved commit, not a tag -- and the manifest
+#: records its resolved commit SHA and ``software_tag_cut: False``.
+SOFTWARE_VERSION = "0.16.0"
+SOFTWARE_REF = os.environ.get("ORGANICA_SOFTWARE_REF", "14194deb5a6e53ebabd018086677fae739dbaff2")
 
 #: The three records, and the metadata file each one's manifest describes.
 RECORDS = {
@@ -86,6 +90,19 @@ REPRODUCTION = "reproduction"
 #: A reference to an artifact in ``docs/``, in either of the forms the
 #: manuscripts use (``docs/x.json`` and ``../docs/x.json``).
 CITE_RE = re.compile(r"(?:\.\./)?docs/([A-Za-z0-9_.-]+\.(?:md|json|svg))")
+
+#: The grant the papers carry, the SPDX grant the licence file must state, and
+#: the line each manuscript states it on.  A tree can hold both manuscripts and
+#: still grant nothing, which is what the archive did before ``papers/LICENSE``
+#: landed -- and a licence file can be present and grant a *different* licence,
+#: which is the other way a record whose licence field reads CC-BY-4.0 can be
+#: false.  The SPDX identifier is the anchor rather than the prose: it is the
+#: machine-readable statement of the grant, so a file naming another licence
+#: anywhere in its text cannot satisfy it.
+LICENSE_FILE = "papers/LICENSE"
+LICENSE_GRANT_RE = re.compile(r"^SPDX-License-Identifier:\s+CC-BY-4\.0\s*$",
+                              re.MULTILINE)
+LICENSE_LINE_RE = re.compile(r"^\*\*License:\*\*\s+CC-BY-4\.0", re.MULTILINE)
 
 
 def sha256(path: Path) -> str:
@@ -127,6 +144,62 @@ def files_at_ref(ref: str) -> set[str]:
     """Every path in the tree at ``ref``."""
     out = run(["git", "ls-tree", "-r", "--name-only", ref])
     return {line.strip() for line in out.splitlines() if line.strip()}
+
+
+def text_at_ref(ref: str, rel: str) -> str:
+    """A file's text as it exists at ``ref``, not in the working tree.
+
+    Read with ``git show`` on purpose: the question is what the *archive*
+    contains, and a working-tree read would pass on a pin that predates the
+    grant -- exactly the drift this check exists to catch.
+    """
+    proc = subprocess.run(["git", "show", "%s:%s" % (ref, rel)],
+                          cwd=str(REPO), capture_output=True)
+    if proc.returncode != 0:
+        raise RuntimeError("git show %s:%s failed:\n%s"
+                           % (ref, rel, proc.stderr.decode("utf-8", "replace")))
+    return proc.stdout.decode("utf-8")
+
+
+def license_gaps(tree: set[str], read) -> list[dict]:
+    """The papers' grant, as far as ``tree`` carries it.
+
+    ``tree`` is a set of paths and ``read`` returns one file's text, so the
+    rule can be exercised against a seeded tree without touching git.  A
+    manuscript is covered only when its own ``**License:** CC-BY-4.0`` line is
+    present: a licence file the manuscripts never name would be a grant a
+    reader of the PDF cannot find.  And the licence file has to *grant*
+    CC-BY-4.0, not merely exist: a file naming a different licence would leave
+    the record's ``license`` field claiming a grant the archive does not make,
+    which is a worse fault than the file's absence because nothing looks wrong.
+    """
+    gaps = []
+    if LICENSE_FILE not in tree:
+        gaps.append({"path": LICENSE_FILE, "reason": "absent"})
+    elif not LICENSE_GRANT_RE.search(read(LICENSE_FILE)):
+        gaps.append({"path": LICENSE_FILE,
+                     "reason": "no 'SPDX-License-Identifier: CC-BY-4.0' grant"})
+    for key, rel in PAPERS.items():
+        if rel not in tree:
+            gaps.append({"paper": key, "path": rel, "reason": "absent"})
+        elif not LICENSE_LINE_RE.search(read(rel)):
+            gaps.append({"paper": key, "path": rel,
+                         "reason": "no '**License:** CC-BY-4.0' line"})
+    return gaps
+
+
+def license_gaps_at(ref: str | None = None) -> list[dict]:
+    """The grant's gaps in the tree at ``ref`` (the pin, by default)."""
+    ref = ref or SOFTWARE_REF
+    tree = files_at_ref(ref)
+    cache: dict[str, str] = {}
+
+    def read(rel: str) -> str:
+        if rel not in cache:
+            cache[rel] = text_at_ref(ref, rel)
+        return cache[rel]
+
+    return license_gaps(tree, read)
 
 
 def build_software(ref: str) -> list[Path]:
@@ -457,15 +530,36 @@ def check_only() -> dict:
         for name in cited_artifacts(markdown):
             checks.append({"paper": key, "artifact": "docs/" + name,
                            "in_software_record": ("docs/" + name) in tree})
+    cache: dict[str, str] = {}
+
+    def read(rel: str) -> str:
+        if rel not in cache:
+            cache[rel] = text_at_ref(SOFTWARE_REF, rel)
+        return cache[rel]
+
     return {"cited_artifact_check": checks,
             "cited_artifact_missing": [c for c in checks
-                                       if not c["in_software_record"]]}
+                                       if not c["in_software_record"]],
+            "license_missing": license_gaps(tree, read)}
+
+
+def _report_license(gaps: list[dict]) -> None:
+    if not gaps:
+        print("archive licence: %s grants CC-BY-4.0, %d/%d manuscripts "
+              "carry the CC-BY-4.0 line" % (LICENSE_FILE, len(PAPERS),
+                                             len(PAPERS)))
+        return
+    print("archive licence: the tree at %s does not carry the grant"
+          % SOFTWARE_REF)
+    for gap in gaps:
+        print("  MISSING  %s (%s)" % (gap["path"], gap["reason"]))
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true",
-                        help="only check the cited artifacts; build nothing")
+                        help="check the archive only: cited artifacts and "
+                             "the licence grant; build nothing")
     args = parser.parse_args(argv)
 
     if args.check:
@@ -476,7 +570,18 @@ def main(argv: list[str] | None = None) -> int:
         for item in missing:
             print("  MISSING  %s (cited by %s)"
                   % (item["artifact"], item["paper"]))
-        return 1 if missing else 0
+        gaps = report["license_missing"]
+        _report_license(gaps)
+        return 1 if (missing or gaps) else 0
+
+    # A record assembled from a tree without the grant is the defect this
+    # check exists to prevent, so the build refuses before writing a bundle.
+    gaps = license_gaps_at()
+    if gaps:
+        _report_license(gaps)
+        print("refusing to build a deposit: the pinned tree does not carry "
+              "the papers' grant")
+        return 1
 
     if OUT.exists():
         shutil.rmtree(OUT)
