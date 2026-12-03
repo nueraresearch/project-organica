@@ -1,7 +1,7 @@
 # Stage B — seed-allocation record for the 0.16.0 build
 
-**Status: DRAFT — AWAITING OWNER SIGNATURE. NOTHING IS ALLOCATED, NO CELL HAS RUN, AND NO SEED
-HAS BEEN DRAWN BY THIS DOCUMENT.**
+**Status: DRAFT — HELD, NOT PUT FORWARD FOR SIGNATURE WHILE §7.2 STANDS. NOTHING IS ALLOCATED, NO
+CELL HAS RUN, AND NO SEED HAS BEEN DRAWN BY THIS DOCUMENT.**
 
 **The resolution-rule preflight does not pass, on either design band.** On Phase L's **twelve**
 design-block cells (2026-11-29) the within-configuration onset SD is **0.47–1.25** cycles against
@@ -173,7 +173,7 @@ parameter in them. Two inherited facts the owner should have in view:
 
 ## 5. What the signature authorises
 
-Signing this record authorises **only**:
+Signing this record — §8, which is **held, not withdrawn** (§7.2) — authorises **only**:
 
 1. The **720 pre-assigned seeds** `700000001`–`700000720`, 180 per configuration, to be spent by a
    Stage B block on the **0.16.0 build named above** — as a second use of spent integers, named the
@@ -332,11 +332,29 @@ first option) no longer has a premise to stand on: the block would be spent to r
 configurations out of scope. Amending the rule (§7.1's third) still has the defect the memo named — a
 value chosen after seeing 0.47–1.57 is computed from the cells it judges (AGENTS rule 19) — and an
 amendment is defensible only if it changes the bar's unit or purpose and is re-derived on data it does
-not judge. Re-centring the clock (§7.1's second) is the remaining route: a new pre-registration, its
-own allocation and a world/clock arm under §D14, carrying the 3.0 bar and the construct unchanged.
-That choice is the owner's, and this record authorises none of the three.
+not judge. Re-centring the clock (§7.1's second) is the only one of the three still open, and these cells do
+not validate it: it needs a new pre-registration, its own allocation and a world/clock arm under
+§D14, carrying the 3.0 bar and the construct unchanged. **What the 24 cells establish is that
+Option A lost — not that Option B wins.** They remove the seeds explanation; they do not show that
+the compression originates in the world or clock choices, which is the arm's own question, and the
+six seeds were drawn from the same world family at the same horizons. That choice is the owner's,
+and this record authorises none of the three. **§8 is restated to match:** it stays the instrument for
+Option A and is marked held, not withdrawn, so no clause of this record now presents signing as its
+next step.
 
 ## 8. Signature
+
+**Held, not withdrawn — and it is the instrument for one option only.** This clause signs the block
+**as drafted**: the 720 seeds, the frozen predictor, endpoint, eligibility rule and analysis, unchanged.
+§7.2 records that this option's premise is gone, so signing is not this record's next step and this
+record does not present it as one: a signature now spends the block to report four configurations out
+of scope, and it says nothing about Option B. The clause stays here, unsigned, because the decision is
+the owner's and signing is still the only way to take that route — but it may be taken only as a
+**dated decision recorded in this record that supersedes §7.2**, never as an unremarked continuation
+of the draft. Neither of the other two routes is signed here: a re-centred clock is a new
+pre-registration with its own allocation under §D14 (§6, §7.2), and an amended criterion is a dated
+amendment re-derived on data it does not judge (AGENTS rule 19). Signing below authorises §5 and
+nothing wider, including nothing about Option B.
 
 I allocate the 720 pre-assigned seeds `700000001`–`700000720` to the Stage B **0.16.0** block, 180
 per configuration, at the restated cost in §2 and under the reliability assumption in §3, with the
