@@ -3,7 +3,8 @@
   "date": "2026-12-03",
   "exit_code": 0,
   "collected": 3154,
-  "passed": 3134,
-  "skipped": 20,
-  "failed": 0
+  "passed": 3127,
+  "skipped": 27,
+  "failed": 0,
+  "source": "git clone of b739e10 into a directory outside .scratch, with no gitignored .scratch captures present; the seven capture checks therefore skip, as they do in a reader's fresh clone"
 }

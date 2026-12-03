@@ -74,16 +74,22 @@ def withheld_tag_pairs() -> set[tuple[str, str]]:
 
 def build_world(seed: int, support_ratio: tuple[int, int] = (2, 1),
                 cycles: int = 200, withhold: bool = True,
-                withhold_until: int | None = None) -> dict:
+                withhold_until: int | None = None,
+                arrival_offset: int = 0) -> dict:
     """A scale-stream world with one directed entity transition refused.
 
     `withhold_until` bounds the conditioning in cycles: the transition is refused
     while the organism is exposed (formation and learning) and permitted afterwards,
     so the behavioural test window contains the withheld transition and can be scored.
     Refusing it for the whole run empties the scored set -- which the audit caught.
+
+    `arrival_offset` moves the late entities' arrival cycle by that many cycles and
+    nothing else. It exists for the arrival-clock arm (`stage_b_world_clock_arm`),
+    which varies one world/clock variable at a time; the default 0 reproduces every
+    committed world, cell and onset exactly.
     """
     late_w, early_w = support_ratio
-    arrival = max(1, int(round(cycles * ARRIVAL_FRACTION)))
+    arrival = max(1, int(round(cycles * ARRIVAL_FRACTION)) + arrival_offset)
     feats = _core_entities(6)
     entities = [Entity(f"early_{i}", feats[i], 0, weight=early_w) for i in range(3)]
     entities += [Entity(f"late_{i}", feats[3 + i], arrival, weight=late_w)

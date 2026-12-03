@@ -107,7 +107,7 @@ See `docs/USER-MANUAL.md` §6.4 for the full table.
 ## Verifying a change
 
 ```bash
-python -m pytest tests -q                 # <!-- tests:auto -->3134 passed, 20 skipped, 0 failed of 3154 collected (2026-12-03)<!-- /tests:auto -->, must be green
+python -m pytest tests -q                 # <!-- tests:auto -->3127 passed, 27 skipped, 0 failed of 3154 collected (2026-12-03)<!-- /tests:auto -->, must be green
 python benchmarks/study_health.py          # study must stay healthy
 python benchmarks/lineage_audit.py         # Law II must stay at 100% grounded
 python benchmarks/g5_gap_diagnostic.py --cycles 10   # G5 must remain reachable

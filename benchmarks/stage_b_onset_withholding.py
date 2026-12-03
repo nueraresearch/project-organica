@@ -547,7 +547,7 @@ def run_cell(label: str, seed: int, cycles: int | None = None,
 
              margin: int = 25, budget: float | None = None,
 
-             checkpoint: bool = True) -> dict:
+             checkpoint: bool = True, arrival_offset: int = 0) -> dict:
 
     """Run one world until its onset is known, then a margin further.
 
@@ -605,7 +605,9 @@ def run_cell(label: str, seed: int, cycles: int | None = None,
 
     world = build_world(seed, ratio, cycles, withhold=True,
 
-                        withhold_until=confirmation + LEARN_CYCLES)
+                        withhold_until=confirmation + LEARN_CYCLES,
+
+                        arrival_offset=arrival_offset)
 
     early_gold, late_gold = _gold(world)
 
@@ -876,6 +878,8 @@ def run_cell(label: str, seed: int, cycles: int | None = None,
         "stopped_at_budget": stopped_at_budget,
 
         "confirmation_cycle_used": confirmation,
+
+        "arrival_offset": arrival_offset,
 
         "arrival_cycle": world["entities"][3].start,
 

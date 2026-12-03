@@ -1,0 +1,480 @@
+{
+  "not_a_result": true,
+  "what_this_is": "The frozen plan for the Stage B world/clock arm. It moves the late entities' arrival cycle by one fixed offset per design seed and holds everything else constant, to decide whether the compressed DI-onset spread is the world's arrival clock or 0.16.0's DI dynamics. No Stage B seed is allocated and no cell has run.",
+  "status": {
+    "state": "FROZEN, NOT RUN",
+    "cells_run": 0,
+    "stage_b_seeds_allocated": 0,
+    "stage_b_seeds_named": 0,
+    "seeds_used": "the six consumed design seeds, smoke only",
+    "engine_ran_by_this_module": false,
+    "gate_passed": true,
+    "gate_passed_on": "2026-12-03",
+    "owner_decision_needed_to_run": false,
+    "why_not_need_owner_decision": "design seeds are consumed smoke seeds and the runner's allocation guard only covers the 724-integer Stage B block. Running the arm is the agent's build work; spending a Stage B seed is not, and this arm names none."
+  },
+  "build": {
+    "engine": "0.16.0 716da31be3f304715c3ecbd4063dcac44abb54e1 25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+    "note": "read from docs/stage_b_protocol.json, the same identity the allocation record pins; a different build voids the plan"
+  },
+  "question": {
+    "two_hypotheses": {
+      "clock": "the onset spread is the arrival clock's: onset follows the late entities' arrival, and the compression is that clock's determinism (a fixed 0.25 x horizon with no seed dispersion)",
+      "intrinsic": "the onset spread is 0.16.0's DI dynamics: onset does not follow the arrival clock, so no world/clock change can restore the 3.0-cycle SD"
+    },
+    "what_the_baseline_already_shows": "onset lands 0-5 cycles after arrival on all 24 design cells, but the four configurations confound clock with horizon and the arrival is deterministic. The arm perturbs arrival at a fixed horizon per configuration and gives the clock across-seed dispersion.",
+    "structural_lower_bound": "onset >= arrival is not a measurement: no late feature exists before the late entities arrive, so DI cannot be non-zero earlier. The arm tests whether onset FOLLOWS arrival, not whether it can precede it."
+  },
+  "variable": {
+    "name": "arrival_offset_cycles",
+    "levels": [
+      15,
+      9,
+      3,
+      -3,
+      -9,
+      -15
+    ],
+    "paired_with": [
+      20261023,
+      20261024,
+      20261025,
+      20261501,
+      20261502,
+      20261503
+    ],
+    "mean": 0.0,
+    "sd": 10.247,
+    "balanced": true,
+    "why_dispersion_and_not_level": "the baseline arrival is a deterministic function of the horizon with zero across-seed SD, so moving the level cannot move the SD. Under the clock hypothesis a longer horizon moves the mean and leaves the spread compressed; the clock's dispersion is what can put SD over the 3.0 bar."
+  },
+  "held_constant": {
+    "configurations": [
+      "2:1",
+      "3:1",
+      "4:1",
+      "6:1"
+    ],
+    "support_ratios": {
+      "2:1": [
+        2,
+        1
+      ],
+      "3:1": [
+        3,
+        1
+      ],
+      "4:1": [
+        4,
+        1
+      ],
+      "6:1": [
+        6,
+        1
+      ]
+    },
+    "horizon_rule": "confirmation cycle + 101, per configuration",
+    "horizons_cycles": {
+      "2:1": 640,
+      "3:1": 505,
+      "4:1": 463,
+      "6:1": 430
+    },
+    "arrival_fraction": 0.25,
+    "events_per_cycle": 12,
+    "noise_rate": 0.1,
+    "withheld_transition": {
+      "from": "early_0",
+      "to": "late_0"
+    },
+    "withhold_release": "confirmation cycle + 50 learning cycles",
+    "onset_rule": "first cycle of the first 10-cycle sustained non-zero run",
+    "bar_cycles": 3.0,
+    "bar_source": "docs/di_transition_construct.json -> stage_b_measurement_criteria.min_sd_cycles",
+    "outcome_scored": false
+  },
+  "cells": {
+    "count": 24,
+    "per_configuration": 6,
+    "rows": [
+      {
+        "configuration": "2:1",
+        "seed": 20261023,
+        "horizon_cycles": 640,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 15,
+        "baseline_arrival_cycle": 160,
+        "arrival_cycle": 175,
+        "baseline_onset": 161,
+        "baseline_lag_cycles": 1,
+        "predicted_onset_under_clock": 176,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "2:1",
+        "seed": 20261024,
+        "horizon_cycles": 640,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 9,
+        "baseline_arrival_cycle": 160,
+        "arrival_cycle": 169,
+        "baseline_onset": 160,
+        "baseline_lag_cycles": 0,
+        "predicted_onset_under_clock": 169,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "2:1",
+        "seed": 20261025,
+        "horizon_cycles": 640,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 3,
+        "baseline_arrival_cycle": 160,
+        "arrival_cycle": 163,
+        "baseline_onset": 162,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 165,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "2:1",
+        "seed": 20261501,
+        "horizon_cycles": 640,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -3,
+        "baseline_arrival_cycle": 160,
+        "arrival_cycle": 157,
+        "baseline_onset": 165,
+        "baseline_lag_cycles": 5,
+        "predicted_onset_under_clock": 162,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "2:1",
+        "seed": 20261502,
+        "horizon_cycles": 640,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -9,
+        "baseline_arrival_cycle": 160,
+        "arrival_cycle": 151,
+        "baseline_onset": 162,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 153,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "2:1",
+        "seed": 20261503,
+        "horizon_cycles": 640,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -15,
+        "baseline_arrival_cycle": 160,
+        "arrival_cycle": 145,
+        "baseline_onset": 163,
+        "baseline_lag_cycles": 3,
+        "predicted_onset_under_clock": 148,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "3:1",
+        "seed": 20261023,
+        "horizon_cycles": 505,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 15,
+        "baseline_arrival_cycle": 126,
+        "arrival_cycle": 141,
+        "baseline_onset": 126,
+        "baseline_lag_cycles": 0,
+        "predicted_onset_under_clock": 141,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "3:1",
+        "seed": 20261024,
+        "horizon_cycles": 505,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 9,
+        "baseline_arrival_cycle": 126,
+        "arrival_cycle": 135,
+        "baseline_onset": 128,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 137,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "3:1",
+        "seed": 20261025,
+        "horizon_cycles": 505,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 3,
+        "baseline_arrival_cycle": 126,
+        "arrival_cycle": 129,
+        "baseline_onset": 128,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 131,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "3:1",
+        "seed": 20261501,
+        "horizon_cycles": 505,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -3,
+        "baseline_arrival_cycle": 126,
+        "arrival_cycle": 123,
+        "baseline_onset": 128,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 125,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "3:1",
+        "seed": 20261502,
+        "horizon_cycles": 505,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -9,
+        "baseline_arrival_cycle": 126,
+        "arrival_cycle": 117,
+        "baseline_onset": 127,
+        "baseline_lag_cycles": 1,
+        "predicted_onset_under_clock": 118,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "3:1",
+        "seed": 20261503,
+        "horizon_cycles": 505,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -15,
+        "baseline_arrival_cycle": 126,
+        "arrival_cycle": 111,
+        "baseline_onset": 128,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 113,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "4:1",
+        "seed": 20261023,
+        "horizon_cycles": 463,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 15,
+        "baseline_arrival_cycle": 116,
+        "arrival_cycle": 131,
+        "baseline_onset": 118,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 133,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "4:1",
+        "seed": 20261024,
+        "horizon_cycles": 463,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 9,
+        "baseline_arrival_cycle": 116,
+        "arrival_cycle": 125,
+        "baseline_onset": 116,
+        "baseline_lag_cycles": 0,
+        "predicted_onset_under_clock": 125,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "4:1",
+        "seed": 20261025,
+        "horizon_cycles": 463,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 3,
+        "baseline_arrival_cycle": 116,
+        "arrival_cycle": 119,
+        "baseline_onset": 119,
+        "baseline_lag_cycles": 3,
+        "predicted_onset_under_clock": 122,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "4:1",
+        "seed": 20261501,
+        "horizon_cycles": 463,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -3,
+        "baseline_arrival_cycle": 116,
+        "arrival_cycle": 113,
+        "baseline_onset": 117,
+        "baseline_lag_cycles": 1,
+        "predicted_onset_under_clock": 114,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "4:1",
+        "seed": 20261502,
+        "horizon_cycles": 463,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -9,
+        "baseline_arrival_cycle": 116,
+        "arrival_cycle": 107,
+        "baseline_onset": 118,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 109,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "4:1",
+        "seed": 20261503,
+        "horizon_cycles": 463,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -15,
+        "baseline_arrival_cycle": 116,
+        "arrival_cycle": 101,
+        "baseline_onset": 117,
+        "baseline_lag_cycles": 1,
+        "predicted_onset_under_clock": 102,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "6:1",
+        "seed": 20261023,
+        "horizon_cycles": 430,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 15,
+        "baseline_arrival_cycle": 108,
+        "arrival_cycle": 123,
+        "baseline_onset": 111,
+        "baseline_lag_cycles": 3,
+        "predicted_onset_under_clock": 126,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "6:1",
+        "seed": 20261024,
+        "horizon_cycles": 430,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 9,
+        "baseline_arrival_cycle": 108,
+        "arrival_cycle": 117,
+        "baseline_onset": 111,
+        "baseline_lag_cycles": 3,
+        "predicted_onset_under_clock": 120,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "6:1",
+        "seed": 20261025,
+        "horizon_cycles": 430,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": 3,
+        "baseline_arrival_cycle": 108,
+        "arrival_cycle": 111,
+        "baseline_onset": 110,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 113,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "6:1",
+        "seed": 20261501,
+        "horizon_cycles": 430,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -3,
+        "baseline_arrival_cycle": 108,
+        "arrival_cycle": 105,
+        "baseline_onset": 110,
+        "baseline_lag_cycles": 2,
+        "predicted_onset_under_clock": 107,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "6:1",
+        "seed": 20261502,
+        "horizon_cycles": 430,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -9,
+        "baseline_arrival_cycle": 108,
+        "arrival_cycle": 99,
+        "baseline_onset": 109,
+        "baseline_lag_cycles": 1,
+        "predicted_onset_under_clock": 100,
+        "eligible_under_clock_prediction": true
+      },
+      {
+        "configuration": "6:1",
+        "seed": 20261503,
+        "horizon_cycles": 430,
+        "arrival_fraction": 0.25,
+        "arrival_offset_cycles": -15,
+        "baseline_arrival_cycle": 108,
+        "arrival_cycle": 93,
+        "baseline_onset": 109,
+        "baseline_lag_cycles": 1,
+        "predicted_onset_under_clock": 94,
+        "eligible_under_clock_prediction": true
+      }
+    ]
+  },
+  "decision_rules": {
+    "per_configuration": {
+      "d": "arm onset - baseline onset for the same configuration and seed",
+      "e": "d - arrival_offset_cycles",
+      "sd": "population SD of the six arm onsets"
+    },
+    "clock_parameter": {
+      "every_configuration": [
+        "max |e| <= 8",
+        "sd >= 3.0",
+        "sd >= 0.6 x 10.2470"
+      ]
+    },
+    "level_tracks_spread_compressed": {
+      "every_configuration": [
+        "max |e| <= 8"
+      ],
+      "and_not": "clock_parameter"
+    },
+    "intrinsic": {
+      "some_configuration": "max |e| > 8",
+      "every_configuration": [
+        "|mean d| <= 3",
+        "sd < 3.0"
+      ]
+    },
+    "inconclusive": "none of the above; the arm separated nothing"
+  },
+  "predictions_frozen_before_the_run": {
+    "clock_parameter": "CLOCK_PARAMETER: onset = baseline onset + offset within 8 cycles in every configuration, and the arm SD is 6.1-15.2 cycles because the offsets' SD is 10.25",
+    "intrinsic": "INTRINSIC: onset stays at its baseline value, so the mean shift is ~0 and the SD stays below 3.0 despite arrival moving by up to 15 cycles",
+    "what_would_surprise_the_arm": "LEVEL_TRACKS_SPREAD_COMPRESSED: onset follows the clock but the engine damps the clock's dispersion. It is a real third outcome, not a failed clock result.",
+    "not_a_prediction": "the arm scores no behavioural outcome and says nothing about the onset-outcome relation or the Stage B claim"
+  },
+  "decision_table": {
+    "CLOCK_PARAMETER": "the spread follows the world's arrival clock. Re-centring the horizon alone cannot satisfy the 3.0 bar (a deterministic clock has no dispersion); any re-centred study must vary the arrival cycle across seeds, and that is a new pre-registration with its own allocation under DECISION-STAGE-B-SEQUENCE section D14, the owner's decision, not this arm's.",
+    "LEVEL_TRACKS_SPREAD_COMPRESSED": "onset follows the clock but 0.16.0 damps its dispersion. No re-centring of this world can satisfy the bar, and the compression is not a pure clock property. The remaining routes are a different predictor or an amended criterion with a new measurement basis, neither of which this arm authorises.",
+    "INTRINSIC": "onset does not follow the arrival clock; the compression is 0.16.0's DI dynamics. Re-centring the clock is closed for this build, and the only remaining route to Option A is an amended criterion re-derived on data it does not judge (AGENTS 19).",
+    "INCONCLUSIVE": "the arm separated nothing. Do not spend the Stage B block, and do not read a null as either hypothesis."
+  },
+  "eligibility": {
+    "rule": "onset + 101 <= horizon",
+    "all_predictions_eligible": true,
+    "max_predicted_onset": 176,
+    "min_horizon": 430
+  },
+  "seed_discipline": {
+    "rule": "the six design seeds, disjoint bands, none in 700000001-700000724",
+    "checked_by": "benchmarks.stage_b_runner.design_seed_problems",
+    "problems": [],
+    "passed": true,
+    "stage_b_seed_named": false
+  },
+  "stop_condition": "One block of 24 cells, one verdict from the frozen rule, and one dated entry in the manual. The arm may be fixed if found wrong; no level, configuration, seed, gate or decision rule may be added afterwards.",
+  "limits": [
+    "the baseline is a deterministic arrival at a fixed fraction of the horizon, so this arm tests the clock's dispersion, not every clock parameter (events per cycle, noise and the arrival fraction are held)",
+    "onset >= arrival is structural, so a clock result is about following, not about precedence",
+    "six design seeds per configuration: the SD rests on five degrees of freedom, and this is a smoke arm, not a Stage B block",
+    "the offsets are a fixed balanced schedule rather than a random draw, so the arm measures a known clock SD instead of estimating one",
+    "no behavioural outcome is scored: a clock result says nothing about the onset-outcome relation",
+    "the four configurations differ in horizon as well as support ratio, and the arm keeps each at its own horizon; it does not isolate ratio from horizon"
+  ],
+  "engine_version": "0.16.0",
+  "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+  "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+  "runner": "__main__"
+}

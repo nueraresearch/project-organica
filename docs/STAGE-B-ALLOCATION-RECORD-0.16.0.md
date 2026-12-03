@@ -334,7 +334,12 @@ value chosen after seeing 0.47–1.57 is computed from the cells it judges (AGEN
 amendment is defensible only if it changes the bar's unit or purpose and is re-derived on data it does
 not judge. Re-centring the clock (§7.1's second) is the only one of the three still open, and these cells do
 not validate it: it needs a new pre-registration, its own allocation and a world/clock arm under
-§D14, carrying the 3.0 bar and the construct unchanged. **What the 24 cells establish is that
+§D14, carrying the 3.0 bar and the construct unchanged. **That arm is now set up and frozen, not
+run:** `docs/STAGE-B-WORLD-CLOCK-ARM.md` and `docs/stage_b_world_clock_arm.json` vary the late
+entities' arrival cycle by one fixed offset per design seed and hold every other variable constant,
+because the baseline arrival is a deterministic `0.25 × horizon` and a level shift cannot move the
+spread. It allocates no Stage B seed, runs no cell as part of this record, and does not validate
+re-centring in advance. **What the 24 cells establish is that
 Option A lost — not that Option B wins.** They remove the seeds explanation; they do not show that
 the compression originates in the world or clock choices, which is the arm's own question, and the
 six seeds were drawn from the same world family at the same horizons. That choice is the owner's,
