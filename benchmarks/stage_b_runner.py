@@ -84,8 +84,8 @@ from benchmarks.stage_b_onset_withholding import spearman  # noqa: E402
 from benchmarks.stage_b_onset_withholding import _available as available  # noqa: E402
 from benchmarks.stage_b_onset_withholding import _gold as gold  # noqa: E402
 from benchmarks.stage_b_stream_withholding import (  # noqa: E402
-    CONFIG_RATIOS, CONFIRMATION_CYCLE, DESIGN_SEEDS, LEARN_CYCLES, TEST_CYCLES,
-    build_world, withheld_tag_pairs, window,
+    CONFIG_RATIOS, CONFIRMATION_CYCLE, DESIGN_BANDS, DESIGN_SEEDS, LEARN_CYCLES,
+    TEST_CYCLES, build_world, withheld_tag_pairs, window,
 )
 from benchmarks import engine_stamp
 
@@ -225,6 +225,36 @@ def config_of(seed: int) -> str | None:
     return None
 
 
+def design_seed_problems(bands) -> list[str]:
+    """Why a design-seed band set is not a valid smoke block, if it is not.
+
+    `assert_runnable` returns on any seed in `DESIGN_SEEDS` before it looks at the Stage B
+    block, because a consumed design seed is smoke-only. That is right for the runner and
+    wrong for the block: a band that strayed into `700000001`-`700000724`, took a spare or
+    repeated a seed would run as smoke and be reported as design evidence. The rule is
+    checked here, against the block this module already holds, so a mistyped seed fails
+    before it is run and not after it is counted.
+    """
+    problems: list[str] = []
+    owner: dict[int, str] = {}
+    for name, seeds in bands:
+        if len(set(seeds)) != len(seeds):
+            problems.append(f"{name} repeats a seed")
+        for seed in seeds:
+            if seed in owner and owner[seed] != name:
+                problems.append(f"seed {seed} is in both {owner[seed]} and {name}")
+            owner.setdefault(seed, name)
+            if SPARES[0] <= seed <= SPARES[1]:
+                problems.append(f"seed {seed} in {name} is a reserved spare")
+            elif config_of(seed) is not None:
+                problems.append(
+                    f"seed {seed} in {name} is a Stage B seed for {config_of(seed)}; a "
+                    "design seed must lie outside 700000001-700000724")
+            elif seed <= 0:
+                problems.append(f"seed {seed} in {name} is not a positive integer")
+    return problems
+
+
 def allocation(path: str | Path | None = None) -> dict:
     """The 0.16.0 allocation record, or an empty one. Absence means nothing is allocated."""
     path = Path(path) if path is not None else ALLOCATION
@@ -293,6 +323,12 @@ def assert_runnable(seed: int, record: dict | None = None) -> None:
     or build is refused for that reason rather than reported as an unallocated seed.
     """
     if seed in DESIGN_SEEDS:          # consumed design-block seeds: smoke runs only
+        problems = design_seed_problems(DESIGN_BANDS)
+        if problems:
+            raise RuntimeError(
+                "the design block is not a valid smoke block: " + "; ".join(problems)
+                + ". A design seed is smoke-only only while it lies outside the Stage B "
+                "block, so a mistyped one would spend the block rather than exercise it")
         return
     if SPARES[0] <= seed <= SPARES[1]:
         raise RuntimeError(

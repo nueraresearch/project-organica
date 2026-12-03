@@ -41,7 +41,15 @@ OUT = ROOT / "docs" / "stage_b_stream_withholding.json"
 CONFIG_RATIOS: dict[str, tuple[int, int]] = {"2:1": (2, 1), "3:1": (3, 1),
                                             "4:1": (4, 1), "6:1": (6, 1)}
 CONFIRMATION_CYCLE: dict[str, int] = {"2:1": 539, "3:1": 404, "4:1": 362, "6:1": 329}
-DESIGN_SEEDS = (20261023, 20261024, 20261025)
+#: Phase L's consumed block: the design seeds the preflight was first run on.
+DESIGN_BAND_1 = (20261023, 20261024, 20261025)
+#: Reserved 2026-12-03, before anything was signed, to ask whether band 1's onset
+#: spread is the build's or three particular seeds'. Consumed smoke seeds, never
+#: Stage B seeds; see docs/STAGE-B-ALLOCATION-RECORD-0.16.0.md §7.2.
+DESIGN_BAND_2 = (20261501, 20261502, 20261503)
+DESIGN_SEEDS = DESIGN_BAND_1 + DESIGN_BAND_2
+#: The bands as the preflight reports them, so the split has one definition.
+DESIGN_BANDS = (("band_1", DESIGN_BAND_1), ("band_2", DESIGN_BAND_2))
 WITHHOLD = ("early_0", "late_0")
 LEARN_CYCLES = 50
 TEST_CYCLES = 50

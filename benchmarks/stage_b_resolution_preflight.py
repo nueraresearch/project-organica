@@ -7,14 +7,27 @@ a within-configuration SD of at least `stage_b_measurement_criteria.min_sd_cycle
 on the 0.9.x design records, where every claimed configuration passed.
 
 This module asks that question of the **0.16.0 build** before any seed is allocated. It
-reads the twelve design-block cells -- four configurations x the three consumed design
-seeds -- that `stage_b_runner --cell` wrote on the shipped build, and it runs no engine
-itself. The distribution function and the 3.0-cycle bar are imported from the construct
-record rather than restated, so the preflight applies the protocol's rule and not a
-conveniently different one.
+reads the design-block cells -- four configurations x the consumed design seeds -- that
+`stage_b_runner --cell` wrote on the shipped build, and it runs no engine itself. The
+distribution function and the 3.0-cycle bar are imported from the construct record rather
+than restated, so the preflight applies the protocol's rule and not a conveniently
+different one.
 
-It refuses to report on fewer than twelve cells: a preflight over ten would present a
-subset as if it were the design block, which is the defect this module exists to avoid.
+The block is two bands of three seeds. Band 1 is Phase L's consumed block, which the
+first run of this preflight reported on 2026-11-29. Band 2 was reserved on 2026-12-03,
+before anything was signed, to ask whether band 1's 0.47-1.25-cycle spread is the
+build's or three particular seeds': the pooled figure is `by_configuration`, the split is
+`by_band_comparison`, and neither is a prediction of the confirmatory block.
+
+The block's own integrity is checked before anything is read: the two bands must be
+disjoint and every design seed must lie outside the Stage B block and its spares
+(`design_seed_problems`, the runner's own rule). The runner treats any seed in
+`DESIGN_SEEDS` as smoke before it consults the block, so a mistyped band seed would be
+spent rather than exercised; this is the check that stops it, and it fails closed.
+
+It refuses to report on fewer than the full block -- four configurations x every design
+seed: a preflight over a subset would present it as if it were the design block, which is
+the defect this module exists to avoid.
 
     ./.venv/bin/python -m benchmarks.stage_b_resolution_preflight
     ./.venv/bin/python -m benchmarks.stage_b_resolution_preflight --check
@@ -36,14 +49,19 @@ from benchmarks.di_transition_construct import (  # noqa: E402
     MIN_DEFINED_SHARE, MIN_SD_CYCLES, _onset_distribution,
 )
 from benchmarks.stage_b_protocol import CLAIMED  # noqa: E402
-from benchmarks.stage_b_runner import CACHE, cell_path as runner_cell_path  # noqa: E402
-from benchmarks.stage_b_stream_withholding import DESIGN_SEEDS  # noqa: E402
+from benchmarks.stage_b_runner import (  # noqa: E402
+    CACHE, cell_path as runner_cell_path, design_seed_problems,
+)
+from benchmarks.stage_b_stream_withholding import (  # noqa: E402
+    DESIGN_BAND_1, DESIGN_BANDS, DESIGN_SEEDS,
+)
 
 OUT = ROOT / "docs" / "stage_b_resolution_preflight.json"
 PROTOCOL = ROOT / "docs" / "stage_b_protocol.json"
 PRIOR_BLOCK = ROOT / "docs" / "stage_b_runner.json"
 CONSTRUCT = ROOT / "docs" / "di_transition_construct.json"
 STAMP_FIELDS = ("engine_version", "engine_commit", "engine_sha256", "runner")
+BANDS = DESIGN_BANDS
 
 
 def required_cells() -> list[tuple[str, int]]:
@@ -74,8 +92,9 @@ def load_design_cells(cache: Path | str = CACHE) -> list[dict]:
         })
     if missing:
         raise SystemExit(
-            "the resolution-rule preflight is defined on all twelve design-block "
-            f"cells; {len(missing)} are missing ({', '.join(missing)}). Run "
+            "the resolution-rule preflight is defined on every design-block cell "
+            f"({len(required_cells())}); {len(missing)} are missing "
+            f"({', '.join(missing)}). Run "
             "`python -m benchmarks.stage_b_runner --cell CONFIG:SEED` for each; a "
             "preflight on fewer cells would report a subset as the design block.")
     return cells
@@ -116,6 +135,37 @@ def by_configuration(cells: list[dict], worlds_per_configuration: int) -> dict:
             "confirmatory_worlds_per_configuration": worlds_per_configuration,
             "pass": bool(defined_share >= MIN_DEFINED_SHARE and sd_pass),
         }
+    return out
+
+
+def by_band_comparison(cells: list[dict]) -> dict:
+    """The rule's distribution per design band, beside the pooled figure.
+
+    Band 1 is Phase L's consumed block; band 2 is the reserve added on 2026-12-03.
+    Reported apart because the question the reserve exists to answer is whether band 1's
+    spread is the build's -- pooling the two answers a different question and hides the
+    answer to this one. The bar is the same one; no threshold is read from these cells.
+    """
+    out: dict[str, dict] = {}
+    for label in CLAIMED:
+        per_band: dict[str, dict] = {}
+        for name, seeds in BANDS:
+            rows = [c for c in cells
+                    if c["configuration"] == label and c["seed"] in seeds]
+            onsets = [c["onset"] for c in rows if c["onset"] is not None]
+            dist = _onset_distribution(onsets)
+            per_band[name] = {
+                "seeds": list(seeds),
+                "cells": len(rows),
+                "onset_defined": len(onsets),
+                "sd_cycles": dist["sd"],
+                "iqr_cycles": dist["iqr"],
+                "range_cycles": [dist["min"], dist["max"]],
+                "distinct_values": dist["distinct"],
+                "sd_pass": bool(dist["sd"] is not None
+                                and dist["sd"] >= MIN_SD_CYCLES),
+            }
+        out[label] = per_band
     return out
 
 
@@ -190,6 +240,14 @@ def design_record_comparator() -> dict:
 
 
 def preflight(cache: Path | str = CACHE) -> dict:
+    seed_problems = design_seed_problems(BANDS)
+    if seed_problems:
+        raise SystemExit(
+            "the design block is not a valid smoke block: " + "; ".join(seed_problems)
+            + ". A design seed must be disjoint from the other band and from the Stage B "
+              "block 700000001-700000724, spares included: the runner treats any seed in "
+              "DESIGN_SEEDS as smoke, so a mistyped one would be spent rather than "
+              "exercised. Nothing is reported from an invalid block.")
     worlds = json.loads(PROTOCOL.read_text(encoding="utf-8"))[
         "sample_size"]["worlds_per_configuration"]
     cells = load_design_cells(cache)
@@ -199,9 +257,10 @@ def preflight(cache: Path | str = CACHE) -> dict:
     return {
         "what_this_is":
             "The protocol's resolution rule preflighted on the 0.16.0 build, before "
-            "the allocation record is signed. Four configurations x three consumed "
-            "design seeds, read from the runner's own cells. No engine ran here, no "
-            "Stage B seed is allocated and no confirmatory world exists.",
+            "the allocation record is signed. Four configurations x the consumed "
+            "design seeds, in two bands of three, read from the runner's own cells. "
+            "No engine ran here, no Stage B seed is allocated and no confirmatory "
+            "world exists.",
         "status": {
             "verdict": ("PASS" if not failing
                         else "NOT DEMONSTRATED ON THE 0.16.0 DESIGN BLOCK"),
@@ -220,12 +279,21 @@ def preflight(cache: Path | str = CACHE) -> dict:
             "cells": len(cells),
             "configurations": list(CLAIMED),
             "design_seeds": list(DESIGN_SEEDS),
+            "design_bands": {name: list(seeds) for name, seeds in BANDS},
+            "seed_discipline": {
+                "rule": "the bands are disjoint, and no design seed lies in "
+                        "700000001-700000724 (spares included) or outside the positives",
+                "checked_by": "benchmarks.stage_b_runner.design_seed_problems",
+                "problems": seed_problems,
+                "passed": not seed_problems,
+            },
             "all_eligible": all_eligible,
             "cells_are": "consumed design-block seeds, smoke only, never Stage B seeds",
             "confirmatory_worlds_per_configuration": worlds,
         },
         "cells": cells,
         "by_configuration": by_config,
+        "by_band_comparison": by_band_comparison(cells),
         "criterion_reachability": criterion_reachability(by_config, worlds),
         "prior_block_comparator": {
             "build": "0.9.0",
@@ -237,9 +305,13 @@ def preflight(cache: Path | str = CACHE) -> dict:
         },
         "design_record_comparator": design_record_comparator(),
         "limits": [
-            "three design-block cells per configuration: the SD rests on two degrees "
-            "of freedom, so this reports the spread it can see and does not estimate "
-            "the confirmatory block's SD",
+            "six design-block cells per configuration: the SD rests on five degrees of "
+            "freedom, so this reports the spread these seeds show and does not estimate "
+            "the confirmatory block's SD. The two bands are reported apart so a reader "
+            "can see whether the reserve moved the spread; the pooled figure alone could "
+            "not show that",
+            "band 2 was reserved after band 1 had been read: it is a second look at the "
+            "same question on fresh seeds, not a fresh question, and it moves no threshold",
             "the rule is evaluated on the confirmatory block's own realised onsets; "
             "the preflight cannot decide that evaluation, only whether the design "
             "block demonstrates the criterion beforehand",
@@ -269,12 +341,20 @@ def check(path: Path = OUT) -> int:
                             f"cells ({internal[label]} vs "
                             f"{body['by_configuration'][label]})")
 
+    # The band split is checked against the stored cells too, not only against a fresh
+    # build: a clone reads this artifact without the runner's cache, so a split that does
+    # not follow from its own cells would otherwise go unchecked wherever it is quoted.
+    internal_bands = by_band_comparison(body["cells"])
+    if internal_bands != body["by_band_comparison"]:
+        problems.append("the stored band split does not follow from the stored cells")
+
     fresh = None
     if all((Path(CACHE) / runner_cell_path(label, seed).name).exists()
            for label, seed in required_cells()):
         fresh = preflight()
         for key in ("status", "design_block", "cells", "by_configuration",
-                    "criterion_reachability", "prior_block_comparator",
+                    "by_band_comparison", "criterion_reachability",
+                    "prior_block_comparator",
                     "design_record_comparator", "limits"):
             if fresh[key] != body[key]:
                 problems.append(f"{key}: stored artifact differs from a fresh build")
@@ -287,6 +367,16 @@ def check(path: Path = OUT) -> int:
         tampered["by_configuration"][CLAIMED[0]]
     if not caught:
         problems.append("the check cannot fail: a doctored SD was not caught")
+
+    # The seed check must be able to fail: a Stage B integer in a band, and two bands
+    # sharing a seed, are both refused.
+    if not design_seed_problems((("band_1", DESIGN_BAND_1),
+                                 ("band_2", DESIGN_BAND_1[:2] + (700000001,)))):
+        problems.append("the seed check cannot fail: a Stage B seed in a band was "
+                        "not caught")
+    if not design_seed_problems((("band_1", DESIGN_BAND_1), ("band_2", DESIGN_BAND_1))):
+        problems.append("the seed check cannot fail: two bands sharing seeds was "
+                        "not caught")
 
     for problem in problems:
         print("FAIL: " + problem)

@@ -3,11 +3,14 @@
 **Status: DRAFT — AWAITING OWNER SIGNATURE. NOTHING IS ALLOCATED, NO CELL HAS RUN, AND NO SEED
 HAS BEEN DRAWN BY THIS DOCUMENT.**
 
-**A resolution-rule preflight run on 2026-11-29 does not pass.** On all **twelve** design-block
-cells the within-configuration onset SD is **0.47–1.25** cycles against the protocol's **3.0**-cycle
-floor, while the same rule passes on the 0.9.0 block's realised onsets. That is a protocol-level
-finding for the owner (§7.1), not a parameter of this record: no threshold, seed, build or prior
-verdict was changed.
+**The resolution-rule preflight does not pass, on either design band.** On Phase L's **twelve**
+design-block cells (2026-11-29) the within-configuration onset SD is **0.47–1.25** cycles against
+the protocol's **3.0**-cycle floor, while the same rule passes on the 0.9.0 block's realised onsets.
+A second band of three fresh seeds, reserved and run on **2026-12-03** before anything was signed,
+leaves it failing: the pooled SD over all **24** cells is **0.76–1.57**, and every band-2 SD falls
+inside the **0.47–1.25** interval band 1 spans — the compression is the build's, not three seeds'.
+That is a protocol-level finding for the owner (§7.1, §7.2), not a parameter of this record: no
+threshold, seed, build or prior verdict was changed, and no Stage B seed was spent.
 
 **Dated:** 2026-11-24. **Prepared by:** the agent, at the owner's request. **The decision is the
 owner's; the wording of this record is not.** This is the record the owner signs; the machine file a
@@ -227,13 +230,15 @@ These are preconditions, not parameters, and none of them is satisfied by signin
    §11. No parameter, horizon, seed, criterion or verdict changed — a status correction owed whether or
    not this allocation is signed.
 
-5. **The resolution rule holds on this build — preflight run 2026-11-29, and it does not pass.**
+5. **The resolution rule does not hold on this build — preflight 2026-11-29, second band 2026-12-03.**
    `python -m benchmarks.stage_b_resolution_preflight` applies the protocol's own criterion —
    within-configuration onset SD of at least **3.0** cycles, reported with the IQR, range and
-   distinct-value count — to all **twelve** design-block cells on 0.16.0. Every configuration fails
-   it (§7.1). This is not build work the agent can close, and no threshold was moved: the bar is read
-   from `docs/di_transition_construct.json`, and it is the number the 0.9.x calibrations passed. The
-   decision it leaves with the owner is named in §7.1.
+   distinct-value count — to every design-block cell on 0.16.0: **twelve** on Phase L's seeds (§7.1),
+   **twenty-four** once a second band of three fresh seeds was run (§7.2). Every configuration fails
+   it on both. The one build action the memo named — more design-block cells — has now been taken and
+   did not move the spread; no threshold was moved either, because the bar is read from
+   `docs/di_transition_construct.json` and it is the number the 0.9.x calibrations passed. The
+   decision it leaves with the owner is narrowed in §7.2.
 
 ### 7.1 Resolution-rule preflight on 0.16.0 — does not pass (2026-11-29)
 
@@ -277,7 +282,59 @@ Three readings, kept apart:
 predictor has not demonstrated its own resolution criterion on this build; to re-centre the clock or
 redesign the world so onset varies again; or to amend the criterion in the protocol — a dated
 amendment with its own pre-registration, not an edit to this record. Signing resolves none of the
-three.
+three. **§7.2 takes the check the memo put before all three — more design-block cells — and narrows
+the choice.**
+
+### 7.2 The enlargement: twelve more design-block cells (2026-12-03)
+
+The memo that accompanied this record ended on a check that precedes all three options: more
+design-block cells, which consume no Stage B seed, need no signature and cost minutes per cell. On
+**2026-12-03** the owner took that path, and the cells were run before anything was signed. Three
+fresh design seeds — `20261501`–`20261503`, reserved for this on the same date, disjoint from the
+724-integer block and from every block the census records — were added to the design block, which now
+holds **six** seeds and **24** cells. `benchmarks/stage_b_stream_withholding.py` names the two bands
+(`DESIGN_BAND_1`, `DESIGN_BAND_2`); `benchmarks/stage_b_resolution_preflight.py` reports the pooled
+figure and the split beside it, and refuses any subset of the block. The block is also checked
+before it is read: `design_seed_problems` requires the two bands to be disjoint and every design
+seed to lie outside `700000001`–`700000724`, spares included, and the preflight refuses a block
+that fails it — the runner treats any seed in `DESIGN_SEEDS` as smoke before it consults the block,
+so a mistyped one would be spent rather than exercised. No threshold, seed, build or verdict
+changed, and no Stage B seed was drawn.
+
+| configuration | band 1 onsets (cycles) | SD | band 2 onsets (cycles) | SD | pooled onsets (cycles) | pooled SD | IQR | range | distinct | SD ÷ bar |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `2:1` | 161, 160, 162 | 0.816 | 165, 162, 163 | 1.247 | 161, 160, 162, 165, 162, 163 | **1.572** | 1.5 | 160–165 | 5 | 0.52 |
+| `3:1` | 126, 128, 128 | 0.943 | 128, 127, 128 | 0.471 | 126, 128, 128, 128, 127, 128 | **0.764** | 0.75 | 126–128 | 3 | 0.25 |
+| `4:1` | 118, 116, 119 | 1.247 | 117, 118, 117 | 0.471 | 118, 116, 119, 117, 118, 117 | **0.957** | 1.0 | 116–119 | 4 | 0.32 |
+| `6:1` | 111, 111, 110 | 0.471 | 110, 109, 109 | 0.471 | 111, 111, 110, 110, 109, 109 | **0.816** | 1.5 | 109–111 | 3 | 0.27 |
+
+All twenty-four cells are uncensored and eligible. **The second band is not a different build and it
+is not a different bar**: the same onsets on a one-cycle grid, one to three cycles apart, and every
+band-2 SD falls inside the 0.47–1.25 interval band 1 spans.
+
+**What the enlargement settles.** The memo said a climb toward 3.0 would materially improve Option A's
+case, and that persistence would leave A a near-certain out-of-scope spend. It persisted, and A's case
+did not improve: the pooled variance would now have to be **3.6–15.4×** what these 24 cells show for a
+180-world block to clear 3.0, a χ² of **652–2,417** against a χ²(179) whose mean is 179 and whose SD
+is 18.9 — **25–137 SD** above what sampling produces. As a sampling question, the true SD would have
+to be **1.7–3.4×** the pooled estimate before the bar came within three standard errors of the
+confirmatory block's realisation. This is §7.1's arithmetic on six cells per configuration instead of
+three, so it rests on five degrees of freedom rather than two.
+
+**What it does not settle.** Six cells per configuration can separate "near 1" from "near 3"; it
+cannot resolve a truth near 2, and it says nothing about the memo's other flip condition for
+re-centring — that the compression is a **clock or world parameter** rather than 0.16.0's DI dynamics.
+Re-centring costs ≈ **7.5 serial hours** and re-enters the same 3.0-cycle bar, so its case rests on a
+single-variable world or clock arm, not on persistence alone.
+
+**The choice this leaves with the owner** is narrower than §7.1's three. Signing as drafted (§7.1's
+first option) no longer has a premise to stand on: the block would be spent to report four
+configurations out of scope. Amending the rule (§7.1's third) still has the defect the memo named — a
+value chosen after seeing 0.47–1.57 is computed from the cells it judges (AGENTS rule 19) — and an
+amendment is defensible only if it changes the bar's unit or purpose and is re-derived on data it does
+not judge. Re-centring the clock (§7.1's second) is the remaining route: a new pre-registration, its
+own allocation and a world/clock arm under §D14, carrying the 3.0 bar and the construct unchanged.
+That choice is the owner's, and this record authorises none of the three.
 
 ## 8. Signature
 
@@ -309,6 +366,7 @@ block.
 | 0.16.0 per-configuration rates, non-proportionality | `docs/stage_b_rate_check_0.16.0.json` |
 | reliability 0.50, ladder, conjunction rows | `docs/stage_b_protocol.json` → `sample_size` |
 | 0.16.0 onset SD, IQR, range, distinct values, reachability | `docs/stage_b_resolution_preflight.json` |
+| the two design bands, band-2 seeds and the pooled/split spread | `docs/stage_b_resolution_preflight.json` → `design_block.design_bands`, `by_band_comparison`; `benchmarks/stage_b_stream_withholding.py` → `DESIGN_BAND_2` |
 | the 3.0-cycle bar and its 0.9.x calibration | `docs/di_transition_construct.json` → `stage_b_measurement_criteria` |
 | the rule as the protocol states it | `docs/stage_b_protocol.json` → `eligibility.resolution_rule` |
 | 0.9.0 realised onset SD by configuration | `docs/stage_b_runner.json` → `cells` |

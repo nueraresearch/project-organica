@@ -1,5 +1,5 @@
 {
-  "what_this_is": "The protocol's resolution rule preflighted on the 0.16.0 build, before the allocation record is signed. Four configurations x three consumed design seeds, read from the runner's own cells. No engine ran here, no Stage B seed is allocated and no confirmatory world exists.",
+  "what_this_is": "The protocol's resolution rule preflighted on the 0.16.0 build, before the allocation record is signed. Four configurations x the consumed design seeds, in two bands of three, read from the runner's own cells. No engine ran here, no Stage B seed is allocated and no confirmatory world exists.",
   "status": {
     "verdict": "NOT DEMONSTRATED ON THE 0.16.0 DESIGN BLOCK",
     "failing_configurations": [
@@ -15,7 +15,7 @@
     "no_engine": "This module runs no engine and allocates no seed."
   },
   "design_block": {
-    "cells": 12,
+    "cells": 24,
     "configurations": [
       "2:1",
       "3:1",
@@ -25,8 +25,29 @@
     "design_seeds": [
       20261023,
       20261024,
-      20261025
+      20261025,
+      20261501,
+      20261502,
+      20261503
     ],
+    "design_bands": {
+      "band_1": [
+        20261023,
+        20261024,
+        20261025
+      ],
+      "band_2": [
+        20261501,
+        20261502,
+        20261503
+      ]
+    },
+    "seed_discipline": {
+      "rule": "the bands are disjoint, and no design seed lies in 700000001-700000724 (spares included) or outside the positives",
+      "checked_by": "benchmarks.stage_b_runner.design_seed_problems",
+      "problems": [],
+      "passed": true
+    },
     "all_eligible": true,
     "cells_are": "consumed design-block seeds, smoke only, never Stage B seeds",
     "confirmatory_worlds_per_configuration": 180
@@ -57,6 +78,30 @@
       "horizon": 640
     },
     {
+      "configuration": "2:1",
+      "seed": 20261501,
+      "onset": 165,
+      "censored": false,
+      "eligible": true,
+      "horizon": 640
+    },
+    {
+      "configuration": "2:1",
+      "seed": 20261502,
+      "onset": 162,
+      "censored": false,
+      "eligible": true,
+      "horizon": 640
+    },
+    {
+      "configuration": "2:1",
+      "seed": 20261503,
+      "onset": 163,
+      "censored": false,
+      "eligible": true,
+      "horizon": 640
+    },
+    {
       "configuration": "3:1",
       "seed": 20261023,
       "onset": 126,
@@ -75,6 +120,30 @@
     {
       "configuration": "3:1",
       "seed": 20261025,
+      "onset": 128,
+      "censored": false,
+      "eligible": true,
+      "horizon": 505
+    },
+    {
+      "configuration": "3:1",
+      "seed": 20261501,
+      "onset": 128,
+      "censored": false,
+      "eligible": true,
+      "horizon": 505
+    },
+    {
+      "configuration": "3:1",
+      "seed": 20261502,
+      "onset": 127,
+      "censored": false,
+      "eligible": true,
+      "horizon": 505
+    },
+    {
+      "configuration": "3:1",
+      "seed": 20261503,
       "onset": 128,
       "censored": false,
       "eligible": true,
@@ -105,6 +174,30 @@
       "horizon": 463
     },
     {
+      "configuration": "4:1",
+      "seed": 20261501,
+      "onset": 117,
+      "censored": false,
+      "eligible": true,
+      "horizon": 463
+    },
+    {
+      "configuration": "4:1",
+      "seed": 20261502,
+      "onset": 118,
+      "censored": false,
+      "eligible": true,
+      "horizon": 463
+    },
+    {
+      "configuration": "4:1",
+      "seed": 20261503,
+      "onset": 117,
+      "censored": false,
+      "eligible": true,
+      "horizon": 463
+    },
+    {
       "configuration": "6:1",
       "seed": 20261023,
       "onset": 111,
@@ -127,12 +220,108 @@
       "censored": false,
       "eligible": true,
       "horizon": 430
+    },
+    {
+      "configuration": "6:1",
+      "seed": 20261501,
+      "onset": 110,
+      "censored": false,
+      "eligible": true,
+      "horizon": 430
+    },
+    {
+      "configuration": "6:1",
+      "seed": 20261502,
+      "onset": 109,
+      "censored": false,
+      "eligible": true,
+      "horizon": 430
+    },
+    {
+      "configuration": "6:1",
+      "seed": 20261503,
+      "onset": 109,
+      "censored": false,
+      "eligible": true,
+      "horizon": 430
     }
   ],
   "by_configuration": {
     "2:1": {
-      "cells": 3,
-      "onset_defined": 3,
+      "cells": 6,
+      "onset_defined": 6,
+      "defined_share": 1.0,
+      "defined_share_threshold": 0.9,
+      "defined_share_pass": true,
+      "sd_cycles": 1.57233,
+      "sd_threshold_cycles": 3.0,
+      "sd_pass": false,
+      "sd_share_of_the_bar": 0.5241,
+      "variance_multiple_needed_for_the_bar": 3.6405,
+      "iqr_cycles": 1.5,
+      "p25_cycles": 161.25,
+      "p75_cycles": 162.75,
+      "range_cycles": [
+        160,
+        165
+      ],
+      "range_span_cycles": 5,
+      "distinct_values": 5,
+      "share_within_3_cycles_of_median": 1.0,
+      "confirmatory_worlds_per_configuration": 180,
+      "pass": false
+    },
+    "3:1": {
+      "cells": 6,
+      "onset_defined": 6,
+      "defined_share": 1.0,
+      "defined_share_threshold": 0.9,
+      "defined_share_pass": true,
+      "sd_cycles": 0.763763,
+      "sd_threshold_cycles": 3.0,
+      "sd_pass": false,
+      "sd_share_of_the_bar": 0.2546,
+      "variance_multiple_needed_for_the_bar": 15.4286,
+      "iqr_cycles": 0.75,
+      "p25_cycles": 127.25,
+      "p75_cycles": 128.0,
+      "range_cycles": [
+        126,
+        128
+      ],
+      "range_span_cycles": 2,
+      "distinct_values": 3,
+      "share_within_3_cycles_of_median": 1.0,
+      "confirmatory_worlds_per_configuration": 180,
+      "pass": false
+    },
+    "4:1": {
+      "cells": 6,
+      "onset_defined": 6,
+      "defined_share": 1.0,
+      "defined_share_threshold": 0.9,
+      "defined_share_pass": true,
+      "sd_cycles": 0.957427,
+      "sd_threshold_cycles": 3.0,
+      "sd_pass": false,
+      "sd_share_of_the_bar": 0.3191,
+      "variance_multiple_needed_for_the_bar": 9.8182,
+      "iqr_cycles": 1.0,
+      "p25_cycles": 117.0,
+      "p75_cycles": 118.0,
+      "range_cycles": [
+        116,
+        119
+      ],
+      "range_span_cycles": 3,
+      "distinct_values": 4,
+      "share_within_3_cycles_of_median": 1.0,
+      "confirmatory_worlds_per_configuration": 180,
+      "pass": false
+    },
+    "6:1": {
+      "cells": 6,
+      "onset_defined": 6,
       "defined_share": 1.0,
       "defined_share_threshold": 0.9,
       "defined_share_pass": true,
@@ -141,117 +330,191 @@
       "sd_pass": false,
       "sd_share_of_the_bar": 0.2722,
       "variance_multiple_needed_for_the_bar": 13.5,
-      "iqr_cycles": 1.0,
-      "p25_cycles": 160.5,
-      "p75_cycles": 161.5,
-      "range_cycles": [
-        160,
-        162
-      ],
-      "range_span_cycles": 2,
-      "distinct_values": 3,
-      "share_within_3_cycles_of_median": 1.0,
-      "confirmatory_worlds_per_configuration": 180,
-      "pass": false
-    },
-    "3:1": {
-      "cells": 3,
-      "onset_defined": 3,
-      "defined_share": 1.0,
-      "defined_share_threshold": 0.9,
-      "defined_share_pass": true,
-      "sd_cycles": 0.942809,
-      "sd_threshold_cycles": 3.0,
-      "sd_pass": false,
-      "sd_share_of_the_bar": 0.3143,
-      "variance_multiple_needed_for_the_bar": 10.125,
-      "iqr_cycles": 1.0,
-      "p25_cycles": 127.0,
-      "p75_cycles": 128.0,
-      "range_cycles": [
-        126,
-        128
-      ],
-      "range_span_cycles": 2,
-      "distinct_values": 2,
-      "share_within_3_cycles_of_median": 1.0,
-      "confirmatory_worlds_per_configuration": 180,
-      "pass": false
-    },
-    "4:1": {
-      "cells": 3,
-      "onset_defined": 3,
-      "defined_share": 1.0,
-      "defined_share_threshold": 0.9,
-      "defined_share_pass": true,
-      "sd_cycles": 1.247219,
-      "sd_threshold_cycles": 3.0,
-      "sd_pass": false,
-      "sd_share_of_the_bar": 0.4157,
-      "variance_multiple_needed_for_the_bar": 5.7857,
       "iqr_cycles": 1.5,
-      "p25_cycles": 117.0,
-      "p75_cycles": 118.5,
+      "p25_cycles": 109.25,
+      "p75_cycles": 110.75,
       "range_cycles": [
-        116,
-        119
-      ],
-      "range_span_cycles": 3,
-      "distinct_values": 3,
-      "share_within_3_cycles_of_median": 1.0,
-      "confirmatory_worlds_per_configuration": 180,
-      "pass": false
-    },
-    "6:1": {
-      "cells": 3,
-      "onset_defined": 3,
-      "defined_share": 1.0,
-      "defined_share_threshold": 0.9,
-      "defined_share_pass": true,
-      "sd_cycles": 0.471405,
-      "sd_threshold_cycles": 3.0,
-      "sd_pass": false,
-      "sd_share_of_the_bar": 0.1571,
-      "variance_multiple_needed_for_the_bar": 40.4999,
-      "iqr_cycles": 0.5,
-      "p25_cycles": 110.5,
-      "p75_cycles": 111.0,
-      "range_cycles": [
-        110,
+        109,
         111
       ],
-      "range_span_cycles": 1,
-      "distinct_values": 2,
+      "range_span_cycles": 2,
+      "distinct_values": 3,
       "share_within_3_cycles_of_median": 1.0,
       "confirmatory_worlds_per_configuration": 180,
       "pass": false
     }
   },
+  "by_band_comparison": {
+    "2:1": {
+      "band_1": {
+        "seeds": [
+          20261023,
+          20261024,
+          20261025
+        ],
+        "cells": 3,
+        "onset_defined": 3,
+        "sd_cycles": 0.816497,
+        "iqr_cycles": 1.0,
+        "range_cycles": [
+          160,
+          162
+        ],
+        "distinct_values": 3,
+        "sd_pass": false
+      },
+      "band_2": {
+        "seeds": [
+          20261501,
+          20261502,
+          20261503
+        ],
+        "cells": 3,
+        "onset_defined": 3,
+        "sd_cycles": 1.247219,
+        "iqr_cycles": 1.5,
+        "range_cycles": [
+          162,
+          165
+        ],
+        "distinct_values": 3,
+        "sd_pass": false
+      }
+    },
+    "3:1": {
+      "band_1": {
+        "seeds": [
+          20261023,
+          20261024,
+          20261025
+        ],
+        "cells": 3,
+        "onset_defined": 3,
+        "sd_cycles": 0.942809,
+        "iqr_cycles": 1.0,
+        "range_cycles": [
+          126,
+          128
+        ],
+        "distinct_values": 2,
+        "sd_pass": false
+      },
+      "band_2": {
+        "seeds": [
+          20261501,
+          20261502,
+          20261503
+        ],
+        "cells": 3,
+        "onset_defined": 3,
+        "sd_cycles": 0.471405,
+        "iqr_cycles": 0.5,
+        "range_cycles": [
+          127,
+          128
+        ],
+        "distinct_values": 2,
+        "sd_pass": false
+      }
+    },
+    "4:1": {
+      "band_1": {
+        "seeds": [
+          20261023,
+          20261024,
+          20261025
+        ],
+        "cells": 3,
+        "onset_defined": 3,
+        "sd_cycles": 1.247219,
+        "iqr_cycles": 1.5,
+        "range_cycles": [
+          116,
+          119
+        ],
+        "distinct_values": 3,
+        "sd_pass": false
+      },
+      "band_2": {
+        "seeds": [
+          20261501,
+          20261502,
+          20261503
+        ],
+        "cells": 3,
+        "onset_defined": 3,
+        "sd_cycles": 0.471405,
+        "iqr_cycles": 0.5,
+        "range_cycles": [
+          117,
+          118
+        ],
+        "distinct_values": 2,
+        "sd_pass": false
+      }
+    },
+    "6:1": {
+      "band_1": {
+        "seeds": [
+          20261023,
+          20261024,
+          20261025
+        ],
+        "cells": 3,
+        "onset_defined": 3,
+        "sd_cycles": 0.471405,
+        "iqr_cycles": 0.5,
+        "range_cycles": [
+          110,
+          111
+        ],
+        "distinct_values": 2,
+        "sd_pass": false
+      },
+      "band_2": {
+        "seeds": [
+          20261501,
+          20261502,
+          20261503
+        ],
+        "cells": 3,
+        "onset_defined": 3,
+        "sd_cycles": 0.471405,
+        "iqr_cycles": 0.5,
+        "range_cycles": [
+          109,
+          110
+        ],
+        "distinct_values": 2,
+        "sd_pass": false
+      }
+    }
+  },
   "criterion_reachability": {
     "true_sd_that_puts_the_bar_within_three_standard_errors": 2.614,
     "2:1": {
+      "chi_square_needed_at_the_design_sd": 651.6,
+      "chi_square_mean": 179,
+      "chi_square_sd": 18.92,
+      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 1.66
+    },
+    "3:1": {
+      "chi_square_needed_at_the_design_sd": 2761.7,
+      "chi_square_mean": 179,
+      "chi_square_sd": 18.92,
+      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 3.42
+    },
+    "4:1": {
+      "chi_square_needed_at_the_design_sd": 1757.5,
+      "chi_square_mean": 179,
+      "chi_square_sd": 18.92,
+      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 2.73
+    },
+    "6:1": {
       "chi_square_needed_at_the_design_sd": 2416.5,
       "chi_square_mean": 179,
       "chi_square_sd": 18.92,
       "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 3.2
-    },
-    "3:1": {
-      "chi_square_needed_at_the_design_sd": 1812.4,
-      "chi_square_mean": 179,
-      "chi_square_sd": 18.92,
-      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 2.77
-    },
-    "4:1": {
-      "chi_square_needed_at_the_design_sd": 1035.6,
-      "chi_square_mean": 179,
-      "chi_square_sd": 18.92,
-      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 2.1
-    },
-    "6:1": {
-      "chi_square_needed_at_the_design_sd": 7249.5,
-      "chi_square_mean": 179,
-      "chi_square_sd": 18.92,
-      "true_sd_multiple_needed_before_sampling_error_reaches_the_bar": 5.55
     }
   },
   "prior_block_comparator": {
@@ -350,7 +613,8 @@
     "note": "the 0.9.x design records that calibrated the criterion: three cells per configuration on this build are not those records and do not inherit their spread"
   },
   "limits": [
-    "three design-block cells per configuration: the SD rests on two degrees of freedom, so this reports the spread it can see and does not estimate the confirmatory block's SD",
+    "six design-block cells per configuration: the SD rests on five degrees of freedom, so this reports the spread these seeds show and does not estimate the confirmatory block's SD. The two bands are reported apart so a reader can see whether the reserve moved the spread; the pooled figure alone could not show that",
+    "band 2 was reserved after band 1 had been read: it is a second look at the same question on fresh seeds, not a fresh question, and it moves no threshold",
     "the rule is evaluated on the confirmatory block's own realised onsets; the preflight cannot decide that evaluation, only whether the design block demonstrates the criterion beforehand",
     "the reachability figures assume a normal sample model and take the design-block SD as sigma; they are arithmetic on what was measured, not a prediction of the block",
     "no threshold was moved: the 3.0-cycle bar is read from the construct record, and changing it would be a protocol amendment with its own pre-registration"

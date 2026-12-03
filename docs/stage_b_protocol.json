@@ -3608,7 +3608,10 @@
       "docs/stage_b_resolution_preflight.json": [
         20261023,
         20261024,
-        20261025
+        20261025,
+        20261501,
+        20261502,
+        20261503
       ],
       "docs/stage_b_runner_design_block.json": [
         20261023,
@@ -4066,7 +4069,7 @@
         20800101
       ]
     },
-    "consumed_total": 1757,
+    "consumed_total": 1760,
     "candidate_block": [
       700000001,
       700000724
