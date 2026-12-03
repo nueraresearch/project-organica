@@ -46,7 +46,8 @@ over the six seeds.
 * ``CLOCK_PARAMETER`` -- every configuration has ``max |e| <= 8`` **and**
   ``SD >= 3.0`` **and** ``SD >= 0.6 x SD(offsets)``. The spread follows the clock.
 * ``LEVEL_TRACKS_SPREAD_COMPRESSED`` -- every configuration has ``max |e| <= 8``
-  but the SD condition fails. The clock sets the level; the engine damps the spread.
+  but the SD condition fails. The onset level tracks the clock; the spread does not
+  follow it closely, and this arm cannot separate engine damping from partial following.
 * ``INTRINSIC`` -- ``max |e| > 8`` somewhere **and** every configuration has
   ``|mean d| <= 3`` and ``SD < 3.0``. Onset does not follow the clock.
 * ``INCONCLUSIVE`` -- none of the above.
@@ -103,7 +104,10 @@ PROTOCOL = ROOT / "docs" / "stage_b_protocol.json"
 OFFSETS = (15, 9, 3, -3, -9, -15)
 
 #: Residual tolerance. The baseline lag is 0-5 cycles, so 8 leaves 3 cycles of
-#: slack and stays below the 6-cycle spacing between adjacent offsets.
+#: slack. It deliberately exceeds the 6-cycle spacing between adjacent offsets: the
+#: verdict is aggregate (mean shift, SD and max |e|), not a per-seed attribution of
+#: one onset to one offset, so a seed may sit near its neighbour's prediction without
+#: changing which outcome the arm returns.
 MAX_RESIDUAL_CYCLES = 8
 #: A clock result needs the arm's SD to be most of the offsets' own SD, not merely
 #: over the bar -- a weak pass would not show the spread follows the clock.
@@ -112,7 +116,7 @@ SD_SHARE_OF_OFFSETS = 0.6
 #: clock moved by up to 15.
 MEAN_SHIFT_TOLERANCE_CYCLES = 3
 
-STAMP_FIELDS = ("engine_version", "engine_commit", "engine_sha256", "generated_by")
+STAMP_FIELDS = ("engine_version", "engine_commit", "engine_sha256", "runner")
 FOLLOW_UP = LEARN_CYCLES + TEST_CYCLES + 1  # 101, protocol 4
 
 
@@ -153,9 +157,19 @@ def plan() -> dict:
         cycles = horizon(label)
         base_arrival = arrival(ARRIVAL_FRACTION, cycles)
         for seed, offset in zip(DESIGN_SEEDS, OFFSETS):
-            onset = cells[(label, seed)]["onset"]
+            cell = cells[(label, seed)]
+            onset = cell["onset"]
             if onset is None:
                 raise SystemExit(f"{label}:{seed} has no baseline onset; the arm needs one")
+            if cell.get("horizon") != cycles:
+                raise SystemExit(
+                    f"{label}:{seed} was measured on a {cell.get('horizon')}-cycle world, "
+                    f"but the arm's horizon is {cycles}; the arrival arithmetic and the "
+                    "eligibility rule would describe a different world")
+            if cell.get("censored") or not cell.get("eligible", False):
+                raise SystemExit(
+                    f"{label}:{seed} is censored or ineligible; the arm needs an "
+                    "uncensored, eligible baseline cell to compare against")
             rows.append({
                 "configuration": label,
                 "seed": seed,
@@ -291,9 +305,11 @@ def plan() -> dict:
                          "shift is ~0 and the SD stays below %.1f despite arrival "
                          "moving by up to 15 cycles" % MIN_SD_CYCLES,
             "what_would_surprise_the_arm":
-                "LEVEL_TRACKS_SPREAD_COMPRESSED: onset follows the clock but the "
-                "engine damps the clock's dispersion. It is a real third outcome, "
-                "not a failed clock result.",
+                "LEVEL_TRACKS_SPREAD_COMPRESSED: the onset level tracks the clock but "
+                "the spread does not follow it closely, which engine damping and "
+                "partial following both produce. It is a real third outcome, not a "
+                "failed clock result, and it does not by itself show that no re-centred "
+                "design could clear the 3.0-cycle bar.",
             "not_a_prediction":
                 "the arm scores no behavioural outcome and says nothing about the "
                 "onset-outcome relation or the Stage B claim",
@@ -307,9 +323,14 @@ def plan() -> dict:
                 "allocation under DECISION-STAGE-B-SEQUENCE section D14, the owner's "
                 "decision, not this arm's.",
             "LEVEL_TRACKS_SPREAD_COMPRESSED":
-                "onset follows the clock but 0.16.0 damps its dispersion. No "
-                "re-centring of this world can satisfy the bar, and the compression "
-                "is not a pure clock property. The remaining routes are a different "
+                "the onset level tracks the clock, but the spread does not follow it "
+                "closely enough to call the compression a clock property: engine "
+                "damping and partial following are the same arithmetic, and this arm "
+                "cannot separate them. No re-centring that keeps this arm's residual "
+                "tolerance and 0.6 share floor passes its clock test; a re-centred "
+                "study whose only change is a larger dispersion could clear the "
+                "3.0-cycle bar without the spread following the clock, which is why it "
+                "would need its own residual test. The remaining routes are a different "
                 "predictor or an amended criterion with a new measurement basis, "
                 "neither of which this arm authorises.",
             "INTRINSIC":
@@ -363,9 +384,19 @@ def check(path: Path = OUT) -> int:
     body = {k: v for k, v in stored.items() if k not in STAMP_FIELDS}
     fresh = plan()
     problems: list[str] = []
+    live = "%s %s %s" % (engine_stamp.engine_version(), engine_stamp.pinned_commit(),
+                         engine_stamp.engine_sha256())
+    if fresh["build"]["engine"] != live:
+        problems.append(
+            "the plan's build does not match the engine running this check: plan "
+            f"{fresh['build']['engine']!r}, live {live!r}; a different build voids the plan")
     for key in fresh:
         if fresh[key] != body.get(key):
             problems.append(f"{key}: stored plan differs from a fresh derivation")
+    unexpected = sorted(set(body) - set(fresh))
+    if unexpected:
+        problems.append("stored plan carries keys a fresh derivation does not: "
+                        + ", ".join(unexpected))
 
     # The gate must be able to fail: a one-cycle change to a prediction is caught
     # by the same comparison the gate runs above.
@@ -443,11 +474,20 @@ def run() -> int:
     rows = []
     for label in CLAIMED:
         for seed, offset in zip(DESIGN_SEEDS, OFFSETS):
-            cell = run_cell(label, seed, checkpoint=False, arrival_offset=offset)
+            expected_arrival = arrival(ARRIVAL_FRACTION, horizon(label), offset)
+            cell = run_cell(label, seed, cycles=horizon(label), checkpoint=False,
+                            arrival_offset=offset)
             if cell.get("onset") is None:
                 raise SystemExit(
                     f"{label}:{seed} offset {offset:+d} has no qualifying onset; the "
                     "arm cannot be read from a censored cell and one is not zero")
+            if cell["arrival_cycle"] != expected_arrival:
+                raise SystemExit(
+                    f"{label}:{seed} offset {offset:+d} did not move the clock: arrival "
+                    f"{cell['arrival_cycle']} (recorded offset {cell['arrival_offset']}), "
+                    f"expected {expected_arrival}. The arm's one variable did not vary, "
+                    "and a null from an unperturbed run is not an INTRINSIC result "
+                    "(AGENTS rule 13a).")
             rows.append({
                 "configuration": label,
                 "seed": seed,

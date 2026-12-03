@@ -442,12 +442,12 @@
   "predictions_frozen_before_the_run": {
     "clock_parameter": "CLOCK_PARAMETER: onset = baseline onset + offset within 8 cycles in every configuration, and the arm SD is 6.1-15.2 cycles because the offsets' SD is 10.25",
     "intrinsic": "INTRINSIC: onset stays at its baseline value, so the mean shift is ~0 and the SD stays below 3.0 despite arrival moving by up to 15 cycles",
-    "what_would_surprise_the_arm": "LEVEL_TRACKS_SPREAD_COMPRESSED: onset follows the clock but the engine damps the clock's dispersion. It is a real third outcome, not a failed clock result.",
+    "what_would_surprise_the_arm": "LEVEL_TRACKS_SPREAD_COMPRESSED: the onset level tracks the clock but the spread does not follow it closely, which engine damping and partial following both produce. It is a real third outcome, not a failed clock result, and it does not by itself show that no re-centred design could clear the 3.0-cycle bar.",
     "not_a_prediction": "the arm scores no behavioural outcome and says nothing about the onset-outcome relation or the Stage B claim"
   },
   "decision_table": {
     "CLOCK_PARAMETER": "the spread follows the world's arrival clock. Re-centring the horizon alone cannot satisfy the 3.0 bar (a deterministic clock has no dispersion); any re-centred study must vary the arrival cycle across seeds, and that is a new pre-registration with its own allocation under DECISION-STAGE-B-SEQUENCE section D14, the owner's decision, not this arm's.",
-    "LEVEL_TRACKS_SPREAD_COMPRESSED": "onset follows the clock but 0.16.0 damps its dispersion. No re-centring of this world can satisfy the bar, and the compression is not a pure clock property. The remaining routes are a different predictor or an amended criterion with a new measurement basis, neither of which this arm authorises.",
+    "LEVEL_TRACKS_SPREAD_COMPRESSED": "the onset level tracks the clock, but the spread does not follow it closely enough to call the compression a clock property: engine damping and partial following are the same arithmetic, and this arm cannot separate them. No re-centring that keeps this arm's residual tolerance and 0.6 share floor passes its clock test; a re-centred study whose only change is a larger dispersion could clear the 3.0-cycle bar without the spread following the clock, which is why it would need its own residual test. The remaining routes are a different predictor or an amended criterion with a new measurement basis, neither of which this arm authorises.",
     "INTRINSIC": "onset does not follow the arrival clock; the compression is 0.16.0's DI dynamics. Re-centring the clock is closed for this build, and the only remaining route to Option A is an amended criterion re-derived on data it does not judge (AGENTS 19).",
     "INCONCLUSIVE": "the arm separated nothing. Do not spend the Stage B block, and do not read a null as either hypothesis."
   },

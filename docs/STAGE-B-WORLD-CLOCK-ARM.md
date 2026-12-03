@@ -100,15 +100,18 @@ offset`, and SD over the six arm onsets:
 | outcome | rule | decision it enables |
 | --- | --- | --- |
 | **`CLOCK_PARAMETER`** | every configuration: `max \|e\| ≤ 8` **and** `SD ≥ 3.0` **and** `SD ≥ 0.6 × 10.247 = 6.148` | the spread follows the world's arrival clock. Re-centring the **horizon** alone cannot satisfy the bar, because a deterministic clock has no dispersion; any re-centred study must vary the arrival cycle across seeds, and that is a new pre-registration with its own allocation under §D14 — the owner's decision, not this arm's. |
-| **`LEVEL_TRACKS_SPREAD_COMPRESSED`** | every configuration: `max \|e\| ≤ 8`, but the SD condition fails | onset follows the clock and 0.16.0 damps its dispersion. No re-centring of this world can satisfy the bar, and the compression is not a pure clock property. The routes left are a different predictor or an amended criterion with a new measurement basis — neither authorised here. |
+| **`LEVEL_TRACKS_SPREAD_COMPRESSED`** | every configuration: `max \|e\| ≤ 8`, but the SD condition fails | the onset level tracks the clock, but the spread does not follow it closely enough to call the compression a clock property: engine damping and partial following are the same arithmetic, and this arm cannot separate them. No re-centring that keeps the residual tolerance and the **0.6** share floor passes this arm's clock test — but a re-centred study whose only change is a larger dispersion could clear the **3.0**-cycle bar without the spread following the clock, so it would need its own residual test. The routes left are a different predictor or an amended criterion with a new measurement basis — neither authorised here. |
 | **`INTRINSIC`** | `max \|e\| > 8` somewhere, **and** every configuration: `\|mean d\| ≤ 3` and `SD < 3.0` | onset does not follow the arrival clock; the compression is 0.16.0's DI dynamics. Re-centring is closed for this build, and the remaining route to Option A is an amended criterion re-derived on data it does not judge (AGENTS rule 19). |
 | **`INCONCLUSIVE`** | none of the above | the arm separated nothing. Do not spend the Stage B block, and do not read a null as either hypothesis. |
 
 The residual tolerance is **8** cycles: the baseline lag is 0–5, so 8 leaves three
-cycles of slack and stays below the six-cycle spacing between adjacent offsets. The
-share **0.6** is a pre-committed floor, not a number chosen after seeing the arm: a
-result that merely crosses 3.0 while sitting far below the clock's own SD would not
-show that the spread follows the clock.
+cycles of slack. It deliberately exceeds the six-cycle spacing between adjacent offsets,
+because the verdict is aggregate — the mean shift, the SD and the largest residual — not
+a per-seed attribution of one onset to one offset, so a seed may sit within a couple of
+cycles of its neighbour's prediction without changing the outcome. The share **0.6** is a
+pre-committed floor, not a number chosen after seeing the arm: a result that merely
+crosses 3.0 while sitting far below the clock's own SD would not show that the spread
+follows the clock.
 
 **What each hypothesis predicts, stated before the run.** The clock hypothesis predicts
 `CLOCK_PARAMETER`: residuals inside 8 cycles and an SD near **10.2–15.2**, because the
@@ -116,7 +119,8 @@ offsets' own SD is 10.247 and the baseline SD is 0.47–1.57. The intrinsic hypo
 predicts `INTRINSIC`: a mean shift near zero and an SD that stays below 3.0 despite
 arrival moving by up to 15 cycles. `LEVEL_TRACKS_SPREAD_COMPRESSED` is a real third
 outcome, not a failed clock result, and the rule names it rather than folding it into
-either hypothesis.
+either hypothesis; it does not by itself show that no re-centred design could clear the
+3.0-cycle bar.
 
 ## 5. What this arm does not do
 
