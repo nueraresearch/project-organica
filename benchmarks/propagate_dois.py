@@ -233,31 +233,28 @@ def update_changelog(text: str, dois: dict[str, tuple[str, str]],
     return new_text
 
 
-def update_user_manual(text: str, dois: dict[str, tuple[str, str]],
+REVISION_LOG_MARKER = "<!-- zenodo:revision-log -->"
+
+
+def update_user_manual(text: str, dois: dict[str, tuple[str, str, str]],
                        add_version: str | None, description: str | None) -> str:
     if not add_version:
         return text
-    # Append a row to the last markdown table that looks like a revision log
-    # (the revision log is the final table in the file). We append a row
-    # after the last table row.
-    lines = text.splitlines(keepends=True)
-    # find last line that is a table row
-    last_table_idx = -1
-    for i in range(len(lines) - 1, -1, -1):
-        if lines[i].strip().startswith("|") and "---" not in lines[i]:
-            last_table_idx = i
-            break
-    if last_table_idx == -1:
+    if REVISION_LOG_MARKER not in text:
         return text
-    doi_list = ", ".join("%s %s" % (pid, dois[pid][0]) for pid in PAPERS
-                         if pid in dois)
-    row = "| %s | **Revised preprints (%s) deposited to Zenodo.** %s. |\n" % (
-        date.today().isoformat(), add_version, doi_list)
-    # avoid duplicate
-    if add_version in lines[last_table_idx]:
+    preceding = text.split(REVISION_LOG_MARKER, 1)[0]
+    last_rows = [ln for ln in preceding.splitlines()
+                 if ln.strip().startswith("|")]
+    if last_rows and add_version in last_rows[-1]:
         return text
-    lines.insert(last_table_idx + 1, row)
-    return "".join(lines)
+    doi_list = ", ".join("Paper %s — `%s`" % (pid, dois[pid][0])
+                         for pid in PAPERS if pid in dois)
+    desc = (" (%s)" % description) if description else ""
+    row = ("| %s | **Revised preprints (%s) deposited to Zenodo.**%s "
+           "New DOIs: %s. |\n") % (
+        date.today().isoformat(), add_version, desc, doi_list)
+    text = text.replace(REVISION_LOG_MARKER, row + REVISION_LOG_MARKER, 1)
+    return text
 
 
 TRANSFORMS = {
