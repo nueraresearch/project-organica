@@ -1,8 +1,8 @@
 """Synchronize the software record's ``isDocumentedBy`` links with the latest
 paper concept DOIs.
 
-    python -m benchmarks.sync_software_record             # production
-    python -m benchmarks.sync_software_record --dry-run   # show planned change
+    python -m benchmarks.sync_software_record             # plan only (no mutation)
+    python -m benchmarks.sync_software_record --publish   # apply (edit + publish)
 
 The script reads ``zenodo/latest_depositions.json`` for the latest published
 version deposition ID per paper, fetches each record from Zenodo to obtain its
@@ -89,7 +89,7 @@ def related_equal(a: list[dict], b: list[dict]) -> bool:
     return sorted(norm(r) for r in a) == sorted(norm(r) for r in b)
 
 
-def sync(concept_dois: list[str], token: str, dry_run: bool = False) -> dict:
+def sync(concept_dois: list[str], token: str, publish: bool = False) -> dict:
     result = {"concept_dois": concept_dois}
     current = current_software_related(token)
     desired = build_related(concept_dois)
@@ -98,8 +98,8 @@ def sync(concept_dois: list[str], token: str, dry_run: bool = False) -> dict:
         return result
     result["current"] = current
     result["desired"] = desired
-    if dry_run:
-        result["status"] = "dry-run (no changes)"
+    if not publish:
+        result["status"] = "planned (not applied) — pass --publish to apply"
         return result
     # Edit -> PUT metadata -> publish
     base = "https://zenodo.org"
@@ -141,7 +141,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--environment", choices=["sandbox", "production"],
                         default="production")
-    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--publish", action="store_true",
+                        help="apply the change (edit + publish); default is plan only")
     parser.add_argument("--token", default=None)
     args = parser.parse_args(argv)
 
@@ -166,7 +167,7 @@ def main(argv=None) -> int:
         concept_dois.append(cd)
         print("Paper %s: version %s -> concept %s" % (pid, version_doi, cd))
 
-    result = sync(concept_dois, token, dry_run=args.dry_run)
+    result = sync(concept_dois, token, publish=args.publish)
     print(json.dumps(result, indent=2))
     return 0 if result.get("status") in ("already in sync", "published",
                                          "dry-run (no changes)") else 1

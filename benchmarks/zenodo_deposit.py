@@ -327,20 +327,6 @@ def deposit_paper(base: str, token: str, paper_id: str,
             metadata["notes"] = existing_notes.rstrip() + "\n" + note
         elif not isinstance(existing_notes, str):
             metadata["notes"] = note
-        # Append a machine-readable link to the exact source commit, preserving
-        # any existing related identifiers (e.g. the software record DOI).
-        related = metadata.get("related_identifiers")
-        if not isinstance(related, list):
-            related = []
-        commit_url = ("https://github.com/nueraresearch/project-organica/commit/%s"
-                      % commit_sha)
-        if not any(isinstance(r, dict)
-                   and str(r.get("identifier", "")).endswith(commit_sha)
-                   for r in related):
-            related.append({"scheme": "url", "identifier": commit_url,
-                            "relation": "isSupplementedBy",
-                            "resource_type": "software"})
-        metadata["related_identifiers"] = related
 
     problems = validate_metadata(metadata)
     if problems:
@@ -400,6 +386,7 @@ def deposit_paper(base: str, token: str, paper_id: str,
     uploaded = []
     upload_errors = []
     checksum_mismatches = []
+    stale_warnings: list[str] = []
 
     # New versions are created as a copy of the previous deposition (files
     # included).  Uploads below only add/overwrite by name, so any file that
@@ -419,9 +406,11 @@ def deposit_paper(base: str, token: str, paper_id: str,
             if ds in (200, 204):
                 stale_deleted.append(fname)
             else:
-                upload_errors.append({"file": fname, "status": ds,
-                                      "error": db})
+                stale_warnings.append(
+                    "could not delete stale file %r (HTTP %s): %s"
+                    % (fname, ds, db))
         result["stale_files_deleted"] = stale_deleted
+        result["stale_delete_warnings"] = stale_warnings
 
     # Upload files (paper bundle first, then repro bundle)
     for filepath, upload_name in files_to_upload:
@@ -585,6 +574,9 @@ def main(argv: list[str] | None = None) -> int:
                                commit_sha=commit_sha)
         results.append(result)
 
+        for w in result.get("stale_delete_warnings", []) or []:
+            print("  WARNING: %s" % w)
+
         # Track latest deposition ID ONLY after a successful publication.
         # A deleted draft (--delete-after) or a failed publication must not
         # overwrite the tracker: otherwise the next --new-version run would
@@ -636,7 +628,7 @@ def main(argv: list[str] | None = None) -> int:
                 cd = ssr.concept_doi_for_version(
                     "10.5281/zenodo.%s" % dep_id, token=token)
                 concept_dois.append(cd)
-            res = ssr.sync(concept_dois, token, dry_run=False)
+            res = ssr.sync(concept_dois, token, publish=args.publish)
             print(json.dumps(res, indent=2))
         except Exception as exc:
             print("software record sync failed: %s" % exc)
