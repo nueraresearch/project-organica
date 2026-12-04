@@ -13,17 +13,16 @@ three Project Organica papers, using a personal access token.
     # Production with publish (IRREVERSIBLE — mints permanent DOIs)
     python -m benchmarks.zenodo_deposit --environment production --publish
 
-    When --publish is used, the script also attaches the reproduction bundle
-    (REPRODUCE.md, ENVIRONMENT.json, PDFs, SHA256SUMS from
-    zenodo-upload/05-reproduction/) to each paper AFTER the DOI is minted,
-    by unlocking the published record via the edit action, uploading the
-    files, and publishing the edit.  The DOI from the initial publish is
-    the one recorded; the edit publishes a new version with the same
-    concept DOI.
-
 Environment:
     ZENODO_SANDBOX_TOKEN  — for --environment sandbox
     ZENODO_TOKEN          — for --environment production
+
+Each paper's deposit includes both the paper bundle (from
+zenodo-upload/0N-paper-XX/) and the reproduction bundle (from
+zenodo-upload/05-reproduction/), uploaded in one pass and published once.
+Duplicate PDF filenames between the two bundles are skipped (the paper's
+own PDF is already present). The repro bundle's SHA256SUMS is renamed to
+SHA256SUMS.repro to avoid overwriting the paper's checksum file.
 
 A production deposit mints a permanent DOI and cannot be deleted by the
 depositor.  The script defaults to sandbox and requires --publish to
@@ -119,24 +118,17 @@ def create_deposition(base: str, token: str, metadata: dict) -> tuple[int, dict]
                     headers={"Content-Type": "application/json"})
 
 
-def compute_md5(filepath: Path) -> str:
-    """Compute the MD5 hex digest of a file."""
-    h = hashlib.md5()
-    with open(filepath, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 def upload_file(base: str, token: str, bucket_url: str,
-                filepath: Path) -> tuple[int, dict, str | None]:
+                filepath: Path, upload_name: str | None = None) -> tuple[int, dict, str | None]:
     """Upload a single file via the bucket URL.
 
+    upload_name overrides the remote filename (used for SHA256SUMS.repro).
     Returns (http_status, response_body, server_checksum).
     server_checksum is the MD5 reported by Zenodo (without the 'md5:' prefix),
     or None if the response did not include one.
     """
-    url = bucket_url + "/" + urllib.parse.quote(filepath.name, safe="") + \
+    name = upload_name or filepath.name
+    url = bucket_url + "/" + urllib.parse.quote(name, safe="") + \
         "?access_token=" + urllib.parse.quote(token, safe="")
     data = filepath.read_bytes()
     status, body = _request("PUT", url, data=data,
@@ -156,17 +148,19 @@ def publish_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
     return _request("POST", url)
 
 
-def edit_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
-    """Unlock a published deposition for editing (creates an editable draft)."""
-    url = _auth_url(base, "/api/deposit/depositions/%d/actions/edit" % dep_id,
-                    token)
-    return _request("POST", url)
-
-
 def delete_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
     """Delete a deposition (only works for unpublished drafts)."""
     url = _auth_url(base, "/api/deposit/depositions/%d" % dep_id, token)
     return _request("DELETE", url)
+
+
+def compute_md5(filepath: Path) -> str:
+    """Compute the MD5 hex digest of a file."""
+    h = hashlib.md5()
+    with open(filepath, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def validate_metadata(metadata: dict) -> list[str]:
@@ -186,10 +180,47 @@ def validate_metadata(metadata: dict) -> list[str]:
     return problems
 
 
+def _collect_files(bundle_dir: Path, repro_dir: Path) -> list[tuple[Path, str | None]]:
+    """Collect files to upload: paper bundle first, then repro bundle.
+
+    Returns a list of (filepath, upload_name_override) tuples.
+    - Paper bundle files are uploaded with their original name.
+    - Repro bundle files are uploaded with their original name, except:
+      * PDFs whose filename already exists in the paper bundle are skipped.
+      * SHA256SUMS is renamed to SHA256SUMS.repro to avoid overwriting
+        the paper's checksum file.
+    """
+    paper_files = sorted(f for f in bundle_dir.iterdir() if f.is_file())
+    paper_names = {f.name for f in paper_files}
+
+    result: list[tuple[Path, str | None]] = []
+    for f in paper_files:
+        result.append((f, None))
+
+    if repro_dir.is_dir():
+        for f in sorted(repro_dir.iterdir()):
+            if not f.is_file():
+                continue
+            # Rename SHA256SUMS to avoid overwriting the paper's checksum file
+            if f.name == "SHA256SUMS":
+                result.append((f, "SHA256SUMS.repro"))
+                continue
+            # Skip duplicate PDFs already in the paper bundle
+            if f.name in paper_names:
+                continue
+            result.append((f, None))
+
+    return result
+
+
 def deposit_paper(base: str, token: str, paper_id: str,
                   publish: bool = False, dry_run: bool = False,
                   delete_after: bool = False) -> dict:
-    """Create, populate and optionally publish one paper deposition."""
+    """Create, populate and optionally publish one paper deposition.
+
+    Uploads both the paper bundle and the reproduction bundle in a single
+    pass, then publishes once (minting a single DOI).
+    """
     info = PAPERS[paper_id]
     bundle_dir = info["bundle"]
     meta_path = info["metadata"]
@@ -204,11 +235,12 @@ def deposit_paper(base: str, token: str, paper_id: str,
         result["problems"] = problems
         return result
 
+    files_to_upload = _collect_files(bundle_dir, REPRO_DIR)
+
     if dry_run:
-        files = sorted(f for f in bundle_dir.iterdir() if f.is_file())
         result["status"] = "dry-run ok"
-        result["file_count"] = len(files)
-        result["files"] = [f.name for f in files]
+        result["file_count"] = len(files_to_upload)
+        result["files"] = [name or fp.name for fp, name in files_to_upload]
         return result
 
     # Create deposition
@@ -224,33 +256,34 @@ def deposit_paper(base: str, token: str, paper_id: str,
     result["draft_id"] = dep_id
     result["bucket_url"] = bucket_url
 
-    # Upload files
-    files = sorted(f for f in bundle_dir.iterdir() if f.is_file())
+    # Upload files (paper bundle first, then repro bundle)
     uploaded = []
     upload_errors = []
     checksum_mismatches = []
-    for filepath in files:
+    for filepath, upload_name in files_to_upload:
         if not bucket_url:
             upload_errors.append({"file": filepath.name, "status": 0,
                                   "error": "no bucket URL in deposition response"})
             continue
         local_md5 = compute_md5(filepath)
-        s, b, server_md5 = upload_file(base, token, bucket_url, filepath)
+        s, b, server_md5 = upload_file(base, token, bucket_url, filepath,
+                                       upload_name=upload_name)
+        remote_name = upload_name or filepath.name
         if s not in (200, 201):
-            upload_errors.append({"file": filepath.name, "status": s, "error": b})
+            upload_errors.append({"file": remote_name, "status": s, "error": b})
             continue
         if server_md5 is not None and server_md5 != local_md5:
             checksum_mismatches.append({
-                "file": filepath.name,
+                "file": remote_name,
                 "local_md5": local_md5,
                 "server_md5": server_md5,
             })
             upload_errors.append({
-                "file": filepath.name, "status": s,
+                "file": remote_name, "status": s,
                 "error": "MD5 mismatch: local=%s server=%s"
                         % (local_md5, server_md5)})
         else:
-            uploaded.append(filepath.name)
+            uploaded.append(remote_name)
 
     result["uploaded"] = uploaded
     result["upload_errors"] = upload_errors
@@ -271,74 +304,18 @@ def deposit_paper(base: str, token: str, paper_id: str,
             result["delete_error"] = del_body
         return result
 
-    # Publish if requested (mints the DOI)
+    # Publish if requested (single publish — mints one DOI)
     if publish:
         pub_status, pub_body = publish_deposition(base, token, dep_id)
-        if pub_status not in (200, 201, 202):
+        if pub_status in (200, 201, 202):
+            result["status"] = "published"
+            result["doi"] = pub_body.get("doi")
+            result["concept_doi"] = pub_body.get("conceptdoi")
+            result["record_url"] = pub_body.get("links", {}).get("html")
+        else:
             result["status"] = "publish failed"
             result["publish_status"] = pub_status
             result["publish_error"] = pub_body
-            return result
-
-        result["status"] = "published"
-        result["doi"] = pub_body.get("doi")
-        result["concept_doi"] = pub_body.get("conceptdoi")
-        result["record_url"] = pub_body.get("links", {}).get("html")
-
-        # Attach reproduction files (step 5) AFTER the DOI is minted.
-        # This uses the edit action to unlock the published record,
-        # uploads the reproduction bundle, then publishes the edit.
-        if REPRO_DIR.is_dir():
-            repro_files = sorted(f for f in REPRO_DIR.iterdir() if f.is_file())
-            if repro_files:
-                edit_status, edit_body = edit_deposition(base, token, dep_id)
-                if edit_status in (200, 201):
-                    edit_dep_id = edit_body.get("id", dep_id)
-                    edit_bucket = edit_body.get("links", {}).get("bucket")
-                    repro_uploaded = []
-                    repro_errors = []
-                    for filepath in repro_files:
-                        if not edit_bucket:
-                            repro_errors.append({
-                                "file": filepath.name, "status": 0,
-                                "error": "no bucket URL in edit response"})
-                            continue
-                        local_md5 = compute_md5(filepath)
-                        s, b, server_md5 = upload_file(
-                            base, token, edit_bucket, filepath)
-                        if s not in (200, 201):
-                            repro_errors.append({
-                                "file": filepath.name, "status": s, "error": b})
-                            continue
-                        if server_md5 is not None and server_md5 != local_md5:
-                            repro_errors.append({
-                                "file": filepath.name, "status": s,
-                                "error": "MD5 mismatch: local=%s server=%s"
-                                        % (local_md5, server_md5)})
-                        else:
-                            repro_uploaded.append(filepath.name)
-                    result["repro_uploaded"] = repro_uploaded
-                    result["repro_errors"] = repro_errors
-
-                    if repro_errors:
-                        result["repro_status"] = "upload partially failed"
-                    else:
-                        # Publish the edit (creates a new version with repro files)
-                        edit_pub_status, edit_pub_body = publish_deposition(
-                            base, token, edit_dep_id)
-                        if edit_pub_status in (200, 201, 202):
-                            result["repro_status"] = "published"
-                            result["repro_doi"] = edit_pub_body.get("doi")
-                            result["repro_record_url"] = edit_pub_body.get(
-                                "links", {}).get("html")
-                        else:
-                            result["repro_status"] = "publish failed"
-                            result["repro_publish_status"] = edit_pub_status
-                            result["repro_publish_error"] = edit_pub_body
-                else:
-                    result["repro_status"] = "edit unlock failed"
-                    result["repro_edit_status"] = edit_status
-                    result["repro_edit_error"] = edit_body
     else:
         result["status"] = "draft created (not published)"
         result["draft_url"] = body.get("links", {}).get("html")
@@ -422,21 +399,14 @@ def main(argv: list[str] | None = None) -> int:
         elif result.get("status") == "published":
             print("  PUBLISHED — DOI: %s" % result.get("doi"))
             print("  record: %s" % result.get("record_url"))
-            repro_status = result.get("repro_status")
-            if repro_status:
-                print("  repro files: %s" % repro_status)
-                if repro_status == "published":
-                    print("    repro DOI: %s" % result.get("repro_doi"))
-                elif repro_status in ("upload partially failed",
-                                     "publish failed", "edit unlock failed"):
-                    print("    uploaded %d, errors %d" %
-                          (len(result.get("repro_uploaded", [])),
-                           len(result.get("repro_errors", []))))
+            print("  uploaded %d files (paper + repro bundle)" %
+                  len(result.get("uploaded", [])))
         elif result.get("status") == "draft created (not published)":
             print("  draft created (not published)")
             print("  draft ID: %s" % result.get("draft_id"))
             print("  draft URL: %s" % result.get("draft_url"))
-            print("  uploaded %d files" % len(result.get("uploaded", [])))
+            print("  uploaded %d files (paper + repro bundle)" %
+                  len(result.get("uploaded", [])))
         else:
             print("  %s" % result.get("status"))
 
