@@ -31,7 +31,7 @@ uploads, which are the open item.
 > `.github/workflows/` contains only `tests.yml`, which has no release step — so a mint can
 > only come from a person or an agent running a release command. Two rules follow, and both
 > are the owner's to waive: **(1) no GitHub release without an explicit decision naming the
-> release and the version it mints; (2) the software record goes first and the two papers
+> release and the version it mints; (2) the software record goes first and the three papers
 > follow**, because one release mints that record and makes it citable the same day, and its
 > `isDocumentedBy` links to the papers are added afterwards — a published record's metadata
 > stays editable, while its files do not. The papers-first order this block carried until
@@ -80,6 +80,12 @@ freeze a tree whose changelog heading still reads *(unreleased)*. The reasoning 
 the two alternatives are `docs/RELEASE-RUNBOOK.md` §3.
 The check now reports **0** missing.
 
+**Corrected 2026-12-04, after that recommendation was written: the release path ran.**
+`v0.16.0` was cut at `ea2a1d5` and minted the record (see the status block above), so the
+hand-created alternative and the "until it is" reading are history. The manifest's
+`software_commit` names the same tree the tag does, which is why the cited-artifact check
+passes at both.
+
 **Paper 07 was added on 2026-12-04, and the pin was moved to carry it.** The
 manuscript, its `zenodo/paper-07-preprint.json` record and the renderer that
 produced its PDF are at `fadece4`; the pin names that commit, so the archived
@@ -89,7 +95,12 @@ showed that relative figure paths and `TEXINPUTS` were redundant, because
 Pandoc resolves each figure link against the tree it runs in and
 `\pdfsuppressptexinfo=15` in the template keeps the resolved path out of the
 PDF — two builds of the same tree in two different directories give the same
-three SHA-256s (`150ba7b3…`, `f2c410cb…`, `eee9cf12…`).  Until the move, the pin (`766be96`) held an earlier `papers/07_...`
+three SHA-256s **when both build with the pinned toolchain** (pandoc 3.14 +
+TinyTeX 2026.12): `f6578ff6…` (Paper 01), `35a184ea…` (Paper 02) and
+`cc7a675b…` (Paper 07). The same sources built with a different TeX Live 2026
+installation produce different bytes and the same content, so those hashes name
+the toolchain they belong to and `ENVIRONMENT.json` records the resolved tools.
+Until the move, the pin (`766be96`) held an earlier `papers/07_...`
 without the cited edition or the record, which is why the check ran there and
 then had to be run again at the new pin — **0 missing both times**, but only the
 second time over the tree the record names.  The three paper records keep their
@@ -155,7 +166,7 @@ that did not exist yet. Authorising the Zenodo GitHub app changed the cost of
 that wait: metadata stays editable after publication while files do not, so the
 links can be added later at no cost, and software first buys a citable artifact
 on the first day. `docs/RELEASE-RUNBOOK.md` §0 is the procedure; the manual step
-for the two papers is unchanged, and the checklist `python -m
+for the three papers is unchanged, and the checklist `python -m
 benchmarks.zenodo_upload` generates states the same order.
 
 ### The route — decided: manual deposit
@@ -215,9 +226,9 @@ files, a `SHA256SUMS` and a `DEPOSIT-MANIFEST.json`. The manifest is
 `.scratch/deposit/MANIFEST.json`.
 
 The upload payload is assembled in one place by `python -m benchmarks.zenodo_upload`:
-`zenodo-upload/` holds the four bundles under numbered directories, the three metadata
+`zenodo-upload/` holds the five bundles under numbered directories, the four metadata
 files under `metadata/`, a checksummed `MANIFEST.json` and a `README.md` checklist naming
-the files and the order to upload them in (the software record first, then the two papers;
+the files and the order to upload them in (the software record first, then the three papers;
 the paper DOIs are added to the record's metadata afterwards). The directory is gitignored;
 `--check` recomputes every checksum.
 
@@ -291,9 +302,11 @@ yet; use your best judgement on the rest"*):
       automatically**; the manual route stands for the two paper records, and no release
       is cut before they exist (see the release hazard above).
 - [x] **No GitHub release is cut for v0.10.0.** It is the owner's act and
-      one step from publishing. The repository now says plainly that 0.10.0
-      is the latest *cut version* and v0.9.0 the latest *published release*.
-- [x] **The order: the software record first, then the two papers**
+      one step from publishing. *(The sentence that stood here — that 0.10.0 is the
+      latest cut version and v0.9.0 the latest published release — was true on
+      2026-10-31 and is superseded: **0.16.0** is the latest cut version and the
+      latest published release, tagged `v0.16.0` at `ea2a1d5` on 2026-12-04.)*
+- [x] **The order: the software record first, then the paper records**
       (superseded 2026-11-29; papers first was the decision of 2026-10-31). The
       `isDocumentedBy` links are added to the record's metadata afterwards,
       which stays editable after publication.
@@ -309,7 +322,7 @@ yet; use your best judgement on the rest"*):
 - [x] **The bundles are built and checksummed** by
       `python benchmarks/deposit_bundle.py`, under `.scratch/deposit/`.
 - [x] **The reproduction bundle is built** (2026-11-02): commit, environment, the four
-      regenerating commands and both PDFs, with checksums, under
+      regenerating commands and the three PDFs, with checksums, under
       `.scratch/deposit/reproduction/`; `tests/test_deposit_bundle.py` asserts that the
       PDFs it carries are the same files the paper records list.
 

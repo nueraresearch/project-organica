@@ -510,7 +510,10 @@ be *fixed* if it is found to be wrong, but not *extended*.
 > **extended**; a new requirement goes to the study's wish-list instead. The
 > **package version stays untagged** — `audit-trace-v1` marks the
 > *instrumentation*, not a release of the package, which keeps the three
-> version namespaces separate as `CHANGELOG.md` requires.
+> version namespaces separate as `CHANGELOG.md` requires. *(Corrected 2026-12-04:
+> true at the freeze; the package was released afterwards — `v0.10.0`, `v0.12.0`,
+> then `v0.16.0` on 2026-12-04 — and `audit-trace-v1` still marks only the
+> instrumentation.)*
 >
 > Full suite at the freeze: **128 tests pass**; 83 anchors / 0 broken; 1,142
 > document paths all exist; the live study untouched at **5,396** sleep cycles.

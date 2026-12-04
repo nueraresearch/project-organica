@@ -26,7 +26,8 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Added
 
-- **A clean checkout in any directory rebuilds all three PDFs byte for byte.**
+- **A checkout rebuilds the PDFs byte for byte in any directory, with the pinned
+  toolchain.**
   Pandoc resolved each figure link to an absolute path and pdfTeX records the
   resolved path of every included PDF in a form XObject, so one tree built in two
   directories gave two files: Paper 07, which has no figures, reproduced, and
@@ -35,9 +36,17 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   the tree it runs in, so the path already points at the right file in any
   checkout and no rewrite or `TEXINPUTS` is required. An experiment confirmed
   that relative paths plus `TEXINPUTS` were redundant — two builds of the same
-  tree in two different directories agree on `150ba7b3…`, `f2c410cb…` and
-  `eee9cf12…` with suppression alone. The deposited PDFs of 01 and 02 change as
-  a result, so the deposit and the upload set are rebuilt at the new pin.
+  tree in two different directories agree, with suppression alone, on the same
+  three SHA-256s. **The hashes belong to the toolchain as well as the tree:**
+  pandoc 3.14 + TinyTeX 2026.12 (the pinned toolchain,
+  `python -m benchmarks.paper_toolchain --install`) gives Paper 01 `f6578ff6…`,
+  Paper 02 `35a184ea…` and Paper 07 `cc7a675b…`; the same sources built with the
+  hand-installed TeX Live 2026 that produced the earlier hashes gave different
+  bytes and the same content, so a reproduction claim has to name the
+  distribution it was made on. `ENVIRONMENT.json` now records the resolved
+  pandoc and pdfLaTeX paths and the distribution, not a PATH probe. The
+  deposited PDFs of 01 and 02 change as a result, so the deposit and the upload
+  set are rebuilt at the new pin.
 - **A filename in the text is never split inside a word.** Inline code offered a
   break between every character, which set `..._pape` / `r_numbers` and
   `phase_k_resul` / `ts.md` in Paper 07's provenance list; breaks now go at
@@ -142,7 +151,8 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   `/ModDate` and the trailer `/ID` from the wall clock, so the same source produced a different
   SHA-256 on every render and a reader who rebuilt the package could not verify the deposited
   checksums. `render_papers.py` fixes `SOURCE_DATE_EPOCH`, which pdfTeX reads, and two
-  consecutive renders are now identical.
+  consecutive renders from the same TeX distribution are now identical (byte-identity across
+  machines also needs that distribution — see the 0.16.0 entry on the pinned toolchain).
 
 ## Addendum — 2026-11-16: a runtime failure is a pre-committed disposition, not a retry
 

@@ -59,7 +59,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from benchmarks import engine_stamp
+from benchmarks import engine_stamp, paper_toolchain
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / ".scratch" / "deposit"
@@ -255,14 +255,44 @@ def build_paper(key: str) -> list[Path]:
     return written
 
 
-def _tool_version(command: str) -> str | None:
-    """The first line of ``<command> --version``, or None if it is absent.
+def _resolve_tool(command: str) -> Path | None:
+    """The binary the paper build resolves: the pinned tool first, then PATH.
+
+    ``render_papers`` tries ``paper_toolchain`` before PATH, so a provenance
+    record that probed PATH alone could name a different TeX installation from
+    the one that produced the PDFs -- which is exactly what happened when the
+    pinned TinyTeX was installed beside a hand-installed TeX Live.
+    """
+    pinned = (paper_toolchain.pandoc_bin() if command == "pandoc"
+              else paper_toolchain.latex_bin())
+    if pinned is not None and Path(pinned).is_file():
+        return Path(pinned)
+    found = shutil.which(command)
+    return Path(found) if found else None
+
+
+def _tex_distribution(pdflatex: Path | None) -> str | None:
+    """Which TeX installation the resolved pdfLaTeX belongs to.
+
+    The version string alone cannot answer this: every TeX Live 2026 install
+    prints the same ``pdfTeX ... (TeX Live 2026)`` line and they do not produce
+    the same bytes from the same sources.
+    """
+    if pdflatex is None:
+        return None
+    pinned = paper_toolchain.latex_bin()
+    if pinned is not None and Path(pinned) == pdflatex:
+        return "TinyTeX %s (pinned toolchain)" % paper_toolchain.TINYTEX["version"]
+    return "TeX Live outside the pinned toolchain (%s)" % pdflatex.parent
+
+
+def _tool_version(path: Path | None) -> str | None:
+    """The first line of ``<path> --version``, or None if it is absent.
 
     A missing tool is recorded as missing, not guessed at: this bundle says what
     the build ran on, and "unknown" is the honest value when it was not there.
     """
-    path = shutil.which(command)
-    if not path:
+    if path is None:
         return None
     try:
         proc = subprocess.run([path, "--version"], capture_output=True,
@@ -325,15 +355,26 @@ def reproduce_markdown(environment: dict) -> str:
         "",
         "## Build environment",
         "",
-        "These are the versions on the machine that built this bundle, not a",
-        "requirement: any pdfLaTeX with the packages below should do.",
+        "These are the tools the build resolved and ran -- the ones the hashes",
+        "below belong to, not a minimum requirement.",
         "",
         "| tool | version |",
         "|---|---|",
         "| Python | %s |" % environment["python"],
         "| platform | %s |" % environment["platform"],
-        "| pandoc | %s |" % (environment["pandoc"] or "not present"),
-        "| pdfLaTeX | %s |" % (environment["pdflatex"] or "not present"),
+        "| pandoc (--version) | %s |" % (environment["pandoc"] or "not present"),
+        "| pandoc path | `%s` |" % (environment["pandoc_path"] or "not found"),
+        "| pdfLaTeX (--version) | %s |" % (environment["pdflatex"] or "not present"),
+        "| pdfLaTeX path | `%s` |" % (environment["pdflatex_path"] or "not found"),
+        "| TeX distribution | %s |" % (environment["tex_distribution"] or "not present"),
+        "",
+        "**The byte-identical PDFs below require that distribution.** Every TeX",
+        "Live 2026 pdfLaTeX prints the same `pdfTeX ... (TeX Live 2026)` version",
+        "string, and two of them produce different PDFs from the same sources; the",
+        "distribution is therefore named in the table, and the pinned one is",
+        "installed by `python -m benchmarks.paper_toolchain --install`. The page",
+        "count, the clean log and the extracted text are the checks that hold",
+        "across distributions.",
         "",
         "The project itself is standard library only: Python and the two",
         "typesetting tools are the whole requirement.  `pytest` is needed for the",
@@ -371,9 +412,11 @@ def reproduce_markdown(environment: dict) -> str:
             paper["sha256"]))
     lines.extend([
         "",
-        "A rebuilt PDF that differs in bytes from the checksums above is not",
-        "necessarily wrong: pdfLaTeX embeds a build timestamp, so byte equality",
-        "holds only within the same day and the same tool chain.  The checks that",
+        "A rebuilt PDF that differs in bytes from the checksums above was not",
+        "built by this distribution: byte equality holds for the toolchain named",
+        "under *Build environment* (pandoc 3.14 + TinyTeX 2026.12), and a",
+        "different TeX Live 2026 build gives the same content in different bytes.",
+        "The checks that",
         "travel with the source are the ones that matter: the page count, the zero",
         "errors and overfull boxes in the log, and the extracted text matching the",
         "manuscript.",
@@ -418,6 +461,8 @@ def build_reproduction() -> list[Path]:
             "sha256": sha256(bundle / pdf.name),
         })
 
+    pandoc_path = _resolve_tool("pandoc")
+    pdflatex_path = _resolve_tool("pdflatex")
     environment = {
         "kind": "reproduction_environment",
         "generated": datetime.date.today().isoformat(),
@@ -425,8 +470,16 @@ def build_reproduction() -> list[Path]:
         "software_commit": resolved_commit(SOFTWARE_REF),
         "python": platform.python_version(),
         "platform": platform.platform(),
-        "pandoc": _tool_version("pandoc"),
-        "pdflatex": _tool_version("pdflatex"),
+        "pandoc": _tool_version(pandoc_path),
+        "pandoc_path": str(pandoc_path) if pandoc_path else None,
+        "pdflatex": _tool_version(pdflatex_path),
+        "pdflatex_path": str(pdflatex_path) if pdflatex_path else None,
+        "tex_distribution": _tex_distribution(pdflatex_path),
+        "pinned_toolchain": {
+            "pandoc": paper_toolchain.PANDOC["version"],
+            "tinytex": paper_toolchain.TINYTEX["version"],
+            "root": str(paper_toolchain.prefix()),
+        },
         "papers": papers,
     }
     (bundle / "ENVIRONMENT.json").write_text(

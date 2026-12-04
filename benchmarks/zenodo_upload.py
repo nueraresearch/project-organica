@@ -5,14 +5,14 @@
 
 The upload set is a copy, not a new artifact: every file is taken from the
 deposit bundles ``benchmarks/deposit_bundle.py`` builds, and every checksum here
-is the bundle's own.  The point is that the four bundles, their metadata records
+is the bundle's own.  The point is that the five bundles, their metadata records
 and the order to upload them stop living in three different places -- the
 bundle builder, ``zenodo/*.json`` and `docs/ZENODO-DEPOSIT.md` -- on the day
 someone is copying files into a web form.
 
 The order is not cosmetic, and it is the software record first.  Publishing a
 GitHub release at the deposit commit mints that record in one action, so it is
-citable the same day; its ``isDocumentedBy`` links to the two papers are added
+citable the same day; its ``isDocumentedBy`` links to the three papers are added
 afterwards, because a published record's metadata stays editable while its files
 do not.  The reproduction bundle is not a record of its own: its
 ``REPRODUCE.md`` and ``ENVIRONMENT.json`` are attached to each paper, which is

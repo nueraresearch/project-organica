@@ -778,7 +778,10 @@ def render(rel: str, pandoc: str, pdflatex: str) -> Path:
     # against this tree), but \pdfsuppressptexinfo=15 in the template keeps
     # them out of the output, which is what makes the build reproducible
     # across directories.  Verified by building the same tree in two paths
-    # and comparing SHA-256.
+    # and comparing SHA-256 -- with the same toolchain: the hash is a
+    # property of the tree and the TeX distribution together, and a
+    # different TeX Live 2026 build gives different bytes from these
+    # sources (see the deposit's ENVIRONMENT.json).
 
     for _ in range(2):
         run([pdflatex, "-interaction=nonstopmode", "-halt-on-error",
