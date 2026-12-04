@@ -22,6 +22,22 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   measurement changed**: apart from the package version string the engine bytes are
   those of 0.16.0, and the pin and freeze checks compare them.
 
+### Fixed
+
+- **`CITATION.cff` names the released 0.16.0 instead of the unreleased tree, so the
+  citation resolves to a version that exists.** The file carried `version: 0.16.1`
+  with no `date-released` and the concept DOI, which describes a tree with no tag
+  and no record of its own — while this section's first bullet already said the
+  file "states the released 0.16.0". It now carries `version: 0.16.0`,
+  `date-released: 2026-12-04` (the `v0.16.0` tag date at `ea2a1d5`), the version DOI
+  `10.5281/zenodo.24815247` as `doi`, and both DOIs in `identifiers` with their
+  roles; the comment names the version the file cites and says the tree is 0.16.1
+  unreleased. `tests/test_versioning.py` now keeps `organica.__version__` and
+  `pyproject.toml` equal and checks the citation against the dated changelog entry
+  it names, rather than against the working tree. `zenodo/software-v0.16.0.json`'s
+  title loses its version prefix and is now the same neutral title as
+  `.zenodo.json`, which is the title the live record carries.
+
 ## [0.16.0] — 2026-12-04
 
 ### Added

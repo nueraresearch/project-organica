@@ -4,15 +4,20 @@ tests/test_versioning.py
 Keep the three version declarations from drifting apart, and keep the
 version itself honest.
 
-The repository declares a version in three places:
+The repository declares a version in three places, and they have two jobs:
 
   * `organica.__version__`      -- the single source of truth
   * `pyproject.toml`            -- what pip installs
-  * `CITATION.cff`              -- what a reader cites
+  * `CITATION.cff`              -- what a reader cites, which is a *release*
 
-They disagreed once already (`pyproject.toml` said 0.1.0 while
-`CITATION.cff` said 0.5.0), and a reader who cited one and installed the
-other would have had no way to tell. These tests make that impossible.
+`organica.__version__` and `pyproject.toml` must agree: they name the working
+tree, and a reader who installs it gets that number. `CITATION.cff` names the
+released version a citation resolves to, which after a release and before the
+next bump is the version *below* the package's (0.16.0 while the tree carries
+0.16.1). They disagreed once already (`pyproject.toml` said 0.1.0 while
+`CITATION.cff` said 0.5.0), and a reader who cited one and installed the other
+would have had no way to tell, so the citation is checked against the dated
+changelog entry it names instead of against the working tree.
 
 They also pin the SemVer 2 rules this project relies on: the version is
 well-formed, and the project is **pre-1.0**, which is what makes the
@@ -72,6 +77,14 @@ def _citation_version() -> str:
     m = re.search(r"^version:\s*(\S+)\s*$", text, re.M)
     assert m, "no version found in CITATION.cff"
     return m.group(1).strip('"')
+
+
+def _citation_date() -> str:
+    text = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    m = re.search(r'^date-released:\s*"?([0-9]{4}-[0-9]{2}-[0-9]{2})"?\s*$',
+                  text, re.M)
+    assert m, "no date-released found in CITATION.cff"
+    return m.group(1)
 
 
 def _git(*args: str, timeout: int = 30):
@@ -176,14 +189,39 @@ def test_version_is_pre_1_0():
         "made explicitly and the API audited first.")
 
 
-def test_all_three_declarations_agree():
+def test_the_package_and_pyproject_agree():
     versions = {
         "organica.__version__": organica.__version__,
         "pyproject.toml": _pyproject_version(),
-        "CITATION.cff": _citation_version(),
     }
     assert len(set(versions.values())) == 1, (
         f"the version declarations disagree: {versions}")
+
+
+def test_the_citation_names_the_latest_release():
+    """A citation must name a release a reader can check out, not a branch.
+
+    `CITATION.cff` is read by people who want to cite the artifact. It names
+    the released version -- dated in its changelog heading, with the same date
+    in `date-released` -- and it may lag the package version, which carries
+    unreleased work on top of that release. Naming unreleased work here would
+    send a reader to a version that has no tag and no DOI.
+    """
+    cited = _citation_version()
+    assert SEMVER.match(cited), f"{cited!r} is not a Semantic Versioning string"
+    heading = _changelog_heading(cited)
+    assert heading, f"CHANGELOG.md has no entry for {cited}"
+    assert UNRELEASED_MARKER not in heading.lower(), (
+        f"CITATION.cff names {cited}, whose changelog heading reads "
+        f"{heading!r}: a citation must name a released version")
+    date = _citation_date()
+    assert date in heading, (
+        f"CITATION.cff dates {cited} {date}, but its changelog heading reads "
+        f"{heading!r}")
+    numbers = lambda v: tuple(int(part) for part in v.split("."))  # noqa: E731
+    assert numbers(cited) <= numbers(organica.__version__), (
+        f"CITATION.cff names {cited}, ahead of the package version "
+        f"{organica.__version__}")
 
 
 def test_version_has_a_changelog_entry():

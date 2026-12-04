@@ -11,27 +11,29 @@ abstract: >-
   provenance, cognitive isolation, grounded dreaming, epistemic attention, and
   natural selection.
 type: software
-version: 0.16.1
-# 0.16.1 is unreleased working-tree work on top of the released 0.16.0: the
-# review-driven editorial pass (README banner, this file, the review package's
-# power numbers, the deposit metadata). No tag is cut for 0.16.1, so `date-released`
-# is omitted -- it is optional in CFF 1.2.0 -- rather than dating a release that does
-# not exist, and `doi` names the concept DOI, which resolves for every version.
-# 0.16.0 was released on 2026-12-04 as tag v0.16.0 at commit ea2a1d5, with a GitHub
-# release and the Zenodo software record 10.5281/zenodo.24815247. The engine has
-# advanced past the v0.9.0 freeze (see CHANGELOG.md and docs/V1-FREEZE.md); v0.9.0
-# remains the archival reference for the frozen Organica 1 engine alone.
+version: 0.16.0
+# This file names the **released** software record, because that is what a
+# citation resolves to. 0.16.0 was tagged `v0.16.0` at commit `ea2a1d5` on
+# 2026-12-04, and the GitHub release thereof minted the Zenodo software record
+# 10.5281/zenodo.24815247 (concept DOI 10.5281/zenodo.24815245). The working tree
+# carries package version 0.16.1 as unreleased work on top of it
+# (`pyproject.toml`, `organica/__init__.py`); 0.16.1 has no tag and no DOI of
+# its own, so `version`, `date-released` and `doi` here name the release this
+# file cites, not the state of `master`. The engine has advanced past the v0.9.0
+# freeze (see CHANGELOG.md and docs/V1-FREEZE.md); v0.9.0 remains the archival
+# reference for the frozen Organica 1 engine alone.
+date-released: "2026-12-04"
 license: Apache-2.0
 repository-code: "https://github.com/nueraresearch/project-organica"
 url: "https://github.com/nueraresearch/project-organica"
-doi: "10.5281/zenodo.24815245"
+doi: "10.5281/zenodo.24815247"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24815245"
-    description: "Concept DOI for the Project Organica software record (all versions); the DOI of this unreleased working tree, which has no version DOI"
-  - type: doi
     value: "10.5281/zenodo.24815247"
-    description: "Version DOI for the v0.16.0 software record (the latest release)"
+    description: "Version DOI of the release this file names (v0.16.0, released 2026-12-04)"
+  - type: doi
+    value: "10.5281/zenodo.24815245"
+    description: "Concept DOI for the Project Organica software record (all versions)"
 keywords:
   - developmental machine intelligence
   - explainable ai

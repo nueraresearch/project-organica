@@ -111,7 +111,7 @@ publication (§1), so the choice is which tree is frozen, not how it is describe
 | Route | What it is | What it leaves behind |
 |---|---|---|
 | **A** | The record is created **by hand** from `zenodo-upload/01-software/` at `$COMMIT` | no tag; `software_commit` is the identifier; a later git tag mints the repository's own concept DOI, separate from this record |
-| **B** | `v0.16.0` is tagged **at `$COMMIT`**, released, and master then bumps to 0.16.1 in the DOI commit | a tag fourteen commits behind master, and a permanent record whose own `CHANGELOG.md` heading and `CITATION.cff` comment call 0.16.0 unreleased |
+| **B** | `v0.16.0` is tagged **at `$COMMIT`**, released, and master then bumps to 0.16.1 in the DOI commit | a tag fourteen commits behind master, and a permanent record whose own `CHANGELOG.md` heading and `CITATION.cff` comment call 0.16.0 unreleased (true of the file when this was written; the citation now names 0.16.0 as released — USER-MANUAL Action 76) |
 | **C** | `HEAD` is prepared for release, the deposit is **rebuilt there**, and `v0.16.0` is tagged at that commit | a tag at master's tip; costs a full rebuild, and its own archiving caveat (3.3) |
 
 **Recommendation for the 2026-12-06 deadline: route A.** Paper 01's front matter,
