@@ -784,6 +784,11 @@ def main(argv: list[str] | None = None) -> int:
         # point at a deleted/unpublished deposition and fail.
         if result.get("status") == "published" and result.get("draft_id"):
             latest_depositions[pid] = result["draft_id"]
+            # Record the concept DOI alongside the deposition ID so that
+            # downstream tools (sync, propagation) can work offline.
+            cd = result.get("concept_doi")
+            if cd:
+                latest_depositions.setdefault("concept_dois", {})[pid] = cd
             save_latest_depositions(latest_depositions)
 
         if result.get("status") == "validation failed":
@@ -840,16 +845,13 @@ def main(argv: list[str] | None = None) -> int:
         try:
             sys.path.insert(0, str(REPO / "benchmarks"))
             import propagate_dois as pd
-            # Run in preview mode (no writes) from here; use the standalone
-            # module with --apply to write.
             import io
             import contextlib
             buf = io.StringIO()
+            argv = ["--environment", args.environment, "--apply"]
             with contextlib.redirect_stdout(buf):
-                rc = pd.main(["--environment", args.environment])
+                rc = pd.main(argv)
             print(buf.getvalue())
-            print("(preview only — run `python -m benchmarks.propagate_dois "
-                  "--apply` to write the changes)")
         except Exception as exc:
             print("DOI propagation failed: %s" % exc)
 

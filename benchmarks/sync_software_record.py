@@ -35,6 +35,54 @@ SOFTWARE_VERSION_DOI = "10.5281/zenodo.24815247"
 GITHUB_URL = "https://github.com/nueraresearch/project-organica"
 
 
+def load_latest() -> dict:
+    p = REPO / "zenodo" / "latest_depositions.json"
+    if not p.exists():
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def _deposition_id(entry) -> int | None:
+    if isinstance(entry, bool):
+        return None
+    if isinstance(entry, int):
+        return entry
+    if isinstance(entry, str):
+        try:
+            return int(entry)
+        except ValueError:
+            return None
+    if isinstance(entry, dict):
+        for k in ("deposition_id", "deposition", "id", "dep_id",
+                  "draft_id", "version_deposition"):
+            if k in entry:
+                return _deposition_id(entry[k])
+    if isinstance(entry, (list, tuple)) and entry:
+        return _deposition_id(entry[0])
+    return None
+
+
+def _concept_doi_from_tracker(pid: str, latest: dict) -> str | None:
+    entry = latest.get(pid)
+    if isinstance(entry, dict):
+        for k in ("concept_doi", "conceptDOI", "concept", "conceptDoi"):
+            if entry.get(k):
+                return str(entry[k])
+    if isinstance(entry, (list, tuple)) and len(entry) > 1 and entry[1]:
+        return str(entry[1])
+    for key in ("concept_dois", "conceptDOI", "conceptDois", "concepts"):
+        sec = latest.get(key)
+        if isinstance(sec, dict) and sec.get(pid):
+            return str(sec[pid])
+    for k in ("%s_concept_doi" % pid, "concept_doi_%s" % pid):
+        if latest.get(k):
+            return str(latest[k])
+    return None
+
+
 def _token(env_name: str) -> str | None:
     return os.environ.get(env_name)
 
@@ -153,17 +201,30 @@ def main(argv=None) -> int:
         print("blocked: set %s" % env_config[1])
         return 2
 
-    # Load latest deposition IDs
-    latest_path = REPO / "zenodo" / "latest_depositions.json"
-    if not latest_path.exists():
+    latest = load_latest()
+    if not latest:
         print("no latest_depositions.json")
         return 1
-    latest = json.loads(latest_path.read_text(encoding="utf-8"))
 
     concept_dois = []
-    for pid, dep_id in sorted(latest.items()):
+    # Only paper IDs are deposition entries; skip metadata sections such as
+    # "concept_dois".
+    paper_ids = [pid for pid in ("01", "02", "07") if pid in latest or
+                 _deposition_id(latest.get(pid)) is not None]
+    if not paper_ids:
+        # Fall back to any top-level keys that look like paper IDs.
+        paper_ids = [pid for pid in latest.keys()
+                     if pid not in ("concept_dois", "conceptDOI",
+                                    "conceptDois", "concepts")
+                     and _deposition_id(latest.get(pid)) is not None]
+    for pid in sorted(paper_ids):
+        dep_id = _deposition_id(latest.get(pid))
+        if dep_id is None:
+            continue
         version_doi = "10.5281/zenodo.%s" % dep_id
-        cd = concept_doi_for_version(version_doi, token=token)
+        cd = _concept_doi_from_tracker(pid, latest)
+        if not cd:
+            cd = concept_doi_for_version(version_doi, token=token)
         concept_dois.append(cd)
         print("Paper %s: version %s -> concept %s" % (pid, version_doi, cd))
 
@@ -175,4 +236,3 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-PYEOF

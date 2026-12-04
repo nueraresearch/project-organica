@@ -91,7 +91,7 @@ def fetch_concept_doi(version_doi: str, token: str | None) -> str:
     return cd
 
 
-def load_latest() -> dict[str, int]:
+def load_latest() -> dict:
     p = REPO / "zenodo" / "latest_depositions.json"
     if not p.exists():
         return {}
@@ -99,6 +99,44 @@ def load_latest() -> dict[str, int]:
         return json.loads(p.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         return {}
+
+
+def _deposition_id(entry) -> int | None:
+    if isinstance(entry, bool):
+        return None
+    if isinstance(entry, int):
+        return entry
+    if isinstance(entry, str):
+        try:
+            return int(entry)
+        except ValueError:
+            return None
+    if isinstance(entry, dict):
+        for k in ("deposition_id", "deposition", "id", "dep_id",
+                  "draft_id", "version_deposition"):
+            if k in entry:
+                return _deposition_id(entry[k])
+    if isinstance(entry, (list, tuple)) and entry:
+        return _deposition_id(entry[0])
+    return None
+
+
+def _concept_doi_from_tracker(pid: str, latest: dict) -> str | None:
+    entry = latest.get(pid)
+    if isinstance(entry, dict):
+        for k in ("concept_doi", "conceptDOI", "concept", "conceptDoi"):
+            if entry.get(k):
+                return str(entry[k])
+    if isinstance(entry, (list, tuple)) and len(entry) > 1 and entry[1]:
+        return str(entry[1])
+    for key in ("concept_dois", "conceptDOI", "conceptDois", "concepts"):
+        sec = latest.get(key)
+        if isinstance(sec, dict) and sec.get(pid):
+            return str(sec[pid])
+    for k in ("%s_concept_doi" % pid, "concept_doi_%s" % pid):
+        if latest.get(k):
+            return str(latest[k])
+    return None
 
 
 def compute_dois(token: str | None) -> dict[str, tuple[str, str, str]]:
@@ -109,10 +147,13 @@ def compute_dois(token: str | None) -> dict[str, tuple[str, str, str]]:
     latest = load_latest()
     out: dict[str, tuple[str, str, str]] = {}
     for pid in PAPERS:
-        if pid not in latest:
+        dep_id = _deposition_id(latest.get(pid)) if isinstance(latest, dict) else None
+        if dep_id is None:
             continue
-        vdoi = "10.5281/zenodo.%s" % latest[pid]
-        cdoi = fetch_concept_doi(vdoi, token)
+        vdoi = "10.5281/zenodo.%s" % dep_id
+        cdoi = _concept_doi_from_tracker(pid, latest)
+        if not cdoi:
+            cdoi = fetch_concept_doi(vdoi, token)
         # Prefer the version recorded in the local metadata file; fall back to
         # the live record, then to "latest".
         label = "latest"
@@ -154,8 +195,7 @@ def update_papers_readme(text: str, dois: dict[str, tuple[str, str]],
     # Add a new revised-version block if requested and not already present.
     if not add_version:
         return text
-    if ("(%s)" % add_version) in text and add_version in text.split("Revised", 1)[-1] \
-            if "Revised" in text else False:
+    if add_version in text:
         # already present — do nothing
         return text
     # Build a new revised block from the latest DOIs.

@@ -38,6 +38,15 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24836000"
     description: "Paper 07 — When the Architecture's Own Theory Fails (preprint, published 2026-12-04)"
+  - type: doi
+    value: "10.5281/zenodo.24836569"
+    description: "Paper 01 — Developmental Structure Formation in Organica 1 (preprint, v1.0.1)"
+  - type: doi
+    value: "10.5281/zenodo.24836579"
+    description: "Paper 02 — Reconstructing Evidence and Selection from Organica's Surviving State (preprint, v1.0.1)"
+  - type: doi
+    value: "10.5281/zenodo.24836589"
+    description: "Paper 07 — When the Architecture's Own Theory Fails (preprint, v1.0.1)"
 keywords:
   - developmental machine intelligence
   - explainable ai
