@@ -29,6 +29,15 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24815245"
     description: "Concept DOI for the Project Organica software record (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24835964"
+    description: "Paper 01 — Developmental Structure Formation in Organica 1 (preprint, published 2026-12-04)"
+  - type: doi
+    value: "10.5281/zenodo.24835982"
+    description: "Paper 02 — Reconstructing Evidence and Selection from Organica's Surviving State (preprint, published 2026-12-04)"
+  - type: doi
+    value: "10.5281/zenodo.24836000"
+    description: "Paper 07 — When the Architecture's Own Theory Fails (preprint, published 2026-12-04)"
 keywords:
   - developmental machine intelligence
   - explainable ai

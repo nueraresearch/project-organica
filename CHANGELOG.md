@@ -22,6 +22,18 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   measurement changed**: apart from the package version string the engine bytes are
   those of 0.16.0, and the pin and freeze checks compare them.
 
+### Added
+
+- **The three paper records are published on Zenodo.** Papers 01, 02 and 07 were
+  deposited via `benchmarks/zenodo_deposit.py` with the reproduction bundle included
+  in the initial deposit (single publish, MD5-verified): Paper 01 —
+  `10.5281/zenodo.24835964` (13 files); Paper 02 — `10.5281/zenodo.24835982`
+  (11 files); Paper 07 — `10.5281/zenodo.24836000` (8 files). Each record carries
+  both the paper bundle and the reproduction bundle (REPRODUCE.md, ENVIRONMENT.json,
+  all three paper PDFs, SHA256SUMS + SHA256SUMS.repro). The software record
+  (v0.16.0) is `10.5281/zenodo.24815247` (concept DOI `10.5281/zenodo.24815245`).
+  No engine, seed, cell, verdict or measurement changed.
+
 ### Fixed
 
 - **`CITATION.cff` names the working tree's version, and the released record it sits
