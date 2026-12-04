@@ -22,6 +22,14 @@ version: 0.16.0
 license: Apache-2.0
 repository-code: "https://github.com/nueraresearch/project-organica"
 url: "https://github.com/nueraresearch/project-organica"
+doi: "10.5281/zenodo.24815247"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24815247"
+    description: "Version DOI for the v0.16.0 software record"
+  - type: doi
+    value: "10.5281/zenodo.24815245"
+    description: "Concept DOI for the Project Organica software record (all versions)"
 keywords:
   - developmental machine intelligence
   - explainable ai
