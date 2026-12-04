@@ -36,6 +36,14 @@ TEMPLATE = Path(__file__).resolve().parent / "paper-template.tex"
 BUILD = REPO / ".scratch" / "paper-build"
 OUT = REPO / "papers" / "build"
 
+#: pdfLaTeX stamps ``/CreationDate``, ``/ModDate`` and the trailer ``/ID`` from the
+#: wall clock, so two renders of the same source gave equal PDFs with different
+#: checksums -- and a deposit whose checksum changes when it is rebuilt cannot be
+#: verified by rebuilding it.  pdfTeX reads this epoch instead.  It is a build
+#: epoch, not a claim about when the papers were written.
+EPOCH = "1767225600"  # 2026-01-01T00:00:00Z
+os.environ.setdefault("SOURCE_DATE_EPOCH", EPOCH)
+
 #: Where pandoc and pdfLaTeX live on this machine, if they are not on PATH.
 PANDOC_CANDIDATES = [
     paper_toolchain.pandoc_bin(),

@@ -80,6 +80,11 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   `minipage`, because `samepage` did not stop a paragraph from breaking inside it. Paper 02 is
   16 pages and Paper 01 stays at 26, and `SOFTWARE_REF` moves to the commit that carries those
   manuscripts, so the archived tree reproduces the PDFs.
+- **A rebuild reproduces the deposited PDFs byte for byte.** pdfLaTeX stamped `/CreationDate`,
+  `/ModDate` and the trailer `/ID` from the wall clock, so the same source produced a different
+  SHA-256 on every render and a reader who rebuilt the package could not verify the deposited
+  checksums. `render_papers.py` fixes `SOURCE_DATE_EPOCH`, which pdfTeX reads, and two
+  consecutive renders are now identical.
 
 ## Addendum — 2026-11-16: a runtime failure is a pre-committed disposition, not a retry
 
