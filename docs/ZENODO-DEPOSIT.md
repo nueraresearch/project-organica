@@ -75,9 +75,12 @@ The check now reports **0** missing.
 
 **Paper 07 was added on 2026-12-04, and the pin was moved to carry it.** The
 manuscript, its `zenodo/paper-07-preprint.json` record and the renderer that
-produced its PDF are at `56d10ee`; the pin names that commit, so the archived
+produced its PDF are at `3967d40`; the pin names that commit, so the archived
 tree reproduces the 9-page PDF the record carries and every artifact the paper
-cites.  Until the move, the pin (`766be96`) held an earlier `papers/07_...`
+cites. The same commit makes the build **independent of the directory it runs
+in**: figure paths are relative and the template suppresses the recorded path,
+so a reader who clones into their own folder rebuilds all three PDFs byte for
+byte — the check that the earlier 'byte for byte' claim had never had.  Until the move, the pin (`766be96`) held an earlier `papers/07_...`
 without the cited edition or the record, which is why the check ran there and
 then had to be run again at the new pin — **0 missing both times**, but only the
 second time over the tree the record names.  The three paper records keep their
