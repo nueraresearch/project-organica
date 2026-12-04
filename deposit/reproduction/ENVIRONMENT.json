@@ -1,0 +1,40 @@
+{
+ "kind": "reproduction_environment",
+ "generated": "2026-12-04",
+ "software_version": "0.16.0",
+ "software_commit": "fadece48145a79ee8f74368fb86c35b25b1b4950",
+ "python": "3.12.3",
+ "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+ "pandoc": null,
+ "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+ "papers": [
+  {
+   "record": "paper-01",
+   "manuscript": "papers/01_developmental_structure_formation.md",
+   "pdf": "01_developmental_structure_formation.pdf",
+   "pages": 26,
+   "bytes": 373429,
+   "sha256": "150ba7b391e9843b2debf3e6afde9041d391e1ad989a40371476ce3910703872"
+  },
+  {
+   "record": "paper-02",
+   "manuscript": "papers/02_persistent_structural_provenance.md",
+   "pdf": "02_persistent_structural_provenance.pdf",
+   "pages": 16,
+   "bytes": 412300,
+   "sha256": "f2c410cb7b83004fa22c0e1fd07d5c7f2671ac83d839455bf1db56e2e3bf85f8"
+  },
+  {
+   "record": "paper-07",
+   "manuscript": "papers/07_architecture_predictions_reversed.md",
+   "pdf": "07_architecture_predictions_reversed.pdf",
+   "pages": 9,
+   "bytes": 295965,
+   "sha256": "eee9cf12444aba16938191dc7d748b825857a53fd7fc9fe711eecbfc56c666e2"
+  }
+ ],
+ "engine_version": "0.16.0",
+ "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+ "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+ "runner": "deposit_bundle"
+}

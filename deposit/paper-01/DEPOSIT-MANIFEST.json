@@ -1,0 +1,53 @@
+{
+ "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+ "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+ "engine_version": "0.16.0",
+ "files": [
+  {
+   "checksum": "sha256:f11667a38903172ede54d0311e5ac354519741331674b7abf34e71c66489f267",
+   "key": "01_developmental_structure_formation.md",
+   "size": 66816
+  },
+  {
+   "checksum": "sha256:150ba7b391e9843b2debf3e6afde9041d391e1ad989a40371476ce3910703872",
+   "key": "01_developmental_structure_formation.pdf",
+   "size": 373429
+  },
+  {
+   "checksum": "sha256:920f4d8067798159f8f533aabb111bb94a776aa407ed630b8d4819466125e63c",
+   "key": "figure_p01_acquisition.pdf",
+   "size": 6281
+  },
+  {
+   "checksum": "sha256:76e50dcf9f6acd19b8e6bf75df1811d2b9eb991c33551989813f004a3db4e159",
+   "key": "figure_p01_adjacent_differences.pdf",
+   "size": 9393
+  },
+  {
+   "checksum": "sha256:03e502ecc76c179c1704e75ce60a92d5a4ad22797cc98e3b8e80fdcd8cea7582",
+   "key": "figure_p01_capacity_sweep.pdf",
+   "size": 9021
+  },
+  {
+   "checksum": "sha256:24137d75e3fe11bc2d9d45c528a887f22b70431d144f9be96bc6d3d787529106",
+   "key": "figure_p01_displacement_curve.pdf",
+   "size": 7576
+  },
+  {
+   "checksum": "sha256:e1378683477fcc47f88207ee2aa6a943bc66cf49b52594d796efacb9f109bb13",
+   "key": "figure_p01_phase_k_families.pdf",
+   "size": 4240
+  },
+  {
+   "checksum": "sha256:60374b7e1c47dd482c2099d2d41677f31b3806ee669430025f9cf52399e69270",
+   "key": "SHA256SUMS",
+   "size": 702
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "metadata_file": "zenodo/paper-01-preprint.json",
+ "publication_type": "preprint",
+ "runner": "deposit_bundle",
+ "title": "Developmental Structure Formation in Organica 1",
+ "upload_type": "publication"
+}

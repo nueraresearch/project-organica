@@ -1,0 +1,23 @@
+{
+ "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+ "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+ "engine_version": "0.16.0",
+ "files": [
+  {
+   "checksum": "sha256:876c4db5038a64ec6f6cb18d59fab9e2c91170f41c857e45b3e6f78d498b9fc9",
+   "key": "project-organica-v0.16.0.tar.gz",
+   "size": 11004129
+  },
+  {
+   "checksum": "sha256:e837e5ccb4c933f95b7cc8b5ca430cacc5d4b5d1cbb9017bc57963509d6f9677",
+   "key": "SHA256SUMS",
+   "size": 98
+  }
+ ],
+ "license": "Apache-2.0",
+ "metadata_file": "zenodo/software-v0.16.0.json",
+ "publication_type": null,
+ "runner": "deposit_bundle",
+ "title": "Project Organica v0.16.0 \u2014 the developmental-structure engine and its preregistered evidence record",
+ "upload_type": "software"
+}

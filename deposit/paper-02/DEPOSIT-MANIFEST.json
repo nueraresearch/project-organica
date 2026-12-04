@@ -1,0 +1,43 @@
+{
+ "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+ "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+ "engine_version": "0.16.0",
+ "files": [
+  {
+   "checksum": "sha256:0608d1fea82baaa2a5f074e2c7c7f2b60956df775f327d9b0dfdc13339234448",
+   "key": "02_persistent_structural_provenance.md",
+   "size": 44420
+  },
+  {
+   "checksum": "sha256:f2c410cb7b83004fa22c0e1fd07d5c7f2671ac83d839455bf1db56e2e3bf85f8",
+   "key": "02_persistent_structural_provenance.pdf",
+   "size": 412300
+  },
+  {
+   "checksum": "sha256:5d009778f09bde34078f5f4649be1c540ea75e9a878d21d39893fe66248feeac",
+   "key": "figure_p02_cognition_window.pdf",
+   "size": 7800
+  },
+  {
+   "checksum": "sha256:ad4af417ea40d2449404ba0c7373ee12e3936c3d3c9f5fe849ddf8be4b4c44c1",
+   "key": "figure_p02_reconstruction_arms.pdf",
+   "size": 5470
+  },
+  {
+   "checksum": "sha256:e88a629498b6ef391b51e9e57bb53107a95c1da33fde32f44592ea6f582c2514",
+   "key": "figure_p02_self_sourcing.pdf",
+   "size": 3656
+  },
+  {
+   "checksum": "sha256:251a7b334aeba0f96e5d9bcf60fb589f1a05a2be606cd8cd16b05502c0a7abe8",
+   "key": "SHA256SUMS",
+   "size": 505
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "metadata_file": "zenodo/paper-02-preprint.json",
+ "publication_type": "preprint",
+ "runner": "deposit_bundle",
+ "title": "Reconstructing Evidence and Selection from Organica's Surviving State",
+ "upload_type": "publication"
+}

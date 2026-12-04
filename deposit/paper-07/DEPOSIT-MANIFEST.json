@@ -1,0 +1,28 @@
+{
+ "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
+ "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+ "engine_version": "0.16.0",
+ "files": [
+  {
+   "checksum": "sha256:50193fdad0089bcd5f569cd8cc8b4d31952eccf5c4f342b36b66ed7e8c12d624",
+   "key": "07_architecture_predictions_reversed.md",
+   "size": 24724
+  },
+  {
+   "checksum": "sha256:eee9cf12444aba16938191dc7d748b825857a53fd7fc9fe711eecbfc56c666e2",
+   "key": "07_architecture_predictions_reversed.pdf",
+   "size": 295965
+  },
+  {
+   "checksum": "sha256:a06db67480a3343543d6cb4dd515d94a79d8c55dbefdff958681f6de719d76ed",
+   "key": "SHA256SUMS",
+   "size": 213
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "metadata_file": "zenodo/paper-07-preprint.json",
+ "publication_type": "preprint",
+ "runner": "deposit_bundle",
+ "title": "When the Architecture's Own Theory Fails \u2014 Three of Five Preregistered Developmental Predictions Reversed in Organica 1",
+ "upload_type": "publication"
+}
