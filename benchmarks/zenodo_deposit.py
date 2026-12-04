@@ -119,14 +119,34 @@ def create_deposition(base: str, token: str, metadata: dict) -> tuple[int, dict]
                     headers={"Content-Type": "application/json"})
 
 
+def compute_md5(filepath: Path) -> str:
+    """Compute the MD5 hex digest of a file."""
+    h = hashlib.md5()
+    with open(filepath, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def upload_file(base: str, token: str, bucket_url: str,
-                filepath: Path) -> tuple[int, dict]:
-    """Upload a single file via the bucket URL."""
+                filepath: Path) -> tuple[int, dict, str | None]:
+    """Upload a single file via the bucket URL.
+
+    Returns (http_status, response_body, server_checksum).
+    server_checksum is the MD5 reported by Zenodo (without the 'md5:' prefix),
+    or None if the response did not include one.
+    """
     url = bucket_url + "/" + urllib.parse.quote(filepath.name, safe="") + \
         "?access_token=" + urllib.parse.quote(token, safe="")
     data = filepath.read_bytes()
-    return _request("PUT", url, data=data,
-                    headers={"Content-Type": "application/octet-stream"})
+    status, body = _request("PUT", url, data=data,
+                            headers={"Content-Type": "application/octet-stream"})
+    server_checksum = None
+    if isinstance(body, dict):
+        raw = body.get("checksum")
+        if isinstance(raw, str):
+            server_checksum = raw.removeprefix("md5:")
+    return status, body, server_checksum
 
 
 def publish_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
@@ -208,19 +228,33 @@ def deposit_paper(base: str, token: str, paper_id: str,
     files = sorted(f for f in bundle_dir.iterdir() if f.is_file())
     uploaded = []
     upload_errors = []
+    checksum_mismatches = []
     for filepath in files:
-        if bucket_url:
-            s, b = upload_file(base, token, bucket_url, filepath)
-        else:
-            # Fallback: use files endpoint with multipart
-            s, b = _upload_multipart(base, token, dep_id, filepath)
-        if s in (200, 201):
-            uploaded.append(filepath.name)
-        else:
+        if not bucket_url:
+            upload_errors.append({"file": filepath.name, "status": 0,
+                                  "error": "no bucket URL in deposition response"})
+            continue
+        local_md5 = compute_md5(filepath)
+        s, b, server_md5 = upload_file(base, token, bucket_url, filepath)
+        if s not in (200, 201):
             upload_errors.append({"file": filepath.name, "status": s, "error": b})
+            continue
+        if server_md5 is not None and server_md5 != local_md5:
+            checksum_mismatches.append({
+                "file": filepath.name,
+                "local_md5": local_md5,
+                "server_md5": server_md5,
+            })
+            upload_errors.append({
+                "file": filepath.name, "status": s,
+                "error": "MD5 mismatch: local=%s server=%s"
+                        % (local_md5, server_md5)})
+        else:
+            uploaded.append(filepath.name)
 
     result["uploaded"] = uploaded
     result["upload_errors"] = upload_errors
+    result["checksum_mismatches"] = checksum_mismatches
 
     if upload_errors:
         result["status"] = "upload partially failed"
@@ -264,16 +298,25 @@ def deposit_paper(base: str, token: str, paper_id: str,
                     repro_uploaded = []
                     repro_errors = []
                     for filepath in repro_files:
-                        if edit_bucket:
-                            s, b = upload_file(base, token, edit_bucket, filepath)
-                        else:
-                            s, b = _upload_multipart(base, token, edit_dep_id,
-                                                     filepath)
-                        if s in (200, 201):
-                            repro_uploaded.append(filepath.name)
-                        else:
+                        if not edit_bucket:
+                            repro_errors.append({
+                                "file": filepath.name, "status": 0,
+                                "error": "no bucket URL in edit response"})
+                            continue
+                        local_md5 = compute_md5(filepath)
+                        s, b, server_md5 = upload_file(
+                            base, token, edit_bucket, filepath)
+                        if s not in (200, 201):
                             repro_errors.append({
                                 "file": filepath.name, "status": s, "error": b})
+                            continue
+                        if server_md5 is not None and server_md5 != local_md5:
+                            repro_errors.append({
+                                "file": filepath.name, "status": s,
+                                "error": "MD5 mismatch: local=%s server=%s"
+                                        % (local_md5, server_md5)})
+                        else:
+                            repro_uploaded.append(filepath.name)
                     result["repro_uploaded"] = repro_uploaded
                     result["repro_errors"] = repro_errors
 
@@ -301,28 +344,6 @@ def deposit_paper(base: str, token: str, paper_id: str,
         result["draft_url"] = body.get("links", {}).get("html")
 
     return result
-
-
-def _upload_multipart(base: str, token: str, dep_id: int,
-                      filepath: Path) -> tuple[int, dict]:
-    """Fallback multipart upload via the files endpoint."""
-    url = _auth_url(base, "/api/deposit/depositions/%d/files" % dep_id, token)
-    boundary = "----ZenodoUploadBoundary" + hashlib.md5(
-        filepath.name.encode()).hexdigest()
-    # Build multipart body
-    parts = []
-    parts.append(("--" + boundary).encode())
-    parts.append(
-        ('Content-Disposition: form-data; name="file"; filename="%s"'
-         % filepath.name).encode())
-    parts.append(b"Content-Type: application/octet-stream")
-    parts.append(b"")
-    parts.append(filepath.read_bytes())
-    parts.append(("--" + boundary + "--").encode())
-    body = b"\r\n".join(parts)
-    return _request("POST", url, data=body,
-                    headers={"Content-Type":
-                             "multipart/form-data; boundary=" + boundary})
 
 
 def main(argv: list[str] | None = None) -> int:
