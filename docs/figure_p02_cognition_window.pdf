@@ -1,74 +1,251 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%âãÏÓ
 1 0 obj
-<<
-/F1 2 0 R /F2 3 0 R
->>
+<< /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
->>
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
->>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 810 390] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> /ExtGState << /GS7 7 0 R /GS8 8 0 R /GS9 9 0 R >> >> /Contents 4 0 R >>
 endobj
 4 0 obj
-<<
-/Contents 8 0 R /MediaBox [ 0 0 810 390 ] /Parent 7 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
->>
+<< /Length 6630 >>
+stream
+0.75 0 0 0.75 0 0 cm
+1 1 1 rg
+0 0 1080 520 re f
+0.102 0.102 0.102 rg
+BT /F2 16 Tf 36 482 Td (The boundary of the instrument is measurable, and its width is a property of the build) Tj ET
+0.3725 0.3725 0.3725 rg
+BT /F1 11.5 Tf 36 460 Td (Left: share of structures whose ancestry resolved, against the window the observer may read. Both arms are the 0.16.0 build.) Tj ET
+0.5412 0.5412 0.5412 rg
+BT /F1 10 Tf 36 16 Td (Source: docs/audit_trace_probe.json, docs/audit_trace_probe_tie.json  |  drawn by benchmarks/figure_papers.py) Tj ET
+0.102 0.102 0.102 rg
+BT /F2 13 Tf 36 408 Td (A. Lineage reachability vs window size \(0.16.0\)) Tj ET
+0.902 0.902 0.902 RG
+1 w
+1 J
+92 152 m 470 152 l S
+0.3725 0.3725 0.3725 rg
+BT /F1 10.5 Tf 67.405 148 Td (0.0) Tj ET
+0.902 0.902 0.902 RG
+1 w
+1 J
+92 268 m 470 268 l S
+0.3725 0.3725 0.3725 rg
+BT /F1 10.5 Tf 67.405 264 Td (0.5) Tj ET
+0.902 0.902 0.902 RG
+1 w
+1 J
+92 384 m 470 384 l S
+0.3725 0.3725 0.3725 rg
+BT /F1 10.5 Tf 67.405 380 Td (1.0) Tj ET
+/GS1 gs
+114.8 152 m
+114.8 154.3196 112.9196 156.2 110.6 156.2 c
+108.2804 156.2 106.4 154.3196 106.4 152 c
+106.4 149.6804 108.2804 147.8 110.6 147.8 c
+112.9196 147.8 114.8 149.6804 114.8 152 c
+0.1216 0.3059 0.4745 rg f
+/GS1 gs
+124.8 152 m
+124.8 154.3196 122.9196 156.2 120.6 156.2 c
+118.2804 156.2 116.4 154.3196 116.4 152 c
+116.4 149.6804 118.2804 147.8 120.6 147.8 c
+122.9196 147.8 124.8 149.6804 124.8 152 c
+0.9098 0.6392 0.2392 rg f
+0.3725 0.3725 0.3725 rg
+BT /F1 9.5 Tf 110.318 134 Td (25) Tj ET
+/GS1 gs
+162.1 152 m
+162.1 154.3196 160.2196 156.2 157.9 156.2 c
+155.5804 156.2 153.7 154.3196 153.7 152 c
+153.7 149.6804 155.5804 147.8 157.9 147.8 c
+160.2196 147.8 162.1 149.6804 162.1 152 c
+0.1216 0.3059 0.4745 rg f
+/GS1 gs
+172.1 152 m
+172.1 154.3196 170.2196 156.2 167.9 156.2 c
+165.5804 156.2 163.7 154.3196 163.7 152 c
+163.7 149.6804 165.5804 147.8 167.9 147.8 c
+170.2196 147.8 172.1 149.6804 172.1 152 c
+0.9098 0.6392 0.2392 rg f
+0.3725 0.3725 0.3725 rg
+BT /F1 9.5 Tf 157.618 134 Td (50) Tj ET
+/GS1 gs
+209.3 210 m
+209.3 212.3196 207.4196 214.2 205.1 214.2 c
+202.7804 214.2 200.9 212.3196 200.9 210 c
+200.9 207.6804 202.7804 205.8 205.1 205.8 c
+207.4196 205.8 209.3 207.6804 209.3 210 c
+0.1216 0.3059 0.4745 rg f
+/GS1 gs
+219.3 374.1 m
+219.3 376.4196 217.4196 378.3 215.1 378.3 c
+212.7804 378.3 210.9 376.4196 210.9 374.1 c
+210.9 371.7804 212.7804 369.9 215.1 369.9 c
+217.4196 369.9 219.3 371.7804 219.3 374.1 c
+0.9098 0.6392 0.2392 rg f
+0.3725 0.3725 0.3725 rg
+BT /F1 9.5 Tf 202.177 134 Td (100) Tj ET
+/GS1 gs
+256.6 381.1 m
+256.6 383.4196 254.7196 385.3 252.4 385.3 c
+250.0804 385.3 248.2 383.4196 248.2 381.1 c
+248.2 378.7804 250.0804 376.9 252.4 376.9 c
+254.7196 376.9 256.6 378.7804 256.6 381.1 c
+0.1216 0.3059 0.4745 rg f
+/GS1 gs
+266.6 374.1 m
+266.6 376.4196 264.7196 378.3 262.4 378.3 c
+260.0804 378.3 258.2 376.4196 258.2 374.1 c
+258.2 371.7804 260.0804 369.9 262.4 369.9 c
+264.7196 369.9 266.6 371.7804 266.6 374.1 c
+0.9098 0.6392 0.2392 rg f
+0.3725 0.3725 0.3725 rg
+BT /F1 9.5 Tf 249.477 134 Td (147) Tj ET
+/GS1 gs
+303.8 381.1 m
+303.8 383.4196 301.9196 385.3 299.6 385.3 c
+297.2804 385.3 295.4 383.4196 295.4 381.1 c
+295.4 378.7804 297.2804 376.9 299.6 376.9 c
+301.9196 376.9 303.8 378.7804 303.8 381.1 c
+0.1216 0.3059 0.4745 rg f
+/GS1 gs
+313.8 374.1 m
+313.8 376.4196 311.9196 378.3 309.6 378.3 c
+307.2804 378.3 305.4 376.4196 305.4 374.1 c
+305.4 371.7804 307.2804 369.9 309.6 369.9 c
+311.9196 369.9 313.8 371.7804 313.8 374.1 c
+0.9098 0.6392 0.2392 rg f
+0.3725 0.3725 0.3725 rg
+BT /F1 9.5 Tf 296.677 134 Td (147) Tj ET
+/GS1 gs
+351.1 381.1 m
+351.1 383.4196 349.2196 385.3 346.9 385.3 c
+344.5804 385.3 342.7 383.4196 342.7 381.1 c
+342.7 378.7804 344.5804 376.9 346.9 376.9 c
+349.2196 376.9 351.1 378.7804 351.1 381.1 c
+0.1216 0.3059 0.4745 rg f
+/GS1 gs
+361.1 374.1 m
+361.1 376.4196 359.2196 378.3 356.9 378.3 c
+354.5804 378.3 352.7 376.4196 352.7 374.1 c
+352.7 371.7804 354.5804 369.9 356.9 369.9 c
+359.2196 369.9 361.1 371.7804 361.1 374.1 c
+0.9098 0.6392 0.2392 rg f
+0.3725 0.3725 0.3725 rg
+BT /F1 9.5 Tf 343.977 134 Td (147) Tj ET
+/GS1 gs
+398.3 381.1 m
+398.3 383.4196 396.4196 385.3 394.1 385.3 c
+391.7804 385.3 389.9 383.4196 389.9 381.1 c
+389.9 378.7804 391.7804 376.9 394.1 376.9 c
+396.4196 376.9 398.3 378.7804 398.3 381.1 c
+0.1216 0.3059 0.4745 rg f
+/GS1 gs
+408.3 374.1 m
+408.3 376.4196 406.4196 378.3 404.1 378.3 c
+401.7804 378.3 399.9 376.4196 399.9 374.1 c
+399.9 371.7804 401.7804 369.9 404.1 369.9 c
+406.4196 369.9 408.3 371.7804 408.3 374.1 c
+0.9098 0.6392 0.2392 rg f
+0.3725 0.3725 0.3725 rg
+BT /F1 9.5 Tf 391.177 134 Td (147) Tj ET
+/GS1 gs
+445.6 381.1 m
+445.6 383.4196 443.7196 385.3 441.4 385.3 c
+439.0804 385.3 437.2 383.4196 437.2 381.1 c
+437.2 378.7804 439.0804 376.9 441.4 376.9 c
+443.7196 376.9 445.6 378.7804 445.6 381.1 c
+0.1216 0.3059 0.4745 rg f
+/GS1 gs
+455.6 374.1 m
+455.6 376.4196 453.7196 378.3 451.4 378.3 c
+449.0804 378.3 447.2 376.4196 447.2 374.1 c
+447.2 371.7804 449.0804 369.9 451.4 369.9 c
+453.7196 369.9 455.6 371.7804 455.6 374.1 c
+0.9098 0.6392 0.2392 rg f
+0.3725 0.3725 0.3725 rg
+BT /F1 9.5 Tf 438.477 134 Td (147) Tj ET
+0.3725 0.3725 0.3725 rg
+BT /F1 11 Tf 177.985 114 Td (window candidates the observer may read) Tj ET
+/GS2 gs
+304.2 396 m
+304.2 398.3196 302.3196 400.2 300 400.2 c
+297.6804 400.2 295.8 398.3196 295.8 396 c
+295.8 393.6804 297.6804 391.8 300 391.8 c
+302.3196 391.8 304.2 393.6804 304.2 396 c
+0.1216 0.3059 0.4745 rg f
+0.102 0.102 0.102 rg
+BT /F1 10.5 Tf 310 392 Td (default arm) Tj ET
+/GS2 gs
+394.2 396 m
+394.2 398.3196 392.3196 400.2 390 400.2 c
+387.6804 400.2 385.8 398.3196 385.8 396 c
+385.8 393.6804 387.6804 391.8 390 391.8 c
+392.3196 391.8 394.2 393.6804 394.2 396 c
+0.9098 0.6392 0.2392 rg f
+0.102 0.102 0.102 rg
+BT /F1 10.5 Tf 400 392 Td (forced-tie arm) Tj ET
+0.102 0.102 0.102 rg
+BT /F1 11.5 Tf 36 96 Td (Reachability is a function of the window, not of the substrate: the substrate holds every relation.) Tj ET
+0.102 0.102 0.102 rg
+BT /F2 13 Tf 544 398 Td (B. The window against the run \(default arm\)) Tj ET
+/GS3 gs
+0.902 0.902 0.902 rg
+566 268 476 52 re f
+/GS1 gs
+0.7529 0.3137 0.302 rg
+894.4 268 147.6 52 re f
+0.3725 0.3725 0.3725 rg
+BT /F1 10.5 Tf 566 332 Td (cycle 0) Tj ET
+0.3725 0.3725 0.3725 rg
+BT /F1 10.5 Tf 997.648 332 Td (cycle 120) Tj ET
+0.7529 0.3137 0.302 rg
+BT /F1 10.5 Tf 788.939 246 Td (the cognition window) Tj ET
+0.7529 0.3137 0.302 rg
+BT /F1 10.5 Tf 814.622 230 Td (last 37.2 cycles) Tj ET
+0.3725 0.3725 0.3725 rg
+BT /F1 10.5 Tf 566 206 Td (everything before it is unrecoverable, because the organism does not retain it either) Tj ET
+0.3725 0.3725 0.3725 rg
+BT /F1 10.5 Tf 566 190 Td (4,000 sleep events of 12,897 stored \(107.47 per cycle\)) Tj ET
+endstream
 endobj
 5 0 obj
-<<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<<
-/Author (anonymous) /CreationDate (D:20261102160205+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20261102160205+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (untitled) /Trapped /False
->>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 7 0 obj
-<<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
->>
+<< /Type /ExtGState /ca 0.900 /CA 0.900 >>
 endobj
 8 0 obj
-<<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2440
->>
-stream
-Gb!$I?$#$_'Sc)J.s)(kX0lJ0[e:2CJ/Ms;JD:13j#BZs-*`BqCo7\+StdrCa%[`UTOfmj3O14#4Kje+'<@(&n6tbbqEW+\C\$mT7MmN=*FXO,ZMm,'?*>*VDtV0A6KX6!^5)$`;"t(jI9QU?)dM-P])HFZ43q0p4EQ#JlFdf/=OBIH_I_l3>Yi)d%h*DdnCI>sPo5](]J*m*qJkg!1?mZk_$O&c%o&19-a$C60s)9qIXBH*IBLY&?BXu4I'LCDACDRRD:RO+DF[/E2si<ma+J(rdL>2EWo;T3S%Z?T<P'Q:]@p;6hq``Qet:%[.m*<_s$Qib0IiWs3@u$chli`!_55Lhq0el%AWGc&fo>IBE*\$Z!+F]ea('#lEdQUO#5kV5>eC0<LMm.FC]WXtZCDF"[V<5,XY[T6@/A3H-\ok$?#AgN(se$^.Ks=9,0THPCbcY6mcX#jfB,6LG4k@-3c:GWj4IG@q0:A4)ach!?$l*,ji=Xr2iteq[]aRQZFM2!e(3-+WrIKl[qi-3V2mRcNTg[oF*B5e6sf;[,ZTbY>[BWZ,+6seGe^-:6dqLhb1I$!YH(C(DoOm0H&*+k1k1s@Y#68E=F>nsc^%4#Eu;;1#9o&L=aT`2^Wg\Q<0!qResmPoWh:Q"YSmnqT$cmN^prG+bZ\ok`ha#Mng2'g"H!Gjem!_\iO9kOC;q*';V<*H=dGRS;$d!U_dLIAR9'/lN-:?2*417@O]-*+n-(^q#&ZrC?GQ_sne-,&:mia^P,>r!^"PQ]%Em2V5;uPbdg`uO)t'8O%$f\[fQ?\l?L?`'C0O&*XuSV+./2U0ddi'W@p4n,3ML)PQ=3s_cn\;<0J,f%*7Jq%bEoRHL7/VB`2<1f_2@gcc-Ar,9)GFX98K3B6&uF2`@6_nH[F1:AX"RjbC]"^H7>geUmF(nP,>tWV%7b!DeeLdot<iZV]gJ"E%X&>I!p%.'a\`.Ba[V8&?WgV$Ic#.<af0cBbd?o0PuATM^@a@"rb^C8cqdOHUm+aVE(I;S6GGm8Q'.(i#-@):.eAK!NnJaLANq^S/SOS"8.gH^;uk4Z'8*on"1Q],uq3GBA7dnE1t]A1Gt^dI;5Fk[+[_1UM7#,+"a!WX>'TLoX("o1sRFS?g46GVS;72Jt;dPR2b8sr!pD$gYP$^qF^5'e27$uqLN7VM&!uLBInLZUe+!Te3;M^5UgB/BJ2@\Zh>#0X[IM5g8-tj%7R1CYbQ_I6SGY32/5>b)(N<e;q'srP9WdJZjP839WJ`,_R's)b(Nf)>(pZ*U/dR]@9U(7IDn_j)WE*#2#dDDb;6VG47/d`"O&[aPDC?bel9oJlb]PAYu4J^BHN+,qd;npVhSMaheUSf*n">M%Y^ddY>:.bS0bNNdkX=\B.7\h+^0scV2[q*mR4F'_Z5@')5^u4Q7ZfX1"%mHGoCDf"X6Yr\">bLK,k,K^ugLI6A=Tqdp<<PJ&Fs(8u,10d:j]h.,`V%bNjM7g.t*4b2?*43r/X585fhs_R's)8jk0aXi.S%Tp;!G@TnV%-)O\0<\8#m0@FmWB^Xd59i'*uLRKine0WgG6&=kQFih$^;O:Xp1j-o5SYe$Eken!T<,cU9p%?!fnY[NtAXTDJZ`d.623H.jd1.de%+0q`V%jlFeX0AbZl7?;%38:/2:0W9L.Xiqqt^Mj<gH^^TuLF^e:`o^mLnn8^<"dY70o4?/gAn]mNV3Gc!=dU\N>^+GF9CrI=8:rr+X5K.F['`p@ZP$-50R>BdKXALfRneJS@P>.kn*@ZkCbY9Ihj">gg>mW/4d-1(?*C602U:'uJA7ntl6SqO'R%$i%hM8ob5Rds2U537h0BD77u.L=:n\cd+1sHf$,SDWu!Q;^NPmNg25jb(A_2bOCt#%%1Ze2iL0;1.uDh3O9-t`jEpsZ=)@e/.NJr]JD)cC!k7VNKhJsH9L_YJD$'p5IfF9?$4q`V!8Jg?7\;n"jr2))U#=hr-FYn09Q0XM<'^diU0,)cOIS-3g!cZq)+IF^SUiP9B=uQI;QEZ@q/9Z^^H\8Spbc-\3DM@.6TA"##^T>Z)u'DCZFBN?dT[cmDaBb3,XJULXl>E(Wgg/h[[T?9"2uk?eKnR4qE&21GUD4e__G_I7),&5.O>t1](ZTISH0LY@!lLo((.I[8cQ'*"dlKP0XBa[#eN#BFd>D?pD'Rh*:VN1>)#9f9LrP4RMDkcYtG\,qFBhf6?oEOSe:eCHA9YL+LKD;iL`hDEU+%WEU?#Tj3dS?MNVnj/_UNg;^6C++/"m+oEIhl^qsB)RlnX'gU&=S:JMH:9'5XS9a5O-8Jmdm1n:kfK;n'4,RP&S%=5Ers';Y;ch#Upai2TWnM&EODP5JLY].[1Vu2^/PQ=ko`#$+h!6RFi"lG4p;Yn?rN[FK]=IK1>\M*u0EU_ZFsVU"(BU1>j9Cbp2b!I!-iY?j^B$^RR>(~>endstream
+<< /Type /ExtGState /ca 0.800 /CA 0.800 >>
+endobj
+9 0 obj
+<< /Type /ExtGState /ca 0.700 /CA 0.700 >>
+endobj
+10 0 obj
+<< /Title (Lineage reachability against the window, and the window against the run) /Producer (benchmarks/svg_to_pdf.py) >>
 endobj
 xref
-0 9
+0 11
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000514 00000 n 
-0000000582 00000 n 
-0000000843 00000 n 
-0000000902 00000 n 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000307 00000 n 
+0000006988 00000 n 
+0000007085 00000 n 
+0000007187 00000 n 
+0000007245 00000 n 
+0000007303 00000 n 
+0000007361 00000 n 
 trailer
-<<
-/ID 
-[<10b83381266a98ca6bce2539bb735ea7><10b83381266a98ca6bce2539bb735ea7>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
->>
+<< /Size 11 /Root 1 0 R /Info 10 0 R >>
 startxref
-3433
+7501
 %%EOF

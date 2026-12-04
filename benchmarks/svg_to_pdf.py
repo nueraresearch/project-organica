@@ -358,7 +358,12 @@ class Converter:
     # -- output -------------------------------------------------------------
 
     def stream(self) -> bytes:
-        return ("\n".join(self.body) + "\n").encode("latin-1")
+        # SVG coordinates are CSS pixels and the page is 72 pt per inch, so the
+        # operators below are emitted in px while the MediaBox is in points.
+        # Without this scale the drawing is 4/3 its page and everything past
+        # the right and top edges -- including a figure's title -- is clipped.
+        return ("%s 0 0 %s 0 0 cm\n" % (number(PX_TO_PT), number(PX_TO_PT))
+                + "\n".join(self.body) + "\n").encode("latin-1")
 
     def pdf(self, title: str) -> bytes:
         page_w = self.width * PX_TO_PT
