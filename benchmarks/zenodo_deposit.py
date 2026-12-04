@@ -633,6 +633,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sync-software-record", action="store_true",
                         help="after publishing papers, update the software "
                              "record's isDocumentedBy links to the new concept DOIs")
+    parser.add_argument("--propagate-dois", action="store_true",
+                        help="after publishing papers, propagate the new paper "
+                             "DOIs into papers/README.md, CITATION.cff, "
+                             "CHANGELOG.md and docs/USER-MANUAL.md "
+                             "(preview; combine with --apply via the standalone "
+                             "module to write)")
     parser.add_argument("--verify", action="store_true",
                         help="audit live Zenodo records: published DOIs, file "
                              "checksums, metadata, and software-record "
@@ -827,6 +833,25 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(res, indent=2))
         except Exception as exc:
             print("software record sync failed: %s" % exc)
+
+    # Optionally propagate the new paper DOIs into the documentation.
+    if args.propagate_dois and args.publish:
+        print("\n=== propagating paper DOIs into documentation ===")
+        try:
+            sys.path.insert(0, str(REPO / "benchmarks"))
+            import propagate_dois as pd
+            # Run in preview mode (no writes) from here; use the standalone
+            # module with --apply to write.
+            import io
+            import contextlib
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = pd.main(["--environment", args.environment])
+            print(buf.getvalue())
+            print("(preview only — run `python -m benchmarks.propagate_dois "
+                  "--apply` to write the changes)")
+        except Exception as exc:
+            print("DOI propagation failed: %s" % exc)
 
     # Summary
     print("\n" + "=" * 60)
