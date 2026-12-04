@@ -73,15 +73,14 @@ freeze a tree whose changelog heading still reads *(unreleased)*. The reasoning 
 the two alternatives are `docs/RELEASE-RUNBOOK.md` §3.
 The check now reports **0** missing.
 
-**Paper 07 was added on 2026-12-04, and its source is not yet at the pin.** The
-pinned tree (`766be96`) carries a `papers/07_...` file, but not the edition that
-now cites its six sources, and it carries no `zenodo/paper-07-preprint.json`; a
-software record created at that pin would therefore describe a paper the archive
-cannot reproduce.  The deposit is built from the working tree and reports the
-missing artifacts as **0** against the pin, so the cited-artifact check is over the
-files that exist there — it does not claim that the pinned tree holds 07's current
-source.  **A commit of the manuscript and its metadata record, and a pin move,
-are the owner's act and have not been made.**  The three paper records keep their
+**Paper 07 was added on 2026-12-04, and the pin was moved to carry it.** The
+manuscript, its `zenodo/paper-07-preprint.json` record and the renderer that
+produced its PDF are at `56d10ee`; the pin names that commit, so the archived
+tree reproduces the 9-page PDF the record carries and every artifact the paper
+cites.  Until the move, the pin (`766be96`) held an earlier `papers/07_...`
+without the cited edition or the record, which is why the check ran there and
+then had to be run again at the new pin — **0 missing both times**, but only the
+second time over the tree the record names.  The three paper records keep their
 order — 01, 02, then 07 — because 07 is the newest; a movement of the pin does
 not reorder them.
 
