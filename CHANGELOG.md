@@ -63,6 +63,15 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   `SOFTWARE_REF` now names `14194de`, where `papers/LICENSE` and the License lines are
   committed; the cited-artifact check reports 41 cited, 0 missing against it. Previously the
   archive would have carried both manuscripts with no grant in the tree.
+- **Every converted figure was clipped, and Paper 02's three figures were a build behind.**
+  `benchmarks/svg_to_pdf.py` emitted its operators in CSS pixels while declaring a MediaBox at
+  72 points per inch, so a figure was drawn 4/3 its page and lost its title and right-hand
+  panel at the box edge; the content stream now opens with the 0.75 scale. The three Paper 02
+  figure PDFs were also still the 2026-11-15 conversions and carried the withdrawn
+  self-sourcing shares (17.9 / 17.5 / 43.2 %), the 8,061-structure count and the 1.7-cycle
+  window, because `render_papers.py` embeds the committed `docs/*.pdf` and they had not been
+  regenerated since the SVGs changed on 2026-11-22. Both are regenerated, and `SOFTWARE_REF`
+  moves to `6f4aab2`, the commit that carries the corrected figures.
 
 ## Addendum — 2026-11-16: a runtime failure is a pre-committed disposition, not a retry
 
