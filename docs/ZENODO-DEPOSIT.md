@@ -1,21 +1,28 @@
 # Zenodo deposit package
 
-**Status: both papers' packages prepared, decided, not deposited.** Every field below is filled in,
-every bundle is built and checksummed, and every decision the checklist used
-to leave open has been made — the owner's standing direction on 2026-10-31 was
-*"do not deposit yet; use your best judgement on the rest"*. **Nothing here has
-been uploaded.** Publishing remains the owner's action alone: Zenodo mints a
-DOI when a record is published, and a DOI is public.
+**Status (updated 2026-12-04): the software record is published; the three paper records are not.**
 
-**The deferral has an expiry: 2026-12-06.** The 2026-10-31 direction was recorded
-without a review date, so from 2026-11-02 — the day the package was complete —
-every subsequent day was authorised by a sentence dated 2026-10-31 and nothing
-was scheduled to revisit it. That is the defect this section closes. **On
-2026-12-06 the direction lapses on its own terms:** either the bundles are
-uploaded and the DOIs recorded, or the owner records a *new* dated direction
-saying why not and when it will be reviewed. Silence extends nothing — a lapsed
-direction is an open item, not a standing permission, and re-deciding it is a
-dated act rather than a default. The case is recorded in journal §193.
+The GitHub release `v0.16.0` (id 468749472, published 2026-12-04T05:56:25Z at commit
+`ea2a1d5`, tag `v0.16.0`) was picked up by the Zenodo GitHub app and minted the software
+record:
+
+- **Version DOI:** `10.5281/zenodo.24815247` (v0.16.0)
+- **Concept DOI:** `10.5281/zenodo.24815245`
+
+The record is published (state: done, submitted), carries the GitHub archive
+`nueraresearch/project-organica-v0.16.0.zip`, and its metadata matches root `.zenodo.json`.
+Its `isDocumentedBy` links to the three papers are **not yet present** — they are added at
+step 6, once the paper DOIs exist (a published record's metadata stays editable, so the
+links can wait; its files cannot be changed after upload).
+
+**The three paper records (Papers 01, 02, 07) are still unpublished.** Their bundles are
+built and checksummed in `zenodo-upload/` (`02-paper-01`, `03-paper-02`, `04-paper-07`),
+their metadata files conform (`python benchmarks/zenodo_metadata.py` passes), and the
+reproduction bundle (`05-reproduction/`) is ready to attach. Publishing them remains the
+owner's action through the Zenodo web form. The deferral that previously governed this
+document applied to the deposit as a whole; the software half is now discharged by
+publication, so it no longer governs the software record — only the remaining paper
+uploads, which are the open item.
 
 > **RELEASE HAZARD — 2026-11-29: the Zenodo GitHub app is authorised, so a DOI mints
 > automatically.** Every GitHub **release** on this repository is now archived by Zenodo and
@@ -44,7 +51,7 @@ arXiv route can still be taken later without redoing the metadata.
 
 | Record | Type | Version | Metadata file |
 |---|---|---|---|
-| The developmental-structure engine and its preregistered evidence record | software | **v0.16.0** — **tagged** if the release is cut first (the normal path), **untagged** if the record is created by hand first; whichever runs, the version is 0.16.0 | root `.zenodo.json` (release) / `zenodo/software-v0.16.0.json` (manual fallback) |
+| The developmental-structure engine and its preregistered evidence record | software | **v0.16.0** — **published** 2026-12-04 from the `v0.16.0` GitHub release (id 468749472, commit `ea2a1d5`); version DOI `10.5281/zenodo.24815247`, concept DOI `10.5281/zenodo.24815245` | root `.zenodo.json` (release) / `zenodo/software-v0.16.0.json` (manual fallback) |
 | Paper 01 — Developmental structure formation | publication (preprint) | 1.0.0 | `zenodo/paper-01-preprint.json` |
 | Paper 02 — Persistent structural provenance | publication (preprint) | 1.0.0 | `zenodo/paper-02-preprint.json` |
 | Paper 07 — When the Architecture's Own Theory Fails | publication (preprint) | 1.0.0 | `zenodo/paper-07-preprint.json` |
@@ -117,7 +124,7 @@ creator, license and community as the software record.
 | Creators | Beebe, Jeremy Blain Thompson — Nuera RDL — ORCID `0009-0009-2394-9714` |
 | Communities | Machine Learning — `a08bc0ac-2893-4afd-870a-a77bd348c84c` |
 | Keywords | record-specific; see each metadata file |
-| Related identifiers | the repository URL. The software record is identified by the archived commit SHA (`software_commit` in the deposit manifest), because 0.16.0 carries no tag and no release object exists for `v0.10.0` or `v0.12.0` — see *The route* below. The paper DOIs are added to the software record as `isDocumentedBy` once they exist. Paper 07's record is a **third** paper record beside Papers 01 and 02, ordered last because it is the newest. |
+| Related identifiers | the repository URL. **The software record is now published** from the `v0.16.0` GitHub release (version DOI `10.5281/zenodo.24815247`, concept DOI `10.5281/zenodo.24815245`); its `isDocumentedBy` links to the three papers are added at step 6 once their DOIs exist. Paper 07's record is a **third** paper record beside Papers 01 and 02, ordered last because it is the newest. |
 | Notes | see each metadata file — the notes carry the freeze statement and the deposit's file list |
 | Version | the release tag (software) or `1.0.0` (papers) — entered in the form, not in the JSON |
 
@@ -300,21 +307,23 @@ yet; use your best judgement on the rest"*):
 
 **Still the owner's, and only these:**
 
-- [ ] **Publish.** Upload each record's bundle and the four metadata files, with the reproduction bundle's `REPRODUCE.md` and `ENVIRONMENT.json` attached to each paper
-      through the Zenodo form. This is the step that mints public DOIs.
-      **Expires 2026-12-06** — the 2026-10-31 deferral lapses on that date; a
-      further deferral is a new dated direction with its own reason and review
-      date, never an extension by default (see the status block above).
+- [x] **Software record published.** The GitHub release `v0.16.0` minted it via the Zenodo
+      GitHub app: version DOI `10.5281/zenodo.24815247`, concept DOI `10.5281/zenodo.24815245`.
+      `isDocumentedBy` links to the three papers are added at step 6 below, once their DOIs exist.
+- [ ] **Publish the three papers.** Upload each paper's bundle and its metadata file through
+      the Zenodo web form, attaching `05-reproduction/`'s `REPRODUCE.md` and `ENVIRONMENT.json`
+      to each paper. This is the step that mints the paper DOIs. Order: Paper 01, then 02, then 07.
 - [ ] **Update the ORCID record's GitHub URL.** It still points at
       `github.com/nuerainc`; the live organization is
       `github.com/nueraresearch`. This is an owner action in the ORCID
       interface and nothing in this repository can change it. The repository
       itself is consistent — `nuerainc` appears nowhere but in one historical
       session transcript and in this line.
-- [ ] **After publishing**, record each DOI in `CITATION.cff`, in the
-      manuscript's own header, and in `CHANGELOG.md`, and add the software
-      record's DOI to each paper record as `isSupplementedBy` and each paper's
-      DOI to the software record as `isDocumentedBy`.
+- [ ] **After publishing the papers**, record each DOI in `CITATION.cff`, in each
+      manuscript's own header, and in `CHANGELOG.md`. The software record's DOI is now known
+      (`10.5281/zenodo.24815247`) and is added to each paper record as `isSupplementedBy`
+      at upload time; each paper's DOI is added to the software record as `isDocumentedBy`
+      after it is minted (step 6 in `zenodo-upload/README.md` §6).
 
 **Not needed for this deposit, and therefore not done:** cutting a GitHub release for
 v0.10.0. **The other half of that sentence is now out of date:** the decision it was
