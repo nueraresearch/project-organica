@@ -476,6 +476,132 @@ def deposit_paper(base: str, token: str, paper_id: str,
     return result
 
 
+def fetch_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict | str]:
+    """Fetch a single deposition (metadata + state) from Zenodo."""
+    url = _auth_url(base, "/api/deposit/depositions/%d" % dep_id, token)
+    return _request("GET", url)
+
+
+def _related_equal(a: list[dict], b: list[dict]) -> bool:
+    def norm(r):
+        return (r.get("scheme"), r.get("identifier"), r.get("relation"))
+    return sorted(norm(r) for r in a) == sorted(norm(r) for r in b)
+
+
+def verify_paper(base: str, token: str, paper_id: str, dep_id: int) -> dict:
+    """Audit one published paper deposition against the local bundle."""
+    info = PAPERS[paper_id]
+    result: dict = {"paper": paper_id, "deposition_id": dep_id,
+                    "checks": {}}
+    expected_version_doi = "10.5281/zenodo.%d" % dep_id
+
+    status, body = fetch_deposition(base, token, dep_id)
+    result["checks"]["deposition_resolves"] = (status == 200)
+    if status != 200:
+        result["status"] = "FAIL"
+        result["error"] = body
+        return result
+
+    assert isinstance(body, dict)
+    result["doi"] = body.get("doi")
+    result["conceptdoi"] = body.get("conceptdoi")
+    result["state"] = body.get("state")
+    result["checks"]["doi_matches"] = (body.get("doi") == expected_version_doi)
+    result["checks"]["has_concept_doi"] = bool(body.get("conceptdoi"))
+    result["checks"]["published"] = (
+        body.get("doi") is not None
+        and body.get("state") not in ("inprogress", "unsubmitted", None))
+
+    meta = body.get("metadata") or {}
+    local_meta = json.loads(info["metadata"].read_text(encoding="utf-8"))
+    expected_ver = local_meta.get("version")
+    actual_ver = meta.get("version")
+    result["actual_version"] = actual_ver
+    if expected_ver:
+        result["checks"]["version_field"] = (actual_ver == expected_ver)
+    else:
+        result["checks"]["version_field"] = (actual_ver is not None)
+
+    notes = meta.get("notes") or ""
+    result["checks"]["notes_has_commit"] = ("Source commit:" in str(notes))
+
+    # File checksum audit
+    local_files = _collect_files(info["bundle"], REPRO_DIR)
+    expected: dict[str, str] = {}
+    for fp, name in local_files:
+        expected[name or fp.name] = compute_md5(fp)
+
+    remote_files = list_deposition_files(base, token, dep_id)
+    remote_map: dict[str, str | None] = {}
+    for f in remote_files:
+        c = f.get("checksum")
+        if isinstance(c, str):
+            c = c.removeprefix("md5:")
+        remote_map[f.get("filename")] = c
+
+    missing = [n for n in expected if n not in remote_map]
+    mismatched = []
+    for n, md5 in expected.items():
+        if n in remote_map and remote_map[n] is not None \
+                and remote_map[n] != md5:
+            mismatched.append({"file": n, "local": md5,
+                               "remote": remote_map[n]})
+    extra = [n for n in remote_map if n not in expected]
+
+    result["checks"]["all_files_present"] = (len(missing) == 0)
+    result["checks"]["checksums_match"] = (len(mismatched) == 0)
+    result["missing_files"] = missing
+    result["mismatched_checksums"] = mismatched
+    result["extra_files"] = extra
+    result["file_count_expected"] = len(expected)
+    result["file_count_remote"] = len(remote_map)
+
+    # Core (hard) checks: everything except the advisory metadata-injection
+    # checks, which only apply to records published after that feature landed.
+    advisory = {"version_field", "notes_has_commit"}
+    hard_checks = {k: v for k, v in result["checks"].items()
+                   if k not in advisory}
+    result["status"] = "PASS" if all(hard_checks.values()) else "FAIL"
+    return result
+
+
+def verify_software(base: str, token: str, paper_concept_dois: list[str]) -> dict:
+    """Audit the software record's isDocumentedBy links."""
+    software_doi = "10.5281/zenodo.24815247"
+    result: dict = {"record": "software", "doi": software_doi, "checks": {}}
+    result["doi"] = software_doi
+    sid = int(software_doi.rsplit(".", 1)[-1])
+
+    status, body = fetch_deposition(base, token, sid)
+    result["checks"]["deposition_resolves"] = (status == 200)
+    if status != 200:
+        result["status"] = "FAIL"
+        result["error"] = body
+        return result
+    assert isinstance(body, dict)
+    result["state"] = body.get("state")
+    result["checks"]["published"] = (body.get("doi") is not None
+                                     and body.get("state") not in
+                                     ("inprogress", "unsubmitted", None))
+    meta = body.get("metadata") or {}
+    current_related = meta.get("related_identifiers") or []
+
+    # Build desired related identifiers (github isPartOf + isDocumentedBy)
+    desired = [{"scheme": "url", "identifier":
+                "https://github.com/nueraresearch/project-organica",
+                "relation": "isPartOf", "resource_type": "software"}]
+    for cd in paper_concept_dois:
+        desired.append({"scheme": "doi", "identifier": cd,
+                        "relation": "isDocumentedBy"})
+
+    result["checks"]["isDocumentedBy_match"] = _related_equal(current_related,
+                                                              desired)
+    result["current_related"] = current_related
+    result["desired_related"] = desired
+    result["status"] = "PASS" if all(result["checks"].values()) else "FAIL"
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -507,6 +633,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sync-software-record", action="store_true",
                         help="after publishing papers, update the software "
                              "record's isDocumentedBy links to the new concept DOIs")
+    parser.add_argument("--verify", action="store_true",
+                        help="audit live Zenodo records: published DOIs, file "
+                             "checksums, metadata, and software-record "
+                             "isDocumentedBy links (no mutations)")
     args = parser.parse_args(argv)
 
     env_config = ENVIRONMENTS[args.environment]
@@ -532,6 +662,71 @@ def main(argv: list[str] | None = None) -> int:
     if not args.dry_run and not token:
         print("blocked: set %s (or pass --token)" % token_env)
         return 2
+
+    # --verify: audit live records, no mutations.
+    if args.verify:
+        if not token:
+            print("blocked: set %s (or pass --token)" % token_env)
+            return 2
+        latest = load_latest_depositions()
+        print("\n=== VERIFY: paper depositions ===")
+        verify_results = []
+        paper_concept_dois: list[str] = []
+        for pid in paper_ids:
+            if pid not in latest:
+                print("  Paper %s: NO TRACKED DEPOSITION (run a publish first)" % pid)
+                verify_results.append({"paper": pid, "status": "FAIL",
+                                      "error": "no tracked deposition"})
+                continue
+            dep_id = latest[pid]
+            vr = verify_paper(base_url, token, pid, dep_id)
+            verify_results.append(vr)
+            if vr.get("conceptdoi"):
+                paper_concept_dois.append(vr["conceptdoi"])
+            print("  Paper %s (dep %s): %s" % (pid, dep_id, vr.get("status")))
+            advisory = {"version_field", "notes_has_commit"}
+            for k, v in vr.get("checks", {}).items():
+                tag = "OK" if v else ("FAIL" if k not in advisory else "advisory")
+                print("      %-22s %s" % (k, tag))
+            if vr.get("missing_files"):
+                print("      missing: %s" % ", ".join(vr["missing_files"]))
+            if vr.get("mismatched_checksums"):
+                for m in vr["mismatched_checksums"]:
+                    print("      MISMATCH %s: local=%s remote=%s" %
+                          (m["file"], m["local"], m["remote"]))
+            if vr.get("extra_files"):
+                print("      extra: %s" % ", ".join(vr["extra_files"]))
+
+        print("\n=== VERIFY: software record ===")
+        if paper_concept_dois:
+            sw = verify_software(base_url, token, paper_concept_dois)
+        else:
+            sw = {"status": "FAIL", "error": "no paper concept DOIs to check"}
+        print("  Software record: %s" % sw.get("status"))
+        for k, v in sw.get("checks", {}).items():
+            print("      %-22s %s" % (k, "OK" if v else "FAIL"))
+        if sw.get("current_related") is not None:
+            print("  current related_identifiers:")
+            for r in sw.get("current_related", []):
+                print("      %s" % r)
+            print("  desired related_identifiers:")
+            for r in sw.get("desired_related", []):
+                print("      %s" % r)
+
+        all_pass = (all(v.get("status") == "PASS" for v in verify_results)
+                    and sw.get("status") == "PASS")
+        print("\n" + "=" * 60)
+        print("VERIFY: %s" % ("ALL CHECKS PASSED" if all_pass else "FAILURES FOUND"))
+        print("=" * 60)
+
+        # Write results
+        out_path = REPO / ".scratch" / "zenodo_verify_results.json"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            json.dumps({"papers": verify_results, "software": sw}, indent=2,
+                       default=str), encoding="utf-8")
+        print("results written to %s" % out_path)
+        return 0 if all_pass else 1
 
     # Safety: production + publish requires confirmation
     if args.environment == "production" and args.publish and not args.dry_run:
