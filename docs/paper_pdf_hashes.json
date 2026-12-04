@@ -1,0 +1,26 @@
+{
+  "toolchain": {
+    "pandoc": "3.14",
+    "tinytex": "2026.12"
+  },
+  "papers": [
+    {
+      "paper": "paper-01",
+      "path": "papers/build/01_developmental_structure_formation.pdf",
+      "sha256": "f6578ff6d6138f94ad44b00295f09fe0ddec3a0054a477117a2ffeeacd447602",
+      "bytes": 374593
+    },
+    {
+      "paper": "paper-02",
+      "path": "papers/build/02_persistent_structural_provenance.pdf",
+      "sha256": "35a184ea2de347836cb968e36197c337c6e2fd5aea773303701e7aaf181e770c",
+      "bytes": 412706
+    },
+    {
+      "paper": "paper-07",
+      "path": "papers/build/07_architecture_predictions_reversed.pdf",
+      "sha256": "cc7a675b387c687a8fe5cfa96dbbef138111c3ead563ab1619d52c0c64c15518",
+      "bytes": 296088
+    }
+  ]
+}

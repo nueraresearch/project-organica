@@ -1,0 +1,42 @@
+name: reproducibility
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-room:
+    name: clean-room rebuild and hash check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Install pinned toolchain
+        run: python -m benchmarks.paper_toolchain --install
+
+      - name: Clean-room rebuild and hash check
+        run: python -m benchmarks.reproducibility_check
+
+      - name: Zenodo offline consistency
+        run: python -m benchmarks.zenodo_resolve --offline
+
+      - name: Zenodo payload validation
+        run: python -m benchmarks.zenodo_sandbox_dryrun --validate-only
