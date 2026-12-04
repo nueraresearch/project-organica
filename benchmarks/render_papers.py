@@ -241,28 +241,6 @@ def _breakable_span(inner: str, narrow: bool) -> str:
     return "\\allowbreak{}".join(pieces)
 
 
-#: A figure path as Pandoc writes it: absolute, because it resolved the link
-#: against the repository.  pdfTeX copies the path it was handed into the PDF,
-#: so the same source built in another directory produced a different file.
-INCLUDEGRAPHICS_RE = re.compile(
-    r"(\\includegraphics(?:\[[^\]]*\])?\{)" + re.escape(str(REPO)) + r"/")
-
-
-def make_figure_paths_relative(tex_path: Path) -> int:
-    """Make figure paths relative, so the PDF does not name the build tree.
-
-    The repository root is dropped from every ``\\includegraphics`` argument
-    and ``TEXINPUTS`` is pointed at it instead (see ``render``), so pdfTeX still
-    finds each file while the path that reaches the PDF is the same string in
-    every checkout.  Returns the number of paths rewritten.
-    """
-    text = tex_path.read_text(encoding="utf-8")
-    rewritten, count = INCLUDEGRAPHICS_RE.subn(r"\1", text)
-    if count:
-        tex_path.write_text(rewritten, encoding="utf-8")
-    return count
-
-
 def make_code_spans_breakable(tex_path: Path) -> int:
     """Let long texttt spans wrap instead of overrunning the margin.
 
@@ -796,11 +774,11 @@ def render(rel: str, pandoc: str, pdflatex: str) -> Path:
     keep_code_blocks_whole(build_tex)
     fit_wide_tables(build_tex)
     pin_figures(build_tex)
-    make_figure_paths_relative(build_tex)
-    # The figures are addressed relative to the repository now, so pdfTeX has
-    # to be told where the repository is; a trailing colon keeps TeX's own
-    # search path behind it.
-    os.environ["TEXINPUTS"] = "%s//:%s" % (REPO, os.environ.get("TEXINPUTS", ""))
+    # Figure links reach the PDF as absolute paths (Pandoc resolves them
+    # against this tree), but \pdfsuppressptexinfo=15 in the template keeps
+    # them out of the output, which is what makes the build reproducible
+    # across directories.  Verified by building the same tree in two paths
+    # and comparing SHA-256.
 
     for _ in range(2):
         run([pdflatex, "-interaction=nonstopmode", "-halt-on-error",
