@@ -35,6 +35,7 @@ def _workspace(tmp_path, monkeypatch):
     records = {
         "paper-01": ["01.pdf", "01.md"],
         "paper-02": ["02.pdf"],
+        "paper-07": ["07.pdf"],
         "software": ["software.tar.gz"],
         "reproduction": ["REPRODUCE.md", "ENVIRONMENT.json"],
     }
@@ -51,7 +52,7 @@ def _workspace(tmp_path, monkeypatch):
     metadata = tmp_path / "zenodo"
     metadata.mkdir()
     for name in ("paper-01-preprint.json", "paper-02-preprint.json",
-                 "software-v0.12.0.json"):
+                 "paper-07-preprint.json", "software-v0.12.0.json"):
         (metadata / name).write_text(json.dumps({"metadata": FIELDS}),
                                      encoding="utf-8")
 
@@ -66,7 +67,8 @@ def test_every_record_lands_in_its_own_numbered_directory(tmp_path, monkeypatch)
     payload = zenodo_upload.build()
 
     assert [payload["records"][record]["directory"] for record in zenodo_upload.ORDER] == [
-        "01-software", "02-paper-01", "03-paper-02", "04-reproduction"]
+        "01-software", "02-paper-01", "03-paper-02", "04-paper-07",
+        "05-reproduction"]
     for record, info in payload["records"].items():
         for entry in info["files"]:
             path = out / entry["path"]
@@ -74,7 +76,7 @@ def test_every_record_lands_in_its_own_numbered_directory(tmp_path, monkeypatch)
             assert zenodo_upload.sha256(path) == entry["sha256"]
     assert (out / "metadata" / "paper-01-preprint.json").is_file()
     assert (out / "README.md").is_file()
-    assert len(payload["files"]) == 6
+    assert len(payload["files"]) == 7
 
 
 def test_the_checklist_puts_the_software_record_before_the_papers(tmp_path, monkeypatch):
@@ -85,7 +87,8 @@ def test_the_checklist_puts_the_software_record_before_the_papers(tmp_path, monk
     software = checklist.index("Step 1 — the software record")
     first = checklist.index("Step 2 — Paper 01")
     second = checklist.index("Step 3 — Paper 02")
-    assert software < first < second, (
+    third = checklist.index("Step 4 — Paper 07")
+    assert software < first < second < third, (
         "a release mints the software record in one action; its paper links can "
         "be added afterwards, and a record's files cannot be changed later")
     assert "isDocumentedBy" in checklist

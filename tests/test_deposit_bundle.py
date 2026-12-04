@@ -108,15 +108,16 @@ def manifest():
         "software": deposit_bundle.build_software(deposit_bundle.SOFTWARE_REF),
         "paper-01": deposit_bundle.build_paper("paper-01"),
         "paper-02": deposit_bundle.build_paper("paper-02"),
+        "paper-07": deposit_bundle.build_paper("paper-07"),
         deposit_bundle.REPRODUCTION: deposit_bundle.build_reproduction(),
     }
     return deposit_bundle.write_manifests(deposit_bundle.SOFTWARE_REF, bundles)
 
 
-def test_the_manifest_names_the_four_bundles(manifest):
-    assert set(manifest["records"]) == {"software", "paper-01", "paper-02",
+def test_the_manifest_names_every_bundle(manifest):
+    assert set(manifest["records"]) == {"software", *deposit_bundle.PAPERS,
                                        deposit_bundle.REPRODUCTION}
-    for key in ("software", "paper-01", "paper-02"):
+    for key in ("software", *deposit_bundle.PAPERS):
         assert manifest["records"][key]["metadata_file"] in (
             deposit_bundle.RECORDS.values()), (
             "%s names a metadata file that is not in the package" % key)
@@ -162,9 +163,9 @@ def test_every_cited_artifact_is_in_the_software_record(manifest):
     assert manifest["cited_artifact_check"], "nothing was checked"
 
 
-def test_the_cited_artifact_check_covers_both_papers(manifest):
+def test_the_cited_artifact_check_covers_every_paper(manifest):
     papers = {c["paper"] for c in manifest["cited_artifact_check"]}
-    assert papers == {"paper-01", "paper-02"}
+    assert papers == set(deposit_bundle.PAPERS)
     assert len(manifest["cited_artifact_check"]) >= 10
 
 
@@ -241,6 +242,13 @@ def test_the_archived_tree_carries_the_evidence_the_tag_lacked(manifest):
         assert cited, "%s is not registered as present by the check" % artifact
 
 
+#: The manuscripts that cite figures.  Paper 07 has no figures -- its results are
+#: three tables -- so the figure rule is stated as "every cited figure is
+#: carried" for every manuscript, and "cites at least one" only where the
+#: manuscript really does.
+FIGURE_PAPERS = ("paper-01", "paper-02")
+
+
 def test_the_paper_bundles_carry_their_manuscript_and_figures(manifest):
     for key, rel in deposit_bundle.PAPERS.items():
         directory = deposit_bundle.OUT / key
@@ -252,7 +260,8 @@ def test_the_paper_bundles_carry_their_manuscript_and_figures(manifest):
         markdown = (REPO / rel).read_text(encoding="utf-8")
         figures = [n for n in deposit_bundle.cited_artifacts(markdown)
                    if n.endswith(".svg")]
-        assert figures, "%s cites no figures" % key
+        if key in FIGURE_PAPERS:
+            assert figures, "%s cites no figures" % key
         for name in figures:
             produced = directory / (Path(name).stem + ".pdf")
             assert produced.exists(), (
@@ -261,7 +270,7 @@ def test_the_paper_bundles_carry_their_manuscript_and_figures(manifest):
 
 def test_the_papers_carry_the_cc_by_licence(manifest):
     """CC-BY-4.0 was the decided licence for the manuscripts."""
-    for key in ("paper-01", "paper-02"):
+    for key in deposit_bundle.PAPERS:
         assert manifest["records"][key]["license"] == "CC-BY-4.0", (
             "%s carries a licence other than the decided CC-BY-4.0" % key)
     assert manifest["records"]["software"]["license"] == "Apache-2.0"
@@ -325,14 +334,16 @@ def test_a_manuscript_without_its_license_line_is_detected():
     assert not deposit_bundle.LICENSE_LINE_RE.search(stripped), (
         "the seeded fault is invisible: the line survived the strip")
 
-    # The tree is otherwise complete: the licence file and paper 02 are both
-    # there and intact, so the only fault is the stripped line.
-    other = deposit_bundle.PAPERS["paper-02"]
-    other_text = (REPO / other).read_text(encoding="utf-8")
+    # The tree is otherwise complete: the licence file and every other
+    # manuscript are there and intact, so the only fault is the stripped line.
+    others = {key: rel for key, rel in deposit_bundle.PAPERS.items()
+              if key != "paper-01"}
+    other_text = {rel: (REPO / rel).read_text(encoding="utf-8")
+                  for rel in others.values()}
     licence = _license_text()
-    tree = {deposit_bundle.LICENSE_FILE, targeted, other}
-    seeded = {deposit_bundle.LICENSE_FILE: licence,
-              targeted: stripped, other: other_text}
+    tree = {deposit_bundle.LICENSE_FILE, targeted, *others.values()}
+    seeded = {deposit_bundle.LICENSE_FILE: licence, targeted: stripped,
+              **other_text}
     gaps = deposit_bundle.license_gaps(tree, seeded.__getitem__)
     assert [gap["path"] for gap in gaps] == [targeted], gaps
     assert gaps[0]["reason"] == "no '**License:** CC-BY-4.0' line"
@@ -341,7 +352,7 @@ def test_a_manuscript_without_its_license_line_is_detected():
     # reading the line and not the file's mere presence.
     assert deposit_bundle.license_gaps(
         tree, {deposit_bundle.LICENSE_FILE: licence,
-               targeted: text, other: other_text}.__getitem__) == []
+              targeted: text, **other_text}.__getitem__) == []
 
 
 def test_the_licence_check_covers_every_paper():
@@ -419,7 +430,7 @@ def test_the_render_prerequisite_names_the_files_it_skips_on(tmp_path):
     """
     assert missing_rendered_papers(tmp_path) == list(RENDERED_PAPERS), (
         "an empty tree must report every rendered manuscript as missing")
-    assert len(RENDERED_PAPERS) == len(deposit_bundle.PAPERS) == 2, (
+    assert len(RENDERED_PAPERS) == len(deposit_bundle.PAPERS) == 3, (
         "the prerequisite must cover exactly the manuscripts the deposit carries")
     for rel in RENDERED_PAPERS:
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)

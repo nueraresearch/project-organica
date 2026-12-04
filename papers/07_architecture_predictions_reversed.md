@@ -1,7 +1,7 @@
 # Paper 7: When the Architecture's Own Theory Fails — Three of Five Preregistered Developmental Predictions Reversed in Organica 1
 
 **Author:** Jeremy Beebe (Nuera RDL) — https://orcid.org/0009-0009-2394-9714 — jeremy@nueraresearch.com
-**Draft status:** First draft, 2026-11-06. Numbers in the three results tables are checked mechanically against `docs/verdicts.json` and `docs/phase_k_results.json` by `tests/test_reversals_paper_numbers.py`. No external citation is made in this draft; see §9. Not submitted or published.
+**Draft status:** First draft, 2026-11-06; external citations added 2026-12-04. Numbers in the three results tables are checked mechanically against `docs/verdicts.json` and `docs/phase_k_results.json` by `tests/test_reversals_paper_numbers.py`. Six external sources are cited, each read against a primary record on 2026-12-04; §9 states how far each one was read. Not submitted for peer review.
 **License:** CC-BY-4.0. Copyright 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See `papers/LICENSE`.
 **Scope:** Organica 1; the five preregistered architecture predictions of Ablation Study 2, and the matched mechanism ablations of Phase K.
 **Repository:** [`nueraresearch/project-organica`](https://github.com/nueraresearch/project-organica), branch `master`.
@@ -18,15 +18,17 @@ We offer two readings and the experiments that separate them. Either the mechani
 
 ## 1. Introduction
 
-The project's own account of development was explicit and falsifiable. Contradiction between competing expectations was said to be the fuel of development; question generation was said to be a prerequisite for curiosity; expected-information-gain (EIG) attention was said to allocate inquiry to where it buys the most. These were not slogans: they were implemented as layers, and Ablation Study 2 turned each into a directional prediction, committed before the campaign ran.
+The project's own account of development was explicit and falsifiable. Contradiction between competing expectations was said to be the fuel of development; question generation was said to be a prerequisite for curiosity; expected-information-gain (EIG) attention was said to allocate inquiry to where it buys the most. These were not slogans: they were implemented as layers, and Ablation Study 2 turned each into a directional prediction, committed before the campaign ran (Nosek et al., 2018).
 
-The predictions were tested by disabling each mechanism in its own colony, running all six colonies on the same engine, the same stimulus and the same seed, and asking whether the development measure moved — **and in which direction**. The direction check is the whole design. A two-sided "did it move?" test cannot distinguish "the mechanism is necessary", "the mechanism is irrelevant", and "the mechanism is actively harmful", and those three have completely different consequences for the architecture. The campaign's verdict code is direction-aware for that reason, and the difference between the two tests is the difference between five confirmations and the result reported here.
+A layer can be present, running and still not be doing the work its designers believe it does, because intrinsic motivation is a family of mechanisms rather than one quantity: knowledge-based, competence-based and morphological accounts reward different things and predict different behavior (Oudeyer & Kaplan, 2007). That is why the campaign asks which direction each disabled mechanism moves the measure, instead of asking whether it is implemented.
+
+The predictions were tested by disabling each mechanism in its own colony, running all six colonies on the same engine, the same stimulus and the same seed, and asking whether the development measure moved — **and in which direction**. Disabling a component to measure its contribution is the ablation method (Meyes et al., 2019); what this campaign adds is a direction committed for each mechanism before the run. The direction check is the whole design. A two-sided "did it move?" test cannot distinguish "the mechanism is necessary", "the mechanism is irrelevant", and "the mechanism is actively harmful", and those three have completely different consequences for the architecture. The campaign's verdict code is direction-aware for that reason, and the difference between the two tests is the difference between five confirmations and the result reported here.
 
 This paper is deliberately narrow. It reports the five predictions, the three reversals, the one independent cross-check, and what each reading would require to be wrong. It does not re-analyse Phase L, does not report Gate 13, and does not survey the negative task map; those are separate records. It also does not claim that contradiction, questions or EIG are useless in general — only that in this engine, on this stimulus, at this scale, removing them did not reduce development.
 
 ## 2. The theory under test
 
-Organica 1 forms candidate structures from a tagged event stream through repeated consolidation cycles. Six architectural laws govern the process, and the motivational layers are two of them: contradiction between competing expectations, and EIG-ranked attention. The project's design laws and architecture reference state the intended roles.
+Organica 1 forms candidate structures from a tagged event stream through repeated consolidation cycles. Six architectural laws govern the process, and the motivational layers are two of them: contradiction between competing expectations, and EIG-ranked attention. EIG is the information utility of Bayesian experimental design, in which a design is ranked by the expected utility of its outcome (Chaloner & Verdinelli, 1995); whether the engine's `uncertainty × (1 + novelty)` ranking implements it is exactly the question §5 raises. The project's design laws and architecture reference state the intended roles.
 
 The five preregistered predictions were:
 
@@ -62,7 +64,7 @@ Each prediction is scored on its **effect metric** — the metric the preregistr
 
 ### 3.5 The independent arm
 
-Phase K supplies the cross-check: ten seeds per family, a paired percentile bootstrap, a 98.33% decision interval (Bonferroni across three families), and baselines swept over a declared grid of 24 configurations per seed per family with the **best** configuration used. Each family was built around one of the mechanisms above — question generation for K1, falsification for K2, dreams for K3 — so the matched ablations ask whether removing the mechanism changes the score. A control (K0) reran a task where Organica's loss is already known and reproduced it (0.412605 against 0.504039), so the pipeline can report a loss.
+Phase K supplies the cross-check: ten seeds per family, a paired percentile bootstrap, a 98.33% decision interval (Bonferroni across three families; Bland & Altman, 1995), and baselines swept over a declared grid of 24 configurations per seed per family with the **best** configuration used. Each family was built around one of the mechanisms above — question generation for K1, falsification for K2, dreams for K3 — so the matched ablations ask whether removing the mechanism changes the score. A control (K0) reran a task where Organica's loss is already known and reproduced it (0.412605 against 0.504039), so the pipeline can report a loss.
 
 ## 4. Results
 
@@ -154,7 +156,7 @@ Any one of these would move the finding from "the motivational layer is not load
 
 For this project, the immediate implication is that the next block should not be another admission variant or another task family. The reversals are a claim about the architecture's own theory, and they are the only results in the corpus that bear on *which internal mechanism, if any, produces development* — the question Phase K left open. Two of the five predictions held, so the motivational layer is not uniformly inert; the campaign locates where it is and is not.
 
-For developmental architectures generally, the transferable lesson is methodological. A system that arrives with a theory of its own development should preregister that theory as directional predictions and disable each mechanism in its own colony. The design is cheap, the verdict rule is a few lines, and without it the same data would have been reported as five confirmations. **The direction check is what turns a sensitivity table into a result.**
+For developmental architectures generally, the transferable lesson is methodological. A system that arrives with a theory of its own development should preregister that theory as directional predictions and disable each mechanism in its own colony. Reporting a negative or reversed direction is not a neutral act either: the measured direction of the literature runs the other way, with the share of papers that declared a tested hypothesis and reported positive support growing by over 22% across 4,600 papers between 1990 and 2007 (Fanelli, 2012). The design is cheap, the verdict rule is a few lines, and without it the same data would have been reported as five confirmations. **The direction check is what turns a sensitivity table into a result.**
 
 ## 9. Data, provenance, and citations
 
@@ -167,4 +169,13 @@ Every number in §4's three tables is checked against the artifacts by `tests/te
 - `docs/phase_k_results.json`, `docs/PHASE-K-PREREGISTRATION.md`, `docs/phase_k_results.md` — the independent arm, its control, and the matched ablations.
 - `docs/EMERGENCE-CRITERIA.md` — the project's definition of emergence and the levels the record can evidence.
 
-**Citations.** This draft makes no external citation. Its claims are about one engine, one stimulus and one committed record, and a literature positioning would have to be written from sources actually read rather than inferred; stating that limit is preferable to a reference list assembled from memory. The companion manuscripts (Papers 01 and 02) carry external references that were each read against a primary record, and the same standard applies here before submission.
+**Citations.** Six external sources are cited, and each was read against a primary record on 2026-12-04 rather than recalled. Four were read in full: Nosek et al. (2018) from the PMC deposit, Oudeyer and Kaplan (2007) from the publisher's HTML, Meyes et al. (2019) from the arXiv v2 HTML, and Bland and Altman (1995) from the BMJ page. Two were reachable only as their authors' abstracts and are cited only for what those abstracts state: Chaloner and Verdinelli (1995) for the decision-theoretic framing of design criteria, and Fanelli (2012) for the measured growth in positive supports. No source is cited for a claim wider than the part of it that was read, and the verdict rule in §3.4 is this project's own and carries no external citation by design.
+
+## References
+
+- Bland, J. M., & Altman, D. G. (1995). Multiple significance tests: the Bonferroni method. *BMJ*, 310(6973), 170. https://doi.org/10.1136/bmj.310.6973.170
+- Chaloner, K., & Verdinelli, I. (1995). Bayesian experimental design: A review. *Statistical Science*, 10(3), 273–304. https://doi.org/10.1214/ss/1177009939
+- Fanelli, D. (2012). Negative results are disappearing from most disciplines and countries. *Scientometrics*, 90, 891–904. https://doi.org/10.1007/s11192-011-0494-7
+- Meyes, R., Lu, M., Waubert de Puiseau, C., & Meisen, T. (2019). Ablation studies in artificial neural networks. *arXiv preprint* arXiv:1901.08644. https://arxiv.org/abs/1901.08644
+- Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. *Proceedings of the National Academy of Sciences*, 115(11), 2600–2606. https://doi.org/10.1073/pnas.1708274114
+- Oudeyer, P.-Y., & Kaplan, F. (2007). What is intrinsic motivation? A typology of computational approaches. *Frontiers in Neurorobotics*, 1, 6. https://doi.org/10.3389/neuro.12.006.2007

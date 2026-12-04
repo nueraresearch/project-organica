@@ -1,15 +1,15 @@
 """One command from a fresh workspace to a verified deposit bundle.
 
-    python -m benchmarks.paper_build          # toolchain, both PDFs, four bundles
+    python -m benchmarks.paper_build          # toolchain, PDFs, five bundles
     python -m benchmarks.paper_build --check  # exit 1 if anything is missing
 
 The order is fixed by what each step consumes:
 
 1. **the toolchain** (``paper_toolchain.ensure``) -- nothing can be rendered
    before pandoc and pdfLaTeX exist, and on a restored workspace neither does;
-2. **both manuscripts** (``render_papers.render``) -- the paper bundles copy the
-   PDFs, so the PDFs must exist first;
-3. **the four records** (``deposit_bundle``) -- the manifest checksums files,
+2. **every manuscript in ``render_papers.PAPERS``** (``render_papers.render``) --
+   the paper bundles copy the PDFs, so the PDFs must exist first;
+3. **the five bundles** (``deposit_bundle``) -- the manifest checksums files,
    so the files must already be on disk when it runs.
 
 Nothing here writes into the tracked tree: the PDFs go to ``papers/build/`` and
@@ -57,6 +57,7 @@ def build(root: Path | None = None, fetcher=None) -> dict:
         "software": deposit_bundle.build_software(ref),
         "paper-01": deposit_bundle.build_paper("paper-01"),
         "paper-02": deposit_bundle.build_paper("paper-02"),
+        "paper-07": deposit_bundle.build_paper("paper-07"),
         deposit_bundle.REPRODUCTION: deposit_bundle.build_reproduction(),
     }
     manifest = deposit_bundle.write_manifests(ref, bundles)

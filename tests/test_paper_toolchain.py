@@ -131,7 +131,8 @@ def test_the_one_command_runs_its_steps_in_the_only_working_order(
         lambda: (calls.append("reproduction"), [])[1])
     manifest = {
         "records": {name: {"files": []} for name in
-                    ("software", "paper-01", "paper-02", "reproduction")},
+                    ("software", "paper-01", "paper-02", "paper-07",
+                     "reproduction")},
         "cited_artifact_missing": [],
     }
     monkeypatch.setattr(
@@ -144,8 +145,9 @@ def test_the_one_command_runs_its_steps_in_the_only_working_order(
 
     assert calls[0] == "ensure"
     assert calls[1] == "activate"
-    assert calls[2:4] == ["render:01_developmental_structure_formation.md",
-                          "render:02_persistent_structural_provenance.md"]
+    assert calls[2:5] == ["render:01_developmental_structure_formation.md",
+                          "render:02_persistent_structural_provenance.md",
+                          "render:07_architecture_predictions_reversed.md"]
     assert calls[-1] == "manifest"
     assert "software" in calls and "reproduction" in calls
     assert built is manifest

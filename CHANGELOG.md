@@ -9,6 +9,29 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Added
 
+- **Paper 07 is packaged and cited, and the deposit carries it as a third paper
+  record.** §9's "no external citations yet" paragraph is replaced by six sources
+  (four read in full, two in abstract only) and a References section, and
+  `benchmarks/render_papers.py`, `benchmarks/deposit_bundle.py`,
+  `benchmarks/paper_build.py` and `benchmarks/zenodo_upload.py` register the paper
+  and its `zenodo/paper-07-preprint.json` record. The package renders to a
+  **9-page PDF** with **0** overfull and **0** underfull boxes, and
+  `deposit_bundle --check` reports **49** cited artifacts, **0** missing. **It is not
+  at the software record's pin:** `766be96` carries a `papers/07_...` file but not
+  the cited edition or the metadata record, so a commit and a pin move are needed
+  before the upload; both are the owner's act and neither was made.
+- **A wide table's columns are divided by their content, not equally.** Pandoc
+  splits the measure evenly, so Paper 07's nine-column results table gave
+  "Prediction" the width of `1.467` and wrapped a sentence to seven lines beside
+  wide numbers. `render_papers.py` now re-divides the columns of a table **the
+  build's own log reports overfull** -- each column first holds its longest
+  unbreakable word, and the measure left over goes to the column with the most
+  text -- then fails the build if an overfull box survives. Nothing in the
+  manuscript is rewritten: an earlier version of this pass inserted discretionary
+  hyphens into the labels (`SUP-POR-TED`) and was removed, because the widths were
+  the defect and not the words. Papers 01 and 02 are byte-identical to their
+  deposited PDFs (`d653aab0…`, `4ac4cfce…`); Paper 07 renders **0 overfull and 0
+  underfull** boxes where the equal division left nine.
 - **The papers carry their own licence grant.** `papers/LICENSE` states CC-BY-4.0 for
   `papers/`, and a scope note at the top of the root `LICENSE` splits the tree: Apache-2.0
   for the engine and tooling, CC-BY-4.0 for `papers/`, `docs/` and `research-journal/`. All

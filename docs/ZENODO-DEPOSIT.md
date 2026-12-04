@@ -47,6 +47,7 @@ arXiv route can still be taken later without redoing the metadata.
 | The developmental-structure engine and its preregistered evidence record | software | **v0.16.0** — **tagged** if the release is cut first (the normal path), **untagged** if the record is created by hand first; whichever runs, the version is 0.16.0 | root `.zenodo.json` (release) / `zenodo/software-v0.16.0.json` (manual fallback) |
 | Paper 01 — Developmental structure formation | publication (preprint) | 1.0.0 | `zenodo/paper-01-preprint.json` |
 | Paper 02 — Persistent structural provenance | publication (preprint) | 1.0.0 | `zenodo/paper-02-preprint.json` |
+| Paper 07 — When the Architecture's Own Theory Fails | publication (preprint) | 1.0.0 | `zenodo/paper-07-preprint.json` |
 
 **The software record carries v0.16.0, on whichever of two paths runs first.** If the GitHub
 release is cut before the record exists, the tag names the version and Zenodo's integration
@@ -71,6 +72,18 @@ commit rather than a tag, the bundle is verified at it, and a tag cut there woul
 freeze a tree whose changelog heading still reads *(unreleased)*. The reasoning and
 the two alternatives are `docs/RELEASE-RUNBOOK.md` §3.
 The check now reports **0** missing.
+
+**Paper 07 was added on 2026-12-04, and its source is not yet at the pin.** The
+pinned tree (`766be96`) carries a `papers/07_...` file, but not the edition that
+now cites its six sources, and it carries no `zenodo/paper-07-preprint.json`; a
+software record created at that pin would therefore describe a paper the archive
+cannot reproduce.  The deposit is built from the working tree and reports the
+missing artifacts as **0** against the pin, so the cited-artifact check is over the
+files that exist there — it does not claim that the pinned tree holds 07's current
+source.  **A commit of the manuscript and its metadata record, and a pin move,
+are the owner's act and have not been made.**  The three paper records keep their
+order — 01, 02, then 07 — because 07 is the newest; a movement of the pin does
+not reorder them.
 
 **The engine is not frozen in this tree, and the record now says so.** The `v0.9.0` tag
 remains the archival reference for the frozen Organica 1 engine and does not move, but the
@@ -100,7 +113,7 @@ creator, license and community as the software record.
 | Creators | Beebe, Jeremy Blain Thompson — Nuera RDL — ORCID `0009-0009-2394-9714` |
 | Communities | Machine Learning — `a08bc0ac-2893-4afd-870a-a77bd348c84c` |
 | Keywords | record-specific; see each metadata file |
-| Related identifiers | the repository URL. The software record is identified by the archived commit SHA (`software_commit` in the deposit manifest), because 0.16.0 carries no tag and no release object exists for `v0.10.0` or `v0.12.0` — see *The route* below. The two paper DOIs are added to the software record as `isDocumentedBy` once they exist. |
+| Related identifiers | the repository URL. The software record is identified by the archived commit SHA (`software_commit` in the deposit manifest), because 0.16.0 carries no tag and no release object exists for `v0.10.0` or `v0.12.0` — see *The route* below. The paper DOIs are added to the software record as `isDocumentedBy` once they exist. Paper 07's record is a **third** paper record beside Papers 01 and 02, ordered last because it is the newest. |
 | Notes | see each metadata file — the notes carry the freeze statement and the deposit's file list |
 | Version | the release tag (software) or `1.0.0` (papers) — entered in the form, not in the JSON |
 
@@ -109,7 +122,7 @@ creator, license and community as the software record.
 The engine is **Apache-2.0**: `LICENSE` in the repository is Apache-2.0 and
 `CITATION.cff` already declares it.
 
-The two papers carry **CC-BY-4.0**, which is Zenodo's default for a textual
+The three papers carry **CC-BY-4.0**, which is Zenodo's default for a textual
 work and the usual choice for a preprint. **Decided on 2026-10-31** under the
 owner's delegation: the papers are textual works, not software, and CC-BY is
 the licence a reader expects of a preprint — reuse permitted, attribution
@@ -344,10 +357,11 @@ identifier was read from Zenodo's API.
 - `zenodo/software-v0.16.0.json` — the software record's **manual-fallback** metadata, used only if the record is created through Zenodo's form. The normal path mints it from the GitHub release, which applies root `.zenodo.json`; see `docs/RELEASE-RUNBOOK.md`.
 - `zenodo/paper-01-preprint.json` — Paper 01's record metadata.
 - `zenodo/paper-02-preprint.json` — Paper 02's record metadata.
+- `zenodo/paper-07-preprint.json` — Paper 07's record metadata (PDF and Markdown only; it has no figures).
 - `benchmarks/zenodo_metadata.py` — validates every metadata file against
   Zenodo's published schema, fetching the schema from Zenodo's repository and
   caching it under `.scratch/`.
-- `benchmarks/deposit_bundle.py` — builds the three bundles, their checksums
+- `benchmarks/deposit_bundle.py` — builds the five bundles, their checksums
   and their manifests, and checks the deposit's file list against the
   artifacts the manuscripts cite.
 - `docs/PDF-PIPELINE.md` — how the PDFs are built.

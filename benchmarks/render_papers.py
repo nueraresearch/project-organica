@@ -9,7 +9,7 @@ the manuscript's figure references at the PDFs.  The manuscript source is not
 modified: the rewrite happens on a build copy, so the committed Markdown keeps
 pointing at the committed SVG.
 
-    python benchmarks/render_papers.py            # both papers
+    python benchmarks/render_papers.py            # every manuscript in PAPERS
     python benchmarks/render_papers.py --paper 01 # one of them
 
 Output lands in ``papers/build/``.  The build directory is disposable; the
@@ -60,6 +60,7 @@ LATEX_CANDIDATES = [
 PAPERS = [
     "papers/01_developmental_structure_formation.md",
     "papers/02_persistent_structural_provenance.md",
+    "papers/07_architecture_predictions_reversed.md",
 ]
 
 #: The deposited PDFs' own document properties.  Without these the file opens
@@ -83,6 +84,17 @@ PDF_INFO = {
                    "can recover, and the boundaries of that claim",
         "keywords": "developmental machine intelligence; audit trace; "
                     "provenance; reconstruction; preregistration",
+    },
+    "07_architecture_predictions_reversed": {
+        "title": "When the Architecture's Own Theory Fails — Three of Five "
+                 "Preregistered Developmental Predictions Reversed in "
+                 "Organica 1",
+        "subject": "Organica 1: the five preregistered architecture "
+                   "predictions of Ablation Study 2, the three that reversed, "
+                   "and what each reading of them would require",
+        "keywords": "developmental machine intelligence; ablation study; "
+                    "preregistration; directional predictions; reversed "
+                    "results; negative results",
     },
 }
 
@@ -314,6 +326,74 @@ HEADING_BEFORE_TABLE_RE = re.compile(
 #: rows these audit tables carry, with room over.
 WIDE_TABLE_RESERVE = "110pt"
 
+#: A p-column can break a word only at a hyphen or an explicit opportunity,
+#: and an underscore escapes to ``\_``, which is none.  Paper 07's colony and
+#: ablation names are single underscore-joined tokens -- ``organica\_NO\_
+#: FALSIFICATION`` is 137 pt at 11 pt against a 91 pt column -- so the table
+#: ran 52 pt into the margin and no font size fixed it.  Allowing the break
+#: after each underscore gives the column somewhere to break, and costs nothing
+#: where the line already fits: a zero-penalty break is taken only when the
+#: line would otherwise overflow, so a table that fits typesets unchanged.
+UNDERSCORE_BREAK = ("\\renewcommand{\\_}{\\textunderscore\\allowbreak}"
+                    "\\uchyph=1")
+
+#: The p-columns share the line width less one ``\tabcolsep`` at each side of
+#: every internal rule; the template sets that gutter to 4 pt.
+TABCOLSEP_PT = 4.0
+
+
+def _wide_table_pt(columns: int) -> float:
+    """The point size ``_wide_table_size`` picks, for measuring a table."""
+    return 8.0 if columns >= 9 else 9.0
+
+
+def widen_overflowing_tables(tex_path: Path, log_path: Path) -> list[int]:
+    r"""Re-divide the columns of every table the log reports overfull.
+
+    The overfull report is the only exact measurement of a table's width that
+    a build has, so it is what selects a table for this pass: a table that
+    already fits is never touched, which is what keeps Papers 01 and 02 byte
+    for byte identical to their deposited PDFs.  The single lever is the
+    column division -- equal widths become widths that first hold each
+    column's longest unbreakable word and then favour the column with the most
+    text.  Nothing in the manuscript is rewritten, so the PDF's text layer and
+    its source stay the same sentence.
+
+    Returns the column counts of the tables re-divided.
+    """
+    if not log_path.exists():
+        return []
+    reported = {int(match.group(1)) for match in OVERFULL_RE.finditer(
+        log_path.read_text(encoding="utf-8", errors="replace"))}
+    if not reported:
+        return []
+    text = tex_path.read_text(encoding="utf-8")
+    out: list[str] = []
+    widened: list[int] = []
+    last = 0
+    for match in LONGTABLE_RE.finditer(text):
+        start = text.count("\n", 0, match.start()) + 1
+        end = start + match.group(0).count("\n")
+        if not any(start <= line <= end for line in reported):
+            continue
+        spec = match.group("spec")
+        columns = spec.count("p{")
+        rows = _columns_of(match.group("body"))
+        if not rows or len(rows[0]) != columns:
+            continue
+        wider = _proportional_spec(rows, _wide_table_pt(columns))
+        if not wider:
+            continue
+        out.append(text[last:match.start("spec")])
+        out.append(wider)
+        last = match.end("spec")
+        widened.append(columns)
+    if not widened:
+        return []
+    out.append(text[last:])
+    tex_path.write_text("".join(out), encoding="utf-8")
+    return widened
+
 
 def _wide_table_size(columns: int) -> str:
     r"""One size down for seven or eight columns, two for nine or more.
@@ -363,15 +443,17 @@ def fit_wide_tables(tex_path: Path, min_columns: int = 7) -> list[int]:
 
     def replace(match: re.Match) -> str:
         columns = match.group("spec").count("p{")
-        if columns < min_columns:
-            return match.group(0)
         table = ("\\begin{longtable}[]{@{}%s@{}}%s\\end{longtable}"
                  % (match.group("spec"), match.group("body")))
+        if columns < min_columns:
+            return ("\\begin{samepage}\n\\begingroup\n%s\n%s\n"
+                    "\\endgroup\n\\end{samepage}"
+                    % (UNDERSCORE_BREAK, table))
         fitted.append(columns)
         return ("\\begin{samepage}\n\\begingroup%s\n"
-                "\\setlength{\\tabcolsep}{4pt}\n%s\n"
+                "\\setlength{\\tabcolsep}{4pt}\n%s\n%s\n"
                 "\\endgroup\n\\end{samepage}"
-                % (_wide_table_size(columns), table))
+                % (_wide_table_size(columns), UNDERSCORE_BREAK, table))
 
     out = LONGTABLE_RE.sub(replace, text)
     out = HEADING_BEFORE_TABLE_RE.sub(
@@ -380,6 +462,114 @@ def fit_wide_tables(tex_path: Path, min_columns: int = 7) -> list[int]:
     if out != text:
         tex_path.write_text(out, encoding="utf-8")
     return fitted
+
+
+#: An overfull box and the source line it was set from.  An ``alignment``
+#: report is a table-wide report, not a cell's, and is not matched: this pass
+#: repairs a word that cannot break, not a table that is too wide as a whole.
+OVERFULL_RE = re.compile(
+    r"Overfull \\hbox \([0-9.]+pt too wide\) in paragraph at lines (\d+)--")
+
+
+def _columns_of(body: str) -> list[list[str]]:
+    r"""Split a table body into rows of cells, or [] if it is irregular.
+
+    Longtable's own declarations -- ``\toprule``, ``\midrule``, ``\endhead``
+    and the like -- sit between the rows and are removed first, or they join
+    the first data row and make every table look irregular.
+    """
+    for token in ("\\toprule", "\\midrule", "\\bottomrule", "\\endhead",
+                  "\\endfirsthead", "\\endfoot", "\\endlastfoot",
+                  "\\noalign{}", "\\hline"):
+        body = body.replace(token, "")
+    rows = []
+    for line in body.split("\\\\"):
+        line = " ".join(line.split())
+        if not line:
+            continue
+        rows.append([cell.strip() for cell in line.split(" & ")])
+    if not rows or len({len(row) for row in rows}) != 1:
+        return []
+    return rows
+
+
+def _em(text: str) -> float:
+    total = 0.0
+    for char in text:
+        if char.isupper():
+            total += 0.72
+        elif char in " .,;:+-()[]%$":
+            total += 0.5 if char != " " else 0.25
+        else:
+            total += 0.5
+    return total
+
+
+def _cell_text(cell: str) -> str:
+    """A cell's words, with pandoc's header wrappers removed.
+
+    Pandoc sets each header cell inside ``\begin{minipage}[b]{\linewidth}
+    \raggedright``; its scaffolding is not text, and leaving ``minipage[b]``
+    in the measurement would reserve 5.5 em for every column and make the
+    table look too wide to divide at all.
+    """
+    text = re.sub(r"\\begin\{minipage\}(\s*\[[^\]]*\])?(\s*\{[^}]*\})?",
+                  " ", cell)
+    text = text.replace("\\end{minipage}", " ")
+    text = re.sub(r"\\[A-Za-z]+\*?(\[[^\]]*\])?", "", text)
+    text = text.replace("\\_", "_").replace("\\-", "")
+    return text.replace("{", "").replace("}", "")
+
+
+#: 6.5 in, the measure an article-class paper is set in at 11 pt.
+TEXT_MEASURE_PT = 6.5 * 72.27
+
+
+def _proportional_spec(rows: list[list[str]], size_pt: float) -> str:
+    """Give each column the width its own text needs.
+
+    Pandoc divides the measure equally, so a table spends as much on ``1.467``
+    as on a sentence and the sentence wraps to seven lines beside the numbers.
+    A column first gets the widest piece it must carry whole -- split at
+    underscores, which are set as break opportunities -- and the measure left
+    over goes to the columns whose text is longer than that.
+
+    Returns the spec, or ``""`` when even those minimums do not fit at this
+    size, so that a table needing a smaller font or fewer columns is left as
+    pandoc set it rather than quietly given a width arithmetic cannot honour.
+    """
+    columns = len(rows[0])
+    cells = [[_cell_text(cell) for cell in row] for row in rows]
+    min_em, text_em = [], []
+    for index in range(columns):
+        words = [word for cell in cells
+                 for word in cell[index].split() if word]
+        pieces = [piece for word in words for piece in word.split("_")]
+        # A word TeX can hyphenate needs no reserved width.  Only a run of
+        # lower-case letters is hyphenated here: a capitalised word is not
+        # (``\uchyph`` is 0), and an all-capitals run or a token carrying
+        # digits has no break inside it at all -- ``CONTRADICTIONS`` is 86 pt
+        # in a 45 pt column, which is the case this pass exists for.  The
+        # reserved width is taken 6 % generous because these are typographic
+        # estimates, not measurements.
+        whole = [_em(piece) for piece in pieces
+                 if not (piece.isalpha() and piece.islower())]
+        min_em.append(1.06 * max(whole + [1.0]))
+        text_em.append(max([_em(cell[index]) for cell in cells] + [1.0]))
+    measure = TEXT_MEASURE_PT - 2 * (columns - 1) * TABCOLSEP_PT
+    minimum = [em * size_pt / measure for em in min_em]
+    if sum(minimum) >= 1.0:
+        return ""  # the words alone exceed the measure: a smaller size is needed
+    weights = [max(0.0, text_em[i] - min_em[i]) for i in range(columns)]
+    weight_total = sum(weights) or 1.0
+    spare = 1.0 - sum(minimum)
+    fractions = [minimum[i] + spare * weights[i] / weight_total
+                 for i in range(columns)]
+    scale = sum(fractions)
+    return "".join(
+        ">{\\raggedright\\arraybackslash}p{(\\linewidth - %d\\tabcolsep)"
+        " * \\real{%.4f}}" % (2 * (columns - 1), fraction / scale)
+        for fraction in fractions)
 
 
 def read_pdf_info(pdf: Path, field: str) -> str | None:
@@ -593,6 +783,24 @@ def render(rel: str, pandoc: str, pdflatex: str) -> Path:
         run([pdflatex, "-interaction=nonstopmode", "-halt-on-error",
              str(build_tex)], BUILD, "pdflatex")
 
+    # An overfull box is a visible defect that the manuscript's source cannot
+    # show.  The build reads its own log, re-divides the columns of the table
+    # that overflowed, and sets the paper again; if the box survives, it
+    # refuses to ship the PDF rather than report a clean build it did not get.
+    log_path = BUILD / (stem + ".log")
+    for _ in range(2):
+        if not widen_overflowing_tables(build_tex, log_path):
+            break
+        run([pdflatex, "-interaction=nonstopmode", "-halt-on-error",
+             str(build_tex)], BUILD, "pdflatex")
+    if log_path.exists():
+        remaining = OVERFULL_RE.findall(log_path.read_text(encoding="utf-8"))
+        if remaining:
+            raise SystemExit(
+                "%s: %d overfull box(es); a table that cannot be set inside "
+                "the measure needs fewer columns or a smaller size, not a "
+                "flattering log" % (rel, len(remaining)))
+
     produced = BUILD / (stem + ".pdf")
     if not produced.exists():
         raise SystemExit("no PDF was produced for %s" % rel)
@@ -609,7 +817,7 @@ def render(rel: str, pandoc: str, pdflatex: str) -> Path:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper", default=None,
-                        help="'01' or '02' for one paper")
+                        help="'01', '02' or '07' for one paper")
     args = parser.parse_args(argv)
 
     pandoc = find_tool(PANDOC_CANDIDATES, "pandoc")

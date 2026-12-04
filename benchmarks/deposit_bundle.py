@@ -8,12 +8,13 @@ every artifact the manuscripts cite?* and *does it carry the papers' own
 grant?*  The second exists because the first was once answered yes by a tree
 that shipped both manuscripts without the CC-BY-4.0 file they point at.
 
-Four bundles:
+Five bundles:
 
   software       the source tree at the archived commit
   paper-01       Paper 01 as PDF and Markdown, plus its figures as vector PDF
   paper-02       Paper 02 as PDF and Markdown, plus its figures as vector PDF
-  reproduction   both rendered papers, the archived commit, the build
+  paper-07       Paper 07 as PDF and Markdown (it has no figures)
+  reproduction   the rendered papers, the archived commit, the build
                  environment, and the commands that rebuild them
 
 The reproduction bundle is the reviewer's entry point rather than a fourth
@@ -74,12 +75,14 @@ RECORDS = {
     "software": "zenodo/software-v%s.json" % SOFTWARE_VERSION,
     "paper-01": "zenodo/paper-01-preprint.json",
     "paper-02": "zenodo/paper-02-preprint.json",
+    "paper-07": "zenodo/paper-07-preprint.json",
 }
 
 #: Manuscript source -> the bundle it belongs to.
 PAPERS = {
     "paper-01": "papers/01_developmental_structure_formation.md",
     "paper-02": "papers/02_persistent_structural_provenance.md",
+    "paper-07": "papers/07_architecture_predictions_reversed.md",
 }
 
 #: The reproduction bundle is assembled here but is not a Zenodo record: it has
@@ -290,13 +293,13 @@ def reproduce_markdown(environment: dict) -> str:
     commit = environment["software_commit"]
     version = environment["software_version"]
     lines = [
-        "# Reproducing Papers 01 and 02",
+        "# Reproducing Papers 01, 02 and 07",
         "",
         "Written by `python benchmarks/deposit_bundle.py` on %s.  Every value"
         % environment["generated"],
         "below is substituted from the build; none of it is typed by hand.",
         "",
-        "This bundle is the reviewer's way in.  It names the exact state the two",
+        "This bundle is the reviewer's way in.  It names the exact state the",
         "manuscripts were built from, the environment they were built in, the",
         "commands that rebuild them, and the PDFs themselves, so a claim can be",
         "checked without running a campaign.",
@@ -375,7 +378,7 @@ def reproduce_markdown(environment: dict) -> str:
         "",
         "## What this bundle does not reproduce",
         "",
-        "The experiments.  Every number in both manuscripts comes from a record",
+        "The experiments.  Every number in each manuscript comes from a record",
         "that was committed when it was measured, and the engine that produced it",
         "is frozen at `v0.9.0`; re-running a campaign would test the engine again,",
         "not rebuild these papers.  The reproducibility offered here is that of",
@@ -391,7 +394,7 @@ def reproduce_markdown(environment: dict) -> str:
 
 
 def build_reproduction() -> list[Path]:
-    """Both rendered papers, with the commit, environment and commands."""
+    """Every rendered paper, with the commit, environment and commands."""
     bundle = OUT / REPRODUCTION
     bundle.mkdir(parents=True, exist_ok=True)
 
@@ -589,6 +592,7 @@ def main(argv: list[str] | None = None) -> int:
         "software": build_software(SOFTWARE_REF),
         "paper-01": build_paper("paper-01"),
         "paper-02": build_paper("paper-02"),
+        "paper-07": build_paper("paper-07"),
         REPRODUCTION: build_reproduction(),
     }
     manifest = write_manifests(SOFTWARE_REF, bundles)
