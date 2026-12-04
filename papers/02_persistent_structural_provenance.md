@@ -1,7 +1,7 @@
 # Paper 2: Reconstructing Evidence and Selection from Organica's Surviving State
 
 **Author:** Jeremy Beebe (Nuera RDL) — https://orcid.org/0009-0009-2394-9714 — jeremy@nueraresearch.com
-**Draft status:** Evidence-alignment revision, 2026-10-27; A5/A6 closed and the audit layer frozen at `audit-trace-v1` on 2026-10-28. Academic-grade revision, 2026-10-29. **New version 2026-12-04 (preprint v2):** engine versions reconciled (0.16.0 regeneration is the primary result; 0.15.0 readings are historical comparisons; v0.9.0 is the freeze-test reference, not the measurement build); candidate-death claim narrowed to retained and rank-rejected candidates only (zero candidates died in all three probes). Version table added at §3.1a. Not submitted for peer review.
+**Draft status:** Evidence-alignment revision, 2026-10-27; A5/A6 closed and the audit layer frozen at `audit-trace-v1` on 2026-10-28. Academic-grade revision, 2026-10-29. **New version 2026-12-04 (preprint v1.0.1):** engine versions reconciled (0.16.0 regeneration is the primary result; 0.15.0 readings are historical comparisons; v0.9.0 is the freeze-test reference, not the measurement build); candidate-death claim narrowed to retained and rank-rejected candidates only (zero candidates died in all three probes). Version table added at §3.1a. Not submitted for peer review.
 **License:** CC-BY-4.0. Copyright 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See `papers/LICENSE`.
 **Scope:** Reconstruction fidelity for tested probes and surviving current structures.
 **Repository:** [`nueraresearch/project-organica`](https://github.com/nueraresearch/project-organica), branch `master`; instrumentation frozen at tag `audit-trace-v1`.
