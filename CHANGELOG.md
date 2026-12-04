@@ -5,7 +5,7 @@ All notable changes to Project Organica are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
-## [0.16.0] — (unreleased)
+## [0.16.0] — 2026-12-04
 
 ### Added
 
