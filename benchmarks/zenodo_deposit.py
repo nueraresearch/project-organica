@@ -45,6 +45,7 @@ REPO = Path(__file__).resolve().parent.parent
 ZENODO_DIR = REPO / "zenodo"
 UPLOAD_DIR = REPO / "zenodo-upload"
 REPRO_DIR = UPLOAD_DIR / "05-reproduction"
+LATEST_DEPOSITIONS_FILE = REPO / ".scratch" / "zenodo_latest_depositions.json"
 
 # Map paper ID -> (bundle directory, metadata file, display name)
 PAPERS: dict[str, dict] = {
@@ -154,6 +155,36 @@ def delete_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
     return _request("DELETE", url)
 
 
+def new_version_deposition(base: str, token: str, prev_dep_id: int) -> tuple[int, dict]:
+    """Create a new version of an existing published deposition.
+
+    Uses Zenodo's newversion action, which creates a new draft deposition
+    that shares the same concept DOI as the original.  The new draft is a
+    copy of the original (metadata + files) and can then be edited,
+    re-uploaded and published independently.
+    """
+    url = _auth_url(base, "/api/deposit/depositions/%d/actions/newversion"
+                    % prev_dep_id, token)
+    return _request("POST", url)
+
+
+def load_latest_depositions() -> dict[str, int]:
+    """Load the mapping of paper ID -> latest deposition ID."""
+    if LATEST_DEPOSITIONS_FILE.exists():
+        try:
+            return json.loads(LATEST_DEPOSITIONS_FILE.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return {}
+    return {}
+
+
+def save_latest_depositions(data: dict[str, int]) -> None:
+    """Persist the mapping of paper ID -> latest deposition ID."""
+    LATEST_DEPOSITIONS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    LATEST_DEPOSITIONS_FILE.write_text(
+        json.dumps(data, indent=2), encoding="utf-8")
+
+
 def compute_md5(filepath: Path) -> str:
     """Compute the MD5 hex digest of a file."""
     h = hashlib.md5()
@@ -215,7 +246,9 @@ def _collect_files(bundle_dir: Path, repro_dir: Path) -> list[tuple[Path, str | 
 
 def deposit_paper(base: str, token: str, paper_id: str,
                   publish: bool = False, dry_run: bool = False,
-                  delete_after: bool = False) -> dict:
+                  delete_after: bool = False,
+                  new_version: bool = False,
+                  prev_dep_id: int | None = None) -> dict:
     """Create, populate and optionally publish one paper deposition.
 
     Uploads both the paper bundle and the reproduction bundle in a single
@@ -243,16 +276,43 @@ def deposit_paper(base: str, token: str, paper_id: str,
         result["files"] = [name or fp.name for fp, name in files_to_upload]
         return result
 
-    # Create deposition
-    status, body = create_deposition(base, token, metadata)
-    if status not in (200, 201):
-        result["status"] = "create failed"
-        result["http_status"] = status
-        result["error"] = body
-        return result
+    # Create or version deposition
+    if new_version:
+        if prev_dep_id is None:
+            result["status"] = "error"
+            result["error"] = "new_version=True but no previous deposition ID provided"
+            return result
+        status, body = new_version_deposition(base, token, prev_dep_id)
+        if status not in (200, 201):
+            result["status"] = "new-version failed"
+            result["http_status"] = status
+            result["error"] = body
+            return result
+        dep_id = body.get("id")
+        bucket_url = body.get("links", {}).get("bucket")
+        # Update metadata on the new version draft
+        meta_status, meta_body = _request(
+            "PUT",
+            _auth_url(base, "/api/deposit/depositions/%d" % dep_id, token),
+            data=json.dumps({"metadata": metadata}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        if meta_status not in (200, 201):
+            result["status"] = "metadata update failed"
+            result["http_status"] = meta_status
+            result["error"] = meta_body
+            return result
+        body = meta_body
+    else:
+        status, body = create_deposition(base, token, metadata)
+        if status not in (200, 201):
+            result["status"] = "create failed"
+            result["http_status"] = status
+            result["error"] = body
+            return result
 
-    dep_id = body.get("id")
-    bucket_url = body.get("links", {}).get("bucket")
+        dep_id = body.get("id")
+        bucket_url = body.get("links", {}).get("bucket")
     result["draft_id"] = dep_id
     result["bucket_url"] = bucket_url
 
@@ -339,6 +399,15 @@ def main(argv: list[str] | None = None) -> int:
                         help="access token (default: from environment)")
     parser.add_argument("--delete-after", action="store_true",
                         help="delete drafts after upload (test mode, no publish)")
+    parser.add_argument("--new-version", action="store_true",
+                        help="create a new version of the latest deposition "
+                             "(uses Zenodo newversion API, shares concept DOI)")
+    parser.add_argument("--force-new", action="store_true",
+                        help="force creation of a fresh deposition even if a "
+                             "latest deposition ID exists")
+    parser.add_argument("--prev-deposition", type=int, default=None,
+                        help="previous deposition ID for --new-version "
+                             "(overrides stored value)")
     args = parser.parse_args(argv)
 
     env_config = ENVIRONMENTS[args.environment]
@@ -353,6 +422,9 @@ def main(argv: list[str] | None = None) -> int:
         if pid not in PAPERS:
             print("unknown paper ID: %s (valid: %s)" % (pid, ", ".join(PAPERS)))
             return 1
+
+    # Load latest deposition IDs
+    latest_depositions = load_latest_depositions()
 
     # Check token
     if not args.dry_run and not token:
@@ -377,10 +449,31 @@ def main(argv: list[str] | None = None) -> int:
     results = []
     for pid in paper_ids:
         print("\n=== %s ===" % PAPERS[pid]["name"])
+
+        # Determine whether to create a new version
+        use_new_version = args.new_version and not args.force_new
+        prev_dep = None
+        if use_new_version:
+            if args.prev_deposition is not None:
+                prev_dep = args.prev_deposition
+            elif pid in latest_depositions:
+                prev_dep = latest_depositions[pid]
+            else:
+                print("  no previous deposition ID found for paper %s; "
+                      "falling back to fresh creation" % pid)
+                use_new_version = False
+
         result = deposit_paper(base_url, token, pid,
                                publish=args.publish, dry_run=args.dry_run,
-                               delete_after=args.delete_after)
+                               delete_after=args.delete_after,
+                               new_version=use_new_version,
+                               prev_dep_id=prev_dep)
         results.append(result)
+
+        # Track latest deposition ID after successful publish or draft creation
+        if result.get("draft_id") and not result.get("upload_errors"):
+            latest_depositions[pid] = result["draft_id"]
+            save_latest_depositions(latest_depositions)
 
         if result.get("status") == "validation failed":
             print("  VALIDATION FAILED: %s" % "; ".join(result["problems"]))
@@ -388,6 +481,9 @@ def main(argv: list[str] | None = None) -> int:
             print("  dry-run ok: %d files" % result["file_count"])
             for f in result["files"]:
                 print("    - %s" % f)
+        elif result.get("status") == "new-version failed":
+            print("  NEW-VERSION FAILED (HTTP %s): %s" %
+                  (result.get("http_status"), result.get("error")))
         elif result.get("status") == "create failed":
             print("  CREATE FAILED (HTTP %s): %s" %
                   (result.get("http_status"), result.get("error")))
