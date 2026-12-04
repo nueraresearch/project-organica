@@ -234,11 +234,12 @@ a form XObject (`/PTEX.FileName`) — so the same source built in another
 directory produced a different file. Paper 07, which has no figures,
 reproduced; Papers 01 and 02 did not.
 
-Three statements take the directory out of the PDF: figure paths are made
-relative in the build copy, `TEXINPUTS` points pdfTeX at the repository so the
-relative path still resolves, and the template sets `\pdfsuppressptexinfo=15`
-so no resolved path is recorded. The check is two builds of one tree at
-different paths, compared with `sha256sum`.
+One statement takes the directory out of the PDF: the template sets
+`\pdfsuppressptexinfo=15`, so the resolved path of each included figure is not
+recorded. Pandoc resolves each figure link against the tree it runs in, so the
+path already points at the right file in any checkout and no rewrite or
+`TEXINPUTS` is needed. The check is two builds of one tree at different paths,
+compared with `sha256sum`.
 
 Inline code is a second, quieter source of drift in readability rather than
 bytes: a `\texttt` span had a break opportunity between every character, which
