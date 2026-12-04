@@ -68,7 +68,7 @@ OUT = REPO / ".scratch" / "deposit"
 #: archive is taken from -- a resolved commit, not a tag -- and the manifest
 #: records its resolved commit SHA and ``software_tag_cut: False``.
 SOFTWARE_VERSION = "0.16.0"
-SOFTWARE_REF = os.environ.get("ORGANICA_SOFTWARE_REF", "3967d400d511a044685c91949553b89985f4e547")
+SOFTWARE_REF = os.environ.get("ORGANICA_SOFTWARE_REF", "fadece48145a79ee8f74368fb86c35b25b1b4950")
 
 #: The three records, and the metadata file each one's manifest describes.
 RECORDS = {
