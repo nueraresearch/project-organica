@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "When the Architecture's Own Theory Fails — Three of Five Preregistered Developmental Predictions Reversed in Organica 1",
+  "title": "When the Architecture's Own Theory Fails \u2014 Three of Five Preregistered Developmental Predictions Reversed in Organica 1",
   "description": "A preregistered ablation study of a developmental architecture's own theory of what drives development. Ablation Study 2 committed five directional predictions before the Tier-1 campaign ran, disabled each mechanism in its own colony on the same engine, stimulus and seed, and scored every verdict on the direction of the effect against a noise floor measured before the run. Two predictions held and three reversed: de-weighting contradiction raised the development measure, removing question generation raised it further, and selecting the lowest-expected-information-gain experiment developed more than selecting the highest. The paper reports the two readings of that result and the cheap experiments that separate them, and states plainly what a second seed, a broader stimulus and a held-out behavioral outcome would each have to show to change the conclusion. Negative results are reported as results.",
   "creators": [
     {
@@ -39,5 +39,6 @@
       "identifier": "a08bc0ac-2893-4afd-870a-a77bd348c84c"
     }
   ],
-  "notes": "Files: the manuscript as PDF and the manuscript source (Markdown). The paper has no figures: its results are three tables, checked against docs/verdicts.json and docs/phase_k_results.json by tests/test_reversals_paper_numbers.py. The supporting evidence artifacts are in the v0.16.0 software record, archived from the commit named there (v0.9.0 remains the archival reference for the frozen engine), and in the repository. Unfunded; no competing interests; ethics not applicable; AI-tool use disclosed in the manuscript's Declarations block."
+  "notes": "Files: the manuscript as PDF and the manuscript source (Markdown). The paper has no figures: its results are three tables, checked against docs/verdicts.json and docs/phase_k_results.json by tests/test_reversals_paper_numbers.py. The supporting evidence artifacts are in the v0.16.0 software record, archived from the commit named there (v0.9.0 remains the archival reference for the frozen engine), and in the repository. Unfunded; no competing interests; ethics not applicable; AI-tool use disclosed in the manuscript's Declarations block.",
+  "version": "v1.0.1"
 }

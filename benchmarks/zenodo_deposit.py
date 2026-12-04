@@ -178,6 +178,35 @@ def delete_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
     return _request("DELETE", url)
 
 
+def get_git_commit() -> str | None:
+    """Return the current HEAD commit SHA, or None if unavailable."""
+    import subprocess
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=str(REPO), stderr=subprocess.DEVNULL, text=True,
+        )
+        return out.strip() or None
+    except Exception:
+        return None
+
+
+def list_deposition_files(base: str, token: str, dep_id: int) -> list[dict]:
+    """List the files attached to a deposition draft."""
+    url = _auth_url(base, "/api/deposit/depositions/%d/files" % dep_id, token)
+    status, body = _request("GET", url)
+    if status != 200 or not isinstance(body, list):
+        return []
+    return body
+
+
+def delete_deposition_file(base: str, token: str, self_url: str) -> tuple[int, dict | str]:
+    """Delete a single file from a deposition draft (by its self URL)."""
+    sep = "&" if "?" in self_url else "?"
+    url = self_url + sep + "access_token=" + urllib.parse.quote(token, safe="")
+    return _request("DELETE", url)
+
+
 def new_version_deposition(base: str, token: str, prev_dep_id: int) -> tuple[int, dict]:
     """Create a new version of an existing published deposition.
 
@@ -271,7 +300,9 @@ def deposit_paper(base: str, token: str, paper_id: str,
                   publish: bool = False, dry_run: bool = False,
                   delete_after: bool = False,
                   new_version: bool = False,
-                  prev_dep_id: int | None = None) -> dict:
+                  prev_dep_id: int | None = None,
+                  version: str | None = None,
+                  commit_sha: str | None = None) -> dict:
     """Create, populate and optionally publish one paper deposition.
 
     Uploads both the paper bundle and the reproduction bundle in a single
@@ -285,6 +316,32 @@ def deposit_paper(base: str, token: str, paper_id: str,
 
     # Load metadata
     metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+
+    # Record the paper version and source commit in the deposition metadata.
+    if version and not metadata.get("version"):
+        metadata["version"] = version
+    if commit_sha:
+        note = "Source commit: %s" % commit_sha
+        existing_notes = metadata.get("notes")
+        if isinstance(existing_notes, str) and note not in existing_notes:
+            metadata["notes"] = existing_notes.rstrip() + "\n" + note
+        elif not isinstance(existing_notes, str):
+            metadata["notes"] = note
+        # Append a machine-readable link to the exact source commit, preserving
+        # any existing related identifiers (e.g. the software record DOI).
+        related = metadata.get("related_identifiers")
+        if not isinstance(related, list):
+            related = []
+        commit_url = ("https://github.com/nueraresearch/project-organica/commit/%s"
+                      % commit_sha)
+        if not any(isinstance(r, dict)
+                   and str(r.get("identifier", "")).endswith(commit_sha)
+                   for r in related):
+            related.append({"scheme": "url", "identifier": commit_url,
+                            "relation": "isSupplementedBy",
+                            "resource_type": "software"})
+        metadata["related_identifiers"] = related
+
     problems = validate_metadata(metadata)
     if problems:
         result["status"] = "validation failed"
@@ -339,10 +396,34 @@ def deposit_paper(base: str, token: str, paper_id: str,
     result["draft_id"] = dep_id
     result["bucket_url"] = bucket_url
 
-    # Upload files (paper bundle first, then repro bundle)
+    # Upload bookkeeping (defined here so stale-file deletion can record errors)
     uploaded = []
     upload_errors = []
     checksum_mismatches = []
+
+    # New versions are created as a copy of the previous deposition (files
+    # included).  Uploads below only add/overwrite by name, so any file that
+    # disappeared from the local bundle must be deleted explicitly, otherwise
+    # it lingers in the new version.
+    new_local_names = { (name or fp.name) for fp, name in files_to_upload }
+    stale_deleted: list[str] = []
+    if new_version:
+        for f in list_deposition_files(base, token, dep_id):
+            fname = f.get("filename")
+            if not fname or fname in new_local_names:
+                continue
+            self_url = (f.get("links") or {}).get("self")
+            if not self_url:
+                continue
+            ds, db = delete_deposition_file(base, token, self_url)
+            if ds in (200, 204):
+                stale_deleted.append(fname)
+            else:
+                upload_errors.append({"file": fname, "status": ds,
+                                      "error": db})
+        result["stale_files_deleted"] = stale_deleted
+
+    # Upload files (paper bundle first, then repro bundle)
     for filepath, upload_name in files_to_upload:
         if not bucket_url:
             upload_errors.append({"file": filepath.name, "status": 0,
@@ -431,6 +512,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--prev-deposition", type=int, default=None,
                         help="previous deposition ID for --new-version "
                              "(overrides stored value)")
+    parser.add_argument("--version", default=None,
+                        help="version string to record in deposition metadata "
+                             "(default: value in the metadata file, or auto)")
+    parser.add_argument("--sync-software-record", action="store_true",
+                        help="after publishing papers, update the software "
+                             "record's isDocumentedBy links to the new concept DOIs")
     args = parser.parse_args(argv)
 
     env_config = ENVIRONMENTS[args.environment]
@@ -448,6 +535,9 @@ def main(argv: list[str] | None = None) -> int:
 
     # Load latest deposition IDs
     latest_depositions = load_latest_depositions()
+
+    # Resolve the source commit SHA once for this run.
+    commit_sha = get_git_commit()
 
     # Check token
     if not args.dry_run and not token:
@@ -490,7 +580,9 @@ def main(argv: list[str] | None = None) -> int:
                                publish=args.publish, dry_run=args.dry_run,
                                delete_after=args.delete_after,
                                new_version=use_new_version,
-                               prev_dep_id=prev_dep)
+                               prev_dep_id=prev_dep,
+                               version=args.version,
+                               commit_sha=commit_sha)
         results.append(result)
 
         # Track latest deposition ID ONLY after a successful publication.
@@ -531,6 +623,23 @@ def main(argv: list[str] | None = None) -> int:
                   len(result.get("uploaded", [])))
         else:
             print("  %s" % result.get("status"))
+
+    # Optionally synchronize the software record's isDocumentedBy links.
+    if args.sync_software_record and args.publish:
+        print("\n=== syncing software record isDocumentedBy links ===")
+        try:
+            sys.path.insert(0, str(REPO / "benchmarks"))
+            import sync_software_record as ssr
+            latest = load_latest_depositions()
+            concept_dois = []
+            for pid, dep_id in sorted(latest.items()):
+                cd = ssr.concept_doi_for_version(
+                    "10.5281/zenodo.%s" % dep_id, token=token)
+                concept_dois.append(cd)
+            res = ssr.sync(concept_dois, token, dry_run=False)
+            print(json.dumps(res, indent=2))
+        except Exception as exc:
+            print("software record sync failed: %s" % exc)
 
     # Summary
     print("\n" + "=" * 60)
