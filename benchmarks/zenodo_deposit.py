@@ -13,6 +13,14 @@ three Project Organica papers, using a personal access token.
     # Production with publish (IRREVERSIBLE — mints permanent DOIs)
     python -m benchmarks.zenodo_deposit --environment production --publish
 
+    When --publish is used, the script also attaches the reproduction bundle
+    (REPRODUCE.md, ENVIRONMENT.json, PDFs, SHA256SUMS from
+    zenodo-upload/05-reproduction/) to each paper AFTER the DOI is minted,
+    by unlocking the published record via the edit action, uploading the
+    files, and publishing the edit.  The DOI from the initial publish is
+    the one recorded; the edit publishes a new version with the same
+    concept DOI.
+
 Environment:
     ZENODO_SANDBOX_TOKEN  — for --environment sandbox
     ZENODO_TOKEN          — for --environment production
@@ -37,6 +45,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 ZENODO_DIR = REPO / "zenodo"
 UPLOAD_DIR = REPO / "zenodo-upload"
+REPRO_DIR = UPLOAD_DIR / "05-reproduction"
 
 # Map paper ID -> (bundle directory, metadata file, display name)
 PAPERS: dict[str, dict] = {
@@ -123,6 +132,13 @@ def upload_file(base: str, token: str, bucket_url: str,
 def publish_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
     """Publish a deposition (irreversible — mints DOI)."""
     url = _auth_url(base, "/api/deposit/depositions/%d/actions/publish" % dep_id,
+                    token)
+    return _request("POST", url)
+
+
+def edit_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
+    """Unlock a published deposition for editing (creates an editable draft)."""
+    url = _auth_url(base, "/api/deposit/depositions/%d/actions/edit" % dep_id,
                     token)
     return _request("POST", url)
 
@@ -221,17 +237,65 @@ def deposit_paper(base: str, token: str, paper_id: str,
             result["delete_error"] = del_body
         return result
 
-    # Publish if requested
+    # Publish if requested (mints the DOI)
     if publish:
         pub_status, pub_body = publish_deposition(base, token, dep_id)
-        if pub_status in (200, 201, 202):
-            result["status"] = "published"
-            result["doi"] = pub_body.get("doi")
-            result["record_url"] = pub_body.get("links", {}).get("html")
-        else:
+        if pub_status not in (200, 201, 202):
             result["status"] = "publish failed"
             result["publish_status"] = pub_status
             result["publish_error"] = pub_body
+            return result
+
+        result["status"] = "published"
+        result["doi"] = pub_body.get("doi")
+        result["concept_doi"] = pub_body.get("conceptdoi")
+        result["record_url"] = pub_body.get("links", {}).get("html")
+
+        # Attach reproduction files (step 5) AFTER the DOI is minted.
+        # This uses the edit action to unlock the published record,
+        # uploads the reproduction bundle, then publishes the edit.
+        if REPRO_DIR.is_dir():
+            repro_files = sorted(f for f in REPRO_DIR.iterdir() if f.is_file())
+            if repro_files:
+                edit_status, edit_body = edit_deposition(base, token, dep_id)
+                if edit_status in (200, 201):
+                    edit_dep_id = edit_body.get("id", dep_id)
+                    edit_bucket = edit_body.get("links", {}).get("bucket")
+                    repro_uploaded = []
+                    repro_errors = []
+                    for filepath in repro_files:
+                        if edit_bucket:
+                            s, b = upload_file(base, token, edit_bucket, filepath)
+                        else:
+                            s, b = _upload_multipart(base, token, edit_dep_id,
+                                                     filepath)
+                        if s in (200, 201):
+                            repro_uploaded.append(filepath.name)
+                        else:
+                            repro_errors.append({
+                                "file": filepath.name, "status": s, "error": b})
+                    result["repro_uploaded"] = repro_uploaded
+                    result["repro_errors"] = repro_errors
+
+                    if repro_errors:
+                        result["repro_status"] = "upload partially failed"
+                    else:
+                        # Publish the edit (creates a new version with repro files)
+                        edit_pub_status, edit_pub_body = publish_deposition(
+                            base, token, edit_dep_id)
+                        if edit_pub_status in (200, 201, 202):
+                            result["repro_status"] = "published"
+                            result["repro_doi"] = edit_pub_body.get("doi")
+                            result["repro_record_url"] = edit_pub_body.get(
+                                "links", {}).get("html")
+                        else:
+                            result["repro_status"] = "publish failed"
+                            result["repro_publish_status"] = edit_pub_status
+                            result["repro_publish_error"] = edit_pub_body
+                else:
+                    result["repro_status"] = "edit unlock failed"
+                    result["repro_edit_status"] = edit_status
+                    result["repro_edit_error"] = edit_body
     else:
         result["status"] = "draft created (not published)"
         result["draft_url"] = body.get("links", {}).get("html")
@@ -337,6 +401,16 @@ def main(argv: list[str] | None = None) -> int:
         elif result.get("status") == "published":
             print("  PUBLISHED — DOI: %s" % result.get("doi"))
             print("  record: %s" % result.get("record_url"))
+            repro_status = result.get("repro_status")
+            if repro_status:
+                print("  repro files: %s" % repro_status)
+                if repro_status == "published":
+                    print("    repro DOI: %s" % result.get("repro_doi"))
+                elif repro_status in ("upload partially failed",
+                                     "publish failed", "edit unlock failed"):
+                    print("    uploaded %d, errors %d" %
+                          (len(result.get("repro_uploaded", [])),
+                           len(result.get("repro_errors", []))))
         elif result.get("status") == "draft created (not published)":
             print("  draft created (not published)")
             print("  draft ID: %s" % result.get("draft_id"))
