@@ -19,9 +19,15 @@ The manifesto's original agenda names four papers. `00` is a philosophical frami
 
 **Papers 01, 02 and 07 are now published on Zenodo** (2026-12-04). Three permanent DOIs have been minted:
 
-- Paper 01 — `10.5281/zenodo.24835964` — https://zenodo.org/records/24835964
-- Paper 02 — `10.5281/zenodo.24835982` — https://zenodo.org/records/24835982
-- Paper 07 — `10.5281/zenodo.24836000` — https://zenodo.org/records/24836000
+- Paper 01 — `10.5281/zenodo.24835964` — https://zenodo.org/records/24835964 (v1.0.0)
+- Paper 02 — `10.5281/zenodo.24835982` — https://zenodo.org/records/24835982 (v1.0.0)
+- Paper 07 — `10.5281/zenodo.24836000` — https://zenodo.org/records/24836000 (v1.0.0)
+
+**Revised v1.0.1 versions published 2026-12-04** (patch-level corrections: engine-version reconciliation, candidate-death narrowing, conclusion scoping, M5 rename, curriculum-claim tightening). New DOIs:
+
+- Paper 01 — `10.5281/zenodo.24836569` — https://zenodo.org/records/24836569 (v1.0.1)
+- Paper 02 — `10.5281/zenodo.24836579` — https://zenodo.org/records/24836579 (v1.0.1)
+- Paper 07 — `10.5281/zenodo.24836589` — https://zenodo.org/records/24836589 (v1.0.1)
 
 Each record carries both the paper bundle and the reproduction bundle (REPRODUCE.md, ENVIRONMENT.json, all three paper PDFs, SHA256SUMS + SHA256SUMS.repro). The software record (v0.16.0) is `10.5281/zenodo.24815247` (concept DOI `10.5281/zenodo.24815245`). The inventory now reads eight manuscript files and **three published**.
 
