@@ -185,15 +185,19 @@ def fix_table_captype(tex_path: Path) -> int:
 
 CODE_SPAN_RE = re.compile(r"\\texttt\{([^{}]*)\}")
 
-#: A span longer than this has no natural break and must be given one.
-LONG_SPAN = 24
-
 #: In a narrow column, a run between separators longer than this is also split
-#: between characters, because a 43 pt column cannot hold it otherwise.
+#: between characters, because a 43 pt column cannot hold it otherwise.  In body
+#: text no run is split between characters at all: a loose line is invisible,
+#: while ``..._pape`` / ``r_numbers`` in a provenance list is a filename a reader
+#: cannot copy, and that is the trade this constant encodes.
+#: A run this long in a narrow cell is split between characters; in body text
+#: the threshold is looser, because there a split word is a filename a reader
+#: cannot copy, while the loose line it avoids is invisible.
 LONG_RUN = 10
+BODY_RUN = 12
 
-#: Code spans are broken after each ``/`` and after each escaped underscore.
-SEPARATOR_RE = re.compile(r"(?<=/)|(?<=\\_)")
+#: Code spans are broken at the separators an identifier already has.
+SEPARATOR_RE = re.compile(r"(?<=/)|(?<=\\_)|(?<=\.)|(?<=-)")
 
 #: Environments whose text is set in a narrow column.  A break inside one goes
 #: at a separator; body text may break between characters, which is what keeps
@@ -223,26 +227,40 @@ def _split_between_characters(text: str) -> str:
 def _breakable_span(inner: str, narrow: bool) -> str:
     """The span with break opportunities inserted for its column width.
 
-    In a table cell the breaks go at the separators the identifier already has,
-    and only a run longer than ``LONG_RUN`` is split between characters.  That
-    order is what keeps Paper 02's acceptance-criteria cell from setting
-    ``..._is_c`` / ``..._axi`` / ``s``: breaking at the underscores first leaves
-    the last line as ``axis`` instead of a single letter.
-
-    In body text the whole span is split between characters, which gives TeX
-    enough break points that a line of several paths is not stretched into an
-    underfull box.
+    Breaks go at the separators the identifier already has -- ``/``, ``_``,
+    ``.`` and ``-`` -- and, in a narrow column only, between the characters of a
+    run longer than ``LONG_RUN``.  Splitting every run in body text is what set
+    ``..._pape`` / ``r_numbers`` in Paper 07's provenance list: a filename a
+    reader copies off that page then does not exist, which is worse than the
+    slightly loose line the split was buying.
     """
-    if len(inner) <= LONG_SPAN:
-        inner = inner.replace("/", "/\\allowbreak{}")
-        return inner.replace("\\_", "\\_\\allowbreak{}")
     runs = [run for run in SEPARATOR_RE.split(inner) if run]
-    if narrow:
-        pieces = [_split_between_characters(run) if len(run) > LONG_RUN else run
-                  for run in runs]
-    else:
-        pieces = [_split_between_characters(run) for run in runs]
+    limit = LONG_RUN if narrow else BODY_RUN
+    pieces = [_split_between_characters(run) if len(run) > limit else run
+              for run in runs]
     return "\\allowbreak{}".join(pieces)
+
+
+#: A figure path as Pandoc writes it: absolute, because it resolved the link
+#: against the repository.  pdfTeX copies the path it was handed into the PDF,
+#: so the same source built in another directory produced a different file.
+INCLUDEGRAPHICS_RE = re.compile(
+    r"(\\includegraphics(?:\[[^\]]*\])?\{)" + re.escape(str(REPO)) + r"/")
+
+
+def make_figure_paths_relative(tex_path: Path) -> int:
+    """Make figure paths relative, so the PDF does not name the build tree.
+
+    The repository root is dropped from every ``\\includegraphics`` argument
+    and ``TEXINPUTS`` is pointed at it instead (see ``render``), so pdfTeX still
+    finds each file while the path that reaches the PDF is the same string in
+    every checkout.  Returns the number of paths rewritten.
+    """
+    text = tex_path.read_text(encoding="utf-8")
+    rewritten, count = INCLUDEGRAPHICS_RE.subn(r"\1", text)
+    if count:
+        tex_path.write_text(rewritten, encoding="utf-8")
+    return count
 
 
 def make_code_spans_breakable(tex_path: Path) -> int:
@@ -778,6 +796,11 @@ def render(rel: str, pandoc: str, pdflatex: str) -> Path:
     keep_code_blocks_whole(build_tex)
     fit_wide_tables(build_tex)
     pin_figures(build_tex)
+    make_figure_paths_relative(build_tex)
+    # The figures are addressed relative to the repository now, so pdfTeX has
+    # to be told where the repository is; a trailing colon keeps TeX's own
+    # search path behind it.
+    os.environ["TEXINPUTS"] = "%s//:%s" % (REPO, os.environ.get("TEXINPUTS", ""))
 
     for _ in range(2):
         run([pdflatex, "-interaction=nonstopmode", "-halt-on-error",

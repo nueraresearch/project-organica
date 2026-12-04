@@ -224,3 +224,27 @@ the previous file's, and no text span should end past the page width
 (`pymupdf`'s `get_text("dict")` gives the span bboxes). The generator's own guard
 now uses real Helvetica advance widths, so a label that would overrun its canvas
 is refused instead of clipped — which is what let three labels through before.
+
+## Reproducibility across directories
+
+`render_papers.py` fixes `SOURCE_DATE_EPOCH`, so the clock no longer changes a
+rebuild. That was not enough. Pandoc resolved every figure link to an
+**absolute** path, and pdfTeX records the resolved path of each included PDF in
+a form XObject (`/PTEX.FileName`) — so the same source built in another
+directory produced a different file. Paper 07, which has no figures,
+reproduced; Papers 01 and 02 did not.
+
+Three statements take the directory out of the PDF: figure paths are made
+relative in the build copy, `TEXINPUTS` points pdfTeX at the repository so the
+relative path still resolves, and the template sets `\pdfsuppressptexinfo=15`
+so no resolved path is recorded. The check is two builds of one tree at
+different paths, compared with `sha256sum`.
+
+Inline code is a second, quieter source of drift in readability rather than
+bytes: a `\texttt` span had a break opportunity between every character, which
+is what set `..._pape` / `r_numbers` in Paper 07's provenance list — a filename
+a reader cannot copy off the page. Breaks now go at `/`, `_`, `.` and `-`, and
+between characters only inside a run longer than `BODY_RUN` (12 in body text,
+`LONG_RUN` 10 in a table cell, where a 43 pt column has no other room). The
+loose line that separator-only breaking can leave is absorbed by
+`\emergencystretch=3em` in the template.

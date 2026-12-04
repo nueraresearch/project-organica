@@ -9,6 +9,22 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Added
 
+- **A clean checkout in any directory rebuilds all three PDFs byte for byte.**
+  Pandoc resolved each figure link to an absolute path and pdfTeX records the
+  resolved path of every included PDF in a form XObject, so one tree built in two
+  directories gave two files: Paper 07, which has no figures, reproduced, and
+  Papers 01 and 02 did not. Figure paths are now relative in the build copy,
+  `TEXINPUTS` points pdfTeX at the repository, and the template sets
+  `\pdfsuppressptexinfo=15`. Two builds of the same tree at different paths now
+  agree on `150ba7b3…`, `f2c410cb…` and `eee9cf12…`. The deposited PDFs of 01 and
+  02 change as a result, so the deposit and the upload set are rebuilt at the
+  new pin.
+- **A filename in the text is never split inside a word.** Inline code offered a
+  break between every character, which set `..._pape` / `r_numbers` and
+  `phase_k_resul` / `ts.md` in Paper 07's provenance list; breaks now go at
+  `/`, `_`, `.` and `-`, and between characters only inside a run longer than 12
+  (10 in a table cell), with `\emergencystretch` absorbing the loose line that
+  leaves.
 - **Paper 07 is packaged and cited, and the deposit carries it as a third paper
   record.** §9's "no external citations yet" paragraph is replaced by six sources
   (four read in full, two in abstract only) and a References section, and

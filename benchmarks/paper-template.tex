@@ -101,6 +101,19 @@ $endif$
 % The manuscripts carry their own numbers in the heading text ("4.10 The confirmed
 % capacity test"), so LaTeX must not add a second, conflicting set.
 \setcounter{secnumdepth}{0}
+% pdfTeX records the resolved path of every included PDF in a form
+% XObject (/PTEX.FileName).  Resolved means absolute, so the same source built
+% in another directory produced a different PDF and a reader could not check
+% the deposited checksums.  The figures are still included; only the record of
+% where they were read from is dropped.
+\pdfsuppressptexinfo=15
+
+% Code spans break at separators rather than between arbitrary characters, so
+% a filename in the text is never split inside a word.  That leaves a line of
+% paths with too few places to break; emergency stretch lets TeX loosen such a
+% line instead of running it into the margin.
+\setlength{\emergencystretch}{3em}
+
 \begin{document}
 \maketitle
 $body$
