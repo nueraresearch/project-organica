@@ -77,6 +77,13 @@ def note(body: dict | None) -> str:
     block = disclosure(body)
     if not block:
         return "the shipped build"
-    return ("recorded on `%s` at cap `%s`; superseded by `%s` at cap `%s` on %s"
+    # ``shipped_version`` names the build shipped *now* (the checks hold it to the
+    # installed version, and a second landing must not leave it stale), while
+    # ``date`` and the note name the landing that superseded the record. Saying
+    # "superseded by <now-shipped> on <that date>" would pair a version with a
+    # date it did not land on, so the two facts are stated separately.
+    return ("recorded on `%s` at cap `%s`; superseded on %s, and the shipped "
+            "build is now `%s` at cap `%s`"
             % (block.get("recorded_version"), block.get("recorded_cap"),
-               block.get("shipped_version"), block.get("shipped_cap"), block.get("date")))
+               block.get("date"), block.get("shipped_version"),
+               block.get("shipped_cap")))

@@ -22,11 +22,11 @@ and it needs its own preregistration.
 | Reference | Commit | What it is |
 | --- | --- | --- |
 | `v0.9.0` | `af32854` (annotated tag object `2c5df7b`) | the archival freeze reference; `AGENTS.md` rule 12 and `docs/V1-FREEZE.md` |
-| `v0.12.0` | `5804e60` | the deposit object: the release a reader can cite today (`CHANGELOG.md`) |
-| HEAD | `0.13.0` (unreleased) | current master |
+| `v0.12.0` | `5804e60` | the 0.12.0 deposit object (`CHANGELOG.md`); `v0.16.0` is the latest tagged release |
+| HEAD | `0.16.1` (unreleased) | current master |
 
-**23** commits after `v0.9.0` touched `organica/`, the first on 2026-10-25 and the last on
-2026-11-20. That number is derived from git, not typed: `tests/test_engine_change_audit.py`
+**24** commits after `v0.9.0` touched `organica/`, the first on 2026-10-25 and the last on
+2026-12-04. That number is derived from git, not typed: `tests/test_engine_change_audit.py`
 recomputes it and fails if this document disagrees.
 
 ## 2. What changed, by file
@@ -195,8 +195,8 @@ that a version bump has outdated. `tests/test_engine_pin.py` runs that check ins
    in the campaign; rows without a named mechanism are out.
 
 **In place from 2026-11-07.** `docs/ENGINE-CHANGE-FAILURE-MAP.md` is generated from
-`docs/engine_change_failure_map.json`: **16** rows over the **23** commits that touched
-`organica/`, **12** staying in the campaign and **4** excluded. Every staying row names the
+`docs/engine_change_failure_map.json`: **17** rows over the **24** commits that touched
+`organica/`, **12** staying in the campaign and **5** excluded. Every staying row names the
 failure, the mechanism, a falsifier, its observables, the pre-change measurement and two decisions
 that differ. `python -m benchmarks.change_map --check` recomputes coverage from git, so a new engine
 commit fails until a row explains it.

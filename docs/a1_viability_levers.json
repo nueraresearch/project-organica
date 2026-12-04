@@ -248,8 +248,8 @@
     "threshold": "**A per-row threshold cannot be tuned into working.** The best seed has **13 of 20** rows scorable; the worst has **7 of 20**. Admitting any seed at all through a share-of-rows gate means accepting that **35%** of a block need not be scorable, which is not C2 with a tolerance \u2014 it is a different gate wearing C2's name."
   },
   "not_evidence": "A count of the baseline paths each target row would need for C2's cells to be observable. It scores no C2, runs no cell, freezes no target, issues no grant, and makes no causal or capability claim. Availability is not a pass.",
-  "engine_version": "0.16.0",
-  "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
-  "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+  "engine_version": "0.16.1",
+  "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+  "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
   "runner": "__main__"
 }

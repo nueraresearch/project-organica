@@ -87,19 +87,39 @@ hand-created alternative and the "until it is" reading are history. The manifest
 passes at both.
 
 **Paper 07 was added on 2026-12-04, and the pin was moved to carry it.** The
-manuscript, its `zenodo/paper-07-preprint.json` record and the renderer that
-produced its PDF are at `fadece4`; the pin names that commit, so the archived
-tree reproduces the 9-page PDF the record carries and every artifact the paper
-cites. That commit also simplifies the reproducible build: an experiment
+manuscript and its `zenodo/paper-07-preprint.json` record are at `fadece4`, and
+no later commit changes them; the renderer that produced its PDF is
+`benchmarks/render_papers.py` in this tree. The pin names that commit, so the
+archived tree carries the 9-page PDF the record describes and every artifact the
+paper cites. That commit also simplifies the reproducible build: an experiment
 showed that relative figure paths and `TEXINPUTS` were redundant, because
 Pandoc resolves each figure link against the tree it runs in and
 `\pdfsuppressptexinfo=15` in the template keeps the resolved path out of the
 PDF — two builds of the same tree in two different directories give the same
-three SHA-256s **when both build with the pinned toolchain** (pandoc 3.14 +
-TinyTeX 2026.12): `f6578ff6…` (Paper 01), `35a184ea…` (Paper 02) and
-`cc7a675b…` (Paper 07). The same sources built with a different TeX Live 2026
+three SHA-256s **when both build with the pinned toolchain** (pandoc 3.14,
+archive SHA-256 `c5f4720c…`, and TinyTeX 2026.12, archive SHA-256
+`9de970c5…`): `f6578ff6…` (Paper 01), `35a184ea…` (Paper 02) and `cc7a675b…`
+(Paper 07). **Those three hashes are the build of this tree, not of the archive pin.**
+Paper 01's §2.2 was corrected after `fadece4`, so a build at the pin reproduces
+Papers 02 and 07 but an earlier Paper 01; `14719d8` is the last commit that
+changes anything under `papers/`, and it reproduced all three. Rebuilt again on
+2026-12-04 from the current `master` at `cc42db5`, which touches no manuscript
+file, the pinned toolchain produced the same three files byte for byte:
+`f6578ff6d613…` (374,593 bytes), `35a184ea2de3…` (412,706) and
+`cc7a675b387c…` (296,088). The upload payload was regenerated from that build,
+so it carries the current tree's PDFs — no upload is stale, and no build of
+`fadece4` reproduces the uploaded Paper 01. **The software archive is taken from the
+`v0.16.0` tag itself (`ea2a1d5`), not from `fadece4`:** the record was minted from
+that release, so a bundle built at the earlier pin described a tree the record does
+not hold, and the generated checklist told the owner to mint a second record there.
+`zenodo-upload/MANIFEST.json` and `ENVIRONMENT.json` now name `ea2a1d5` as
+`software_commit`, and the manifest's `software_tag_cut` is `true` — the bundle is
+the tag's commit. The checklist says the software record already exists and that
+`01-software/` verifies it, and `python -m benchmarks.zenodo_upload --check` fails
+if it ever instructs a mint at that commit again. The same sources built with a different TeX Live 2026
 installation produce different bytes and the same content, so those hashes name
-the toolchain they belong to and `ENVIRONMENT.json` records the resolved tools.
+the toolchain they belong to and `ENVIRONMENT.json` records the resolved tools
+**and each pinned archive's SHA-256**.
 Until the move, the pin (`766be96`) held an earlier `papers/07_...`
 without the cited edition or the record, which is why the check ran there and
 then had to be run again at the new pin — **0 missing both times**, but only the
@@ -283,9 +303,15 @@ software record does not carry.
 ### After the paper DOIs exist
 
 Add each preprint DOI to the software record as `isDocumentedBy`, and add the
-software record's DOI to each paper as `isSupplementedBy`. The paper metadata
-files carry the repository URL for now, because the software DOI does not
-exist yet and a guessed DOI is a false claim.
+software record's DOI to each paper as `isSupplementedBy`. **The software DOI
+already exists, and all three paper metadata files already name it:** version
+DOI `10.5281/zenodo.24815247` for the published `v0.16.0` record (released
+2026-12-04) and concept DOI `10.5281/zenodo.24815245` for the record as a
+whole. Which DOI a citation names at each state is fixed in
+[`CITATION-VERSION-POLICY.md`](CITATION-VERSION-POLICY.md). What stays open
+until the paper DOIs are minted is the **reverse** link: `isDocumentedBy` on
+the software record names the papers, and a paper DOI cannot be added before
+it exists.
 
 ## Before publishing — checklist
 

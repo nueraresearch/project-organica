@@ -21,17 +21,17 @@ The reproduction bundle is the reviewer's entry point rather than a fourth
 Zenodo record: it answers "which state was this built from, on what, and how
 do I rebuild it?" without asking anyone to trust a version string.
 
-The software record is archived from a **resolved commit**, not a tag.  It has
-moved twice for the same reason: the tree has to carry every artifact its own
-manuscripts cite.  The ``v0.10.0`` tag could not carry Paper 01 §4.10's two
-artifacts, and no tag through ``v0.12.0`` carries
-``docs/self_sourced_reference.json``, which Paper 02's reference-rate
-paragraph cites.  ``SOFTWARE_REF`` names the commit at version ``0.16.0`` and
-the manifest records both the ref and its resolved commit SHA
-(``software_commit``); ``software_tag_cut`` is False because this packaging step
-cuts no tag -- tagging is a release act, not a packaging one, and ``v0.16.0`` was
-cut at that commit on 2026-12-04, after the bundle was built.  Nothing here publishes
-anything.
+The software archive is taken from the **released tag**, because the record it
+verifies was minted from that tag.  It has moved twice for the same reason: the
+tree has to carry every artifact its own manuscripts cite.  The ``v0.10.0`` tag
+could not carry Paper 01 §4.10's two artifacts, and no tag through ``v0.12.0``
+carries ``docs/self_sourced_reference.json``, which Paper 02's reference-rate
+paragraph cites.  ``SOFTWARE_REF`` names the ``v0.16.0`` tag's commit, and the
+manifest records both the ref and its resolved commit SHA (``software_commit``);
+``software_tag_cut`` is derived by asking git whether ``v<version>`` points at
+that commit, because a bundle taken from the tag describes a record that already
+exists and must not be published twice.  This packaging step cuts no tag:
+tagging is a release act, not a packaging one.  Nothing here publishes anything.
 
 The file list is written to ``docs/ZENODO-DEPOSIT.md``'s sibling
 ``.scratch/deposit/MANIFEST.json`` rather than into the metadata JSON, because
@@ -64,13 +64,12 @@ from benchmarks import engine_stamp, paper_toolchain
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / ".scratch" / "deposit"
 
-#: The version the software record carries, and the ref it is archived from.
-#: ``0.16.0`` is the package version.  ``SOFTWARE_REF`` names the tree the
-#: archive is taken from -- a resolved commit, not a tag -- and the manifest
-#: records its resolved commit SHA and ``software_tag_cut: False`` (the bundle cuts no
-#: tag; ``v0.16.0`` was cut at that commit on 2026-12-04).
+#: The version the software record carries, and the ref its archive is taken from.
+#: ``0.16.0`` is the released record: tag ``v0.16.0`` at ``ea2a1d5``.  The archive
+#: must be that commit, or the bundle would describe a tree the published record
+#: does not hold; ``software_tag_cut`` records the result of comparing them.
 SOFTWARE_VERSION = "0.16.0"
-SOFTWARE_REF = os.environ.get("ORGANICA_SOFTWARE_REF", "fadece48145a79ee8f74368fb86c35b25b1b4950")
+SOFTWARE_REF = os.environ.get("ORGANICA_SOFTWARE_REF", "ea2a1d5edc1f8a30f772e591afab0e8b94456e5a")
 
 #: The three records, and the metadata file each one's manifest describes.
 RECORDS = {
@@ -143,6 +142,21 @@ def resolved_commit(ref: str) -> str:
     one names something that cannot be checked out by that id.
     """
     return run(["git", "rev-parse", "--verify", ref + "^{commit}"]).strip()
+
+
+def release_commit(version: str = SOFTWARE_VERSION) -> str | None:
+    """The commit ``v<version>`` points at, or ``None`` when it is not tagged.
+
+    A record minted from a GitHub release is published at the tag, so a bundle
+    whose ``software_commit`` is that commit describes a record that already
+    exists.  Asking git rather than storing a flag keeps that true when the pin
+    moves or the tag is cut after the bundle was built.
+    """
+    try:
+        return run(["git", "rev-parse", "--verify", "--quiet",
+                    "v%s^{commit}" % version]).strip() or None
+    except RuntimeError:
+        return None
 
 
 def files_at_ref(ref: str) -> set[str]:
@@ -477,7 +491,11 @@ def build_reproduction() -> list[Path]:
         "tex_distribution": _tex_distribution(pdflatex_path),
         "pinned_toolchain": {
             "pandoc": paper_toolchain.PANDOC["version"],
+            "pandoc_sha256": paper_toolchain.PANDOC["sha256"],
+            "pandoc_url": paper_toolchain.PANDOC["url"],
             "tinytex": paper_toolchain.TINYTEX["version"],
+            "tinytex_sha256": paper_toolchain.TINYTEX["sha256"],
+            "tinytex_url": paper_toolchain.TINYTEX["url"],
             "root": str(paper_toolchain.prefix()),
         },
         "papers": papers,
@@ -496,12 +514,13 @@ def build_reproduction() -> list[Path]:
 def write_manifests(ref: str, bundles: dict[str, list[Path]]) -> dict:
     """Per-record manifests and checksums, and the top-level manifest."""
     tree = files_at_ref(ref)
+    commit = resolved_commit(ref)
     manifest: dict = {
         "kind": "zenodo_deposit_manifest",
         "software_version": SOFTWARE_VERSION,
         "software_ref": ref,
-        "software_commit": resolved_commit(ref),
-        "software_tag_cut": False,
+        "software_commit": commit,
+        "software_tag_cut": release_commit() == commit,
         "records": {},
     }
 

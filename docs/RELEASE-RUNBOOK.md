@@ -83,6 +83,14 @@ published. Master has **not** been bumped to 0.16.1, so rule 10's guard is red;
 that is the one open item in this section, and the routes below are kept as the
 decision record rather than as pending instructions.
 
+**Reconciled later on 2026-12-04:** `SOFTWARE_REF` now names the tag's commit,
+`ea2a1d5`. The bundle had been archived from `fadece4`, three commits before the
+tag, so `01-software/` was not the tree the published record holds; it is now,
+the manifest's `software_tag_cut` is `true`, and the generated checklist says the
+software record already exists instead of telling the reader to mint one. That
+also means §2.5 and §2.7 agree with the record by construction rather than by a
+rebuild step. Do not publish `01-software/` as a second v0.16.0 record.
+
 **The tag is cut at the commit the deposit was built from, not at `HEAD`.** Until
 2026-12-04 this section said `git rev-parse HEAD`; the generated checklist said
 `14194deb5a6e53ebabd018086677fae739dbaff2`. The checklist was right.

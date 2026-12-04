@@ -16,7 +16,7 @@ LAYER = "static"
 import re
 from pathlib import Path
 
-from benchmarks import citation_cff
+import citation_cff
 
 REPO = Path(__file__).resolve().parent.parent
 CITATION = REPO / "CITATION.cff"

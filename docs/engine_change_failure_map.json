@@ -410,6 +410,30 @@
       "measured_on_that_build": false,
       "decision_if_positive": "If K1 improves by at least 0.10 relative to the 0.15.0 -0.623961 gap while K2 and K3 move no more than 0.05 absolute, keep the support-gated single-list admission and read the block as an improvement over 0.15.0 only (T1), never as a win over the strongest-of-grid comparator.",
       "decision_if_negative": "If K1 improves by less than 0.05, or a guard family moves by more than 0.05 absolute, retire support-gated admission as the carrier of the K1 gap and move the question to the candidate space and the ordering; do not re-tune the floor on the block that judged it."
+    },
+    {
+      "id": "M17",
+      "commits": [
+        "383ac35"
+      ],
+      "title": "The package version string moves to 0.16.1 and the record cites the 0.16.0 deposit",
+      "what_changed": "`organica/__init__.py` sets `__version__ = \"0.16.1\"`; `pyproject.toml`, `CITATION.cff` and `CHANGELOG.md` name the same unreleased tree version, and the citation names the published 0.16.0 record.",
+      "failure": {
+        "kind": "none",
+        "note": "A version-string bump records no failure: nothing in the engine's behaviour changes, so no falsifier can run on it."
+      },
+      "prior_measurement": "No cell has run on this build. The block that would measure 0.16.0 is M16, and its falsifier has not been granted; the bump itself measures nothing.",
+      "measured_on_that_build": false,
+      "mechanism": "None. `__version__` is a string the rest of the package reads; no admission law, ranking, cap, storage or scoring path moves, so no failure can mechanistically follow from it.",
+      "falsifier": "Nothing can falsify a version string. The engine's behaviour is pinned by `docs/engine_pin.json`, so the check is that no module under `organica/` other than `__init__.py` moved in this commit.",
+      "observables": [
+        "the engine module hashes in `docs/engine_pin.json`",
+        "the package version reported by `organica.__version__`"
+      ],
+      "decision_if_positive": "If the pin shows that only `organica/__init__.py` moved, the bump stays excluded: there is no failure to carry into the campaign.",
+      "decision_if_negative": "If any other module under `organica/` moved in the same commit, this is not a version bump: reopen it as a row with a named mechanism and a falsifier.",
+      "status": "excluded",
+      "reason": "This commit touches only the declared version string, not the engine: no admission law, ranking, cap or storage path moves, so there is no failure mechanism to register, no observable to falsify and no decision to make. The engine is byte-identical to the 0.16.0 build apart from the version constant; the behaviour that moved in 0.16.0 is M16."
     }
   ]
 }

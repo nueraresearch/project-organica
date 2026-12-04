@@ -11,7 +11,7 @@ module closes that gap with a real parse and a real schema:
   1.2.0 schema, vendored at ``benchmarks/cff-1.2.0.schema.json`` so the check
   is offline and pinned to the version this file declares.
 
-    python -m benchmarks.citation_cff [--file CITATION.cff] [--schema PATH]
+    python tests/citation_cff.py [--file CITATION.cff] [--schema PATH]
 
 Exit status is 0 when the file is valid and 1 otherwise, with one line per
 schema violation.

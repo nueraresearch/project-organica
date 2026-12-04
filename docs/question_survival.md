@@ -35,7 +35,7 @@ predates a later build.
 | cited paths that do not exist | 0 |
 
 Builds named anywhere in the reviewed evidence: `0.13.0`, `0.14.0`, `0.15.0`.
-Pinned build: `0.16.0`.
+Pinned build: `0.16.1`.
 
 ## States
 

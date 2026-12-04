@@ -27,10 +27,11 @@ anything, and all three are checked here.
 The software record used to be archived from the ``v0.10.0`` tag, and that
 was wrong in a way only check 1 could see: Paper 01 §4.10 cites two artifacts
 committed *after* that tag, so the deposit could not carry the evidence its
-own manuscript names.  The archive is now taken from a commit at version
-``0.12.0``; the checks below assert both halves of that — the cited artifacts
-are present now, and they really were absent from the tag, so the test would
-have failed before the fix.
+own manuscript names.  The archive is now taken from the ``v0.16.0`` tag's
+commit; the checks below assert both halves of that — the cited artifacts are
+present now, and they really were absent from the old tag, so the test would
+have failed before the fix.  A bundle is never taken from a commit that the
+version's tag does not name, because the record was minted from that tag.
 
 The test fails on a doctored manifest, so a passing run is not a formality.
 
@@ -170,11 +171,22 @@ def test_the_cited_artifact_check_covers_every_paper(manifest):
 
 
 def test_the_manifest_names_the_archived_commit(manifest):
-    """A version with no tag needs a commit, or the record names nothing."""
+    """The archive must be the commit the version's tag points at.
+
+    The software record was minted from the ``v0.16.0`` tag, so a bundle taken
+    from any other commit describes a tree the record does not hold.  When the
+    tag is absent (a fresh pin, or a shallow clone without tags) only the
+    commit's form can be checked, and ``software_tag_cut`` must say so.
+    """
     assert manifest["software_version"] == deposit_bundle.SOFTWARE_VERSION
     commit = manifest["software_commit"]
     assert len(commit) == 40 and all(c in "0123456789abcdef" for c in commit)
-    assert manifest["software_tag_cut"] is False
+    tagged = deposit_bundle.release_commit()
+    assert manifest["software_tag_cut"] is (tagged == commit)
+    if tagged:
+        assert commit == tagged, (
+            "the software archive is taken from %s, but v%s names %s"
+            % (commit, deposit_bundle.SOFTWARE_VERSION, tagged))
 
 
 def test_every_listed_file_exists_and_checksums(manifest):

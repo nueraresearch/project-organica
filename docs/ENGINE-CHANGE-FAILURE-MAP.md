@@ -13,8 +13,8 @@ names, so the map cannot drift from a measurement it does not hold.
 
 ## Coverage
 
-- **23** commits touched `organica` between `v0.9.0` and HEAD, and every one is claimed below.
-- **16** rows: **12** stay in the campaign, **4** are excluded.
+- **24** commits touched `organica` between `v0.9.0` and HEAD, and every one is claimed below.
+- **17** rows: **12** stay in the campaign, **5** are excluded.
 - A row stays only if it names a failure with an artifact, a mechanism, a falsifier,
   observables, a pre-change measurement, and two decisions that differ. A diagnostic whose
   two outcomes lead to the same place spends the resource and changes no design, so the
@@ -42,6 +42,7 @@ names, so the map cannot drift from a measurement it does not hold.
 | M14 | `a95305d`, `fdb505d` | Phase L harness defects fixed, release state documented | recorded failure in `docs/phase_l_results.md` | excluded |
 | M15 | `fb701f4` | The source-frequency denominator decays with the temporal graph (D3-PERSISTENCE-2) | recorded failure in `docs/D3-PERSISTENCE-SEED-VARYING-RESULT.md` | stays |
 | M16 | `3e2412f` | Prediction admission is support-gated and the stratified allocation is deleted | recorded failure in `docs/PHASE-K-REPLICATION-0.15.0-RESULT.md` | stays |
+| M17 | `383ac35` | The package version string moves to 0.16.1 and the record cites the 0.16.0 deposit | none recorded | excluded |
 
 ## M01 — The evidence lookback no longer returns the organism's own sleep rows (D2)
 
@@ -447,6 +448,31 @@ names, so the map cannot drift from a measurement it does not hold.
 **If it holds.** If K1 improves by at least 0.10 relative to the 0.15.0 -0.623961 gap while K2 and K3 move no more than 0.05 absolute, keep the support-gated single-list admission and read the block as an improvement over 0.15.0 only (T1), never as a win over the strongest-of-grid comparator.
 
 **If it does not.** If K1 improves by less than 0.05, or a guard family moves by more than 0.05 absolute, retire support-gated admission as the carrier of the K1 gap and move the question to the candidate space and the ordering; do not re-tune the floor on the block that judged it.
+
+
+## M17 — The package version string moves to 0.16.1 and the record cites the 0.16.0 deposit
+
+**Commits.** `383ac35`
+
+**What changed.** `organica/__init__.py` sets `__version__ = "0.16.1"`; `pyproject.toml`, `CITATION.cff` and `CHANGELOG.md` name the same unreleased tree version, and the citation names the published 0.16.0 record.
+
+**Failure.** A version-string bump records no failure: nothing in the engine's behaviour changes, so no falsifier can run on it.
+
+**Measured on that build.** no.
+
+**Pre-change measurement.** No cell has run on this build. The block that would measure 0.16.0 is M16, and its falsifier has not been granted; the bump itself measures nothing.
+
+**Mechanism.** None. `__version__` is a string the rest of the package reads; no admission law, ranking, cap, storage or scoring path moves, so no failure can mechanistically follow from it.
+
+**Falsifier.** Nothing can falsify a version string. The engine's behaviour is pinned by `docs/engine_pin.json`, so the check is that no module under `organica/` other than `__init__.py` moved in this commit.
+
+**Observables.** the engine module hashes in `docs/engine_pin.json`; the package version reported by `organica.__version__`
+
+**If it holds.** If the pin shows that only `organica/__init__.py` moved, the bump stays excluded: there is no failure to carry into the campaign.
+
+**If it does not.** If any other module under `organica/` moved in the same commit, this is not a version bump: reopen it as a row with a named mechanism and a falsifier.
+
+**Why it is not in the campaign.** This commit touches only the declared version string, not the engine: no admission law, ranking, cap or storage path moves, so there is no failure mechanism to register, no observable to falsify and no decision to make. The engine is byte-identical to the 0.16.0 build apart from the version constant; the behaviour that moved in 0.16.0 is M16.
 
 ## What this map does not establish
 

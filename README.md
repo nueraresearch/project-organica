@@ -2,6 +2,12 @@
 
 > ### What this project is doing now — 2026-12-04
 >
+> **Version 0.16.0 is the published record** (`v0.16.0`, tagged 2026-12-04; Zenodo
+> version DOI `10.5281/zenodo.24815247`, concept DOI `10.5281/zenodo.24815245`). The
+> package version in this tree is **0.16.1**, unreleased work on top of it;
+> `CITATION.cff` names that tree version, per
+> [`docs/CITATION-VERSION-POLICY.md`](docs/CITATION-VERSION-POLICY.md).
+>
 > **The live study is PAUSED** at 5,396 sleep cycles and stays paused. **V2 is not
 > cut**, and **V2–V5 are not run**.
 >

@@ -54,8 +54,8 @@ and that sentence has to be cut from the term sheet rather than left to be read 
 - **Ranking.** One list, sorted by temporal count with the current tie-breaks.
 - **Served.** `min(MAX_PREDICTIONS, M)`, where `M` is the number admitted. `MAX_PREDICTIONS` stays
   112; `transition_budget`, `cooccurrence_budget` and the backfill are deleted.
-- **Version.** 0.16.0 in `organica/__init__.py`, `pyproject.toml` and `CITATION.cff`, a CHANGELOG
-  entry, and `python -m benchmarks.engine_pin`.
+- **Version.** one number in `organica/__init__.py`, `pyproject.toml` and `CITATION.cff` (0.16.1
+  at present), a CHANGELOG entry, and `python -m benchmarks.engine_pin`.
 
 ## The count-separation preflight (the stop condition before any grant)
 

@@ -24,19 +24,21 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Fixed
 
-- **`CITATION.cff` names the released 0.16.0 instead of the unreleased tree, so the
-  citation resolves to a version that exists.** The file carried `version: 0.16.1`
-  with no `date-released` and the concept DOI, which describes a tree with no tag
-  and no record of its own — while this section's first bullet already said the
-  file "states the released 0.16.0". It now carries `version: 0.16.0`,
-  `date-released: 2026-12-04` (the `v0.16.0` tag date at `ea2a1d5`), the version DOI
-  `10.5281/zenodo.24815247` as `doi`, and both DOIs in `identifiers` with their
-  roles; the comment names the version the file cites and says the tree is 0.16.1
-  unreleased. `tests/test_versioning.py` now keeps `organica.__version__` and
-  `pyproject.toml` equal and checks the citation against the dated changelog entry
-  it names, rather than against the working tree. `zenodo/software-v0.16.0.json`'s
-  title loses its version prefix and is now the same neutral title as
-  `.zenodo.json`, which is the title the live record carries.
+- **`CITATION.cff` names the working tree's version, and the released record it sits
+  on is named in its identifiers.** The file carried `version: 0.16.1` with no
+  `date-released` and the concept DOI, which is the right shape for an unreleased
+  tree, but this section's first bullet and `docs/RELEASE-LINE.md` described it as
+  citing the released 0.16.0, so the description and the file disagreed. The file
+  now states what the tree is: `version: 0.16.1`, no `date-released` (there is no
+  0.16.1 release), the concept DOI `10.5281/zenodo.24815245` as `doi`, and both DOIs
+  in `identifiers` with their roles — `10.5281/zenodo.24815247` labelled the
+  published 0.16.0 record's version DOI. The comment names the release the tree
+  sits on. `tests/test_versioning.py` asserts `organica.__version__`,
+  `pyproject.toml` and `CITATION.cff` agree; `tests/test_citation_cff.py` reads the
+  changelog heading and requires the concept DOI while the heading says
+  `(unreleased)` — the version DOI once it names a release.
+  `zenodo/software-v0.16.0.json`'s title loses its version prefix and is now the
+  same neutral title as `.zenodo.json`, which is the title the live record carries.
 
 ## [0.16.0] — 2026-12-04
 

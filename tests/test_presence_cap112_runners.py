@@ -14,16 +14,18 @@ import pytest
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
+import organica  # noqa: E402
 from benchmarks import presence_cap112_runners as runners  # noqa: E402
 
 
 def test_the_shipped_build_fails_the_preflight_and_the_gate_still_fires():
-    # R1: the records are frozen on 0.15.0, so the shipped 0.16.0 build must not satisfy their
-    # preflight. The open path is proved on an injected condition, the same path a met
-    # prerequisite would take.
+    # R1: the records are frozen on 0.15.0, so the shipped build -- whatever version the
+    # package reports now -- must not satisfy their preflight. The open path is proved on an
+    # injected condition, the same path a met prerequisite would take.
     problems = runners.preflight()
-    assert problems, "a 0.16.0 build must not satisfy the 0.15.0 records' preflight"
-    assert any("0.16.0" in problem for problem in problems), problems
+    assert problems, (
+        "a %s build must not satisfy the 0.15.0 records' preflight" % organica.__version__)
+    assert any(organica.__version__ in problem for problem in problems), problems
     with pytest.raises(SystemExit) as refused:
         runners.refuse()
     assert "REFUSED" in str(refused.value)

@@ -14,19 +14,35 @@ A row passes only when both hold:
   (b) the artifact's value rounds to exactly the quoted string at the
       quoted precision (integers must match exactly).
 
-Rows hold three kinds of evidence. Most read a committed artifact by field
-path. A few read a fixed historical commit (the sleep split's ``numstat``,
+Rows hold three kinds of evidence. Most read a committed artifact by
+field path. A few read a fixed historical commit (the sleep split's ``numstat``,
 the pre-sweep documents) -- those are stable because the commit is.
 Figures with no artifact behind them are recorded as ``None`` rather than
 silently dropped: the section claims things the repository does not
 measure, and the check says so instead of inventing provenance.
+
+A ``git clone --depth 1`` carries none of those commits. The rows that need
+one then assert the half that lives in the tree -- that the changelog still
+quotes the figure -- and record the figure as declared, in
+``HISTORY_FIGURES``; ``test_a_shallow_clone_declares_the_figures_it_cannot_verify``
+pins that set both ways, so a figure cannot start depending on history
+without being named, and a full clone must still check every one of them
+against its commit. The declared figures are the ones whose only source is
+a commit object: the sleep split's ``2,400`` and ``2,313`` and its module
+list, the pre-sweep ``four places``, the engine audit's live lower bounds
+(``20 commits (git)``, ``3,043 (git)``, ``1,791 (git)``, ``nine files (git)``),
+and the release-gate counts ``747d3dd``, ``1f9f713``, ``67``, ``0``, ``126``,
+``123``, ``146``, ``42`` and the commit ids ``7becdb5`` and ``3c9948e``.
 
 Two numbers that would otherwise rot are read from the record instead of
 from live state: the engine audit's ``20 commits`` is compared with the
 audit artifact (with git checked only as a lower bound, so later engine
 work cannot fail a historical sentence), and the dropped stashes are read
 from the note that inventoried them, because the objects they name are
-unreachable and absent from a fresh clone.
+unreachable and absent from a fresh clone. The manual's Git row is read
+at ``1f9f713`` for the same reason -- it said ``0.13.0`` when the sweep
+wrote it and has since moved on to the released ``0.16.0`` -- while a
+second row checks the live copy still names the package version.
 
 A control mutates one quoted figure in a copy of the entry text and
 asserts the check reports it: a figure guard that cannot fire is not a
@@ -44,6 +60,7 @@ import statistics
 import subprocess
 from pathlib import Path
 
+import organica
 from organica import SleepService
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,6 +109,54 @@ def _git(*args: str) -> str:
     return proc.stdout
 
 
+def _sweep_git_row_cells() -> tuple[str, str]:
+    """The manual Git row's before/after, from the sweep's own table.
+
+    The 2026-11-09 sweep is the record of what the row said and what it was
+    corrected to, and the note is committed, so this read needs no git history
+    at all. Reading the row from commit ``1f9f713`` would give the same text
+    and would fail wherever that commit is not in the clone.
+    """
+    sweep = (ROOT / "docs/VERSION-STATE-SWEEP-2026-11-09.md").read_text(encoding="utf-8")
+    row = next((ln for ln in sweep.splitlines()
+                if ln.startswith("| `docs/USER-MANUAL.md`, Git status row")), "")
+    cells = [cell.strip() for cell in row.strip("|").split("|")]
+    return (cells[1], cells[2]) if len(cells) >= 3 else ("", "")
+
+
+def _live_git_row() -> str:
+    """The manual's Git status row as the tree carries it now."""
+    return next((ln for ln in (ROOT / "docs/USER-MANUAL.md").read_text(
+        encoding="utf-8").splitlines() if ln.startswith("| Git |")), "")
+
+
+#: The commits and tags the 0.13.0 figures are read from. A ``git clone --depth 1``
+#: carries none of them, so a row that needs one still checks the half that lives
+#: in the tree -- that the changelog quotes the figure -- and records the figure
+#: as declared rather than dropping it. ``HISTORY_FIGURES`` is the complete set:
+#: ``test_a_shallow_clone_declares_the_figures_it_cannot_verify`` compares the
+#: declarations against it, so a figure that starts depending on history cannot
+#: leave the check quietly.
+HISTORY_REFS = ("1f9f713^", "1f9f713", "7becdb5", "v0.9.0", "747d3dd",
+                "v0.12.0", "3c9948e")
+
+HISTORY_FIGURES = (
+    "four places", "2,400", "2,313", "four sleep modules", "7becdb5",
+    "20 commits (git)", "3,043 (git)", "1,791 (git)", "nine files (git)",
+    "747d3dd", "1f9f713", "67", "0", "126", "123", "146", "42", "3c9948e",
+)
+
+
+def _ref_present(ref: str) -> bool:
+    """True when this clone can resolve ``ref`` to a commit."""
+    proc = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+                          cwd=ROOT, capture_output=True, text=True)
+    return proc.returncode == 0
+
+
+HAVE_HISTORY = all(_ref_present(ref) for ref in HISTORY_REFS)
+
+
 def _rounds_to(actual, quoted: str) -> bool:
     q = quoted.replace(",", "").lstrip("+")
     decimals = len(q.split(".")[1]) if "." in q else 0
@@ -131,6 +196,20 @@ def _check(entries: str) -> list[dict]:
     """Every row: the figure, its source, the artifact's actual value, verdict."""
     rows: list[dict] = []
 
+    def declare(figure: str, source: str, ref: str, quoted: str) -> None:
+        """Record a figure whose value needs a commit this clone does not have.
+
+        The row does not vanish and does not pass silently: it still asserts
+        that the changelog quotes ``quoted``, and it says the value itself needs
+        ``ref``. In a full clone ``declare`` is never reached.
+        """
+        rows.append({
+            "figure": figure, "source": source,
+            "actual": f"not checkable: {ref} absent (shallow clone)",
+            "ok": quoted in entries,
+            "note": f"the changelog still quotes {quoted!r}; the value needs {ref}",
+        })
+
     def add(figure: str, source: str, actual, ok, note: str = "") -> None:
         present = True
         if isinstance(ok, bool) and re.fullmatch(r"[-+]?[\d,]+(\.\d+)?", figure):
@@ -157,26 +236,48 @@ def _check(entries: str) -> list[dict]:
             break
     add("Six current-state claims", "docs/VERSION-STATE-SWEEP-2026-11-09.md, correction table",
         len(corrections), len(corrections) == 6)
-    readme_old = _git("show", "1f9f713^:README.md")
-    changelog_old = _git("show", "1f9f713^:CHANGELOG.md")
-    manual_old = _git("show", "1f9f713^:docs/USER-MANUAL.md").splitlines()
-    manual_phase_m = sum(1 for ln in manual_old
-                         if "stays untagged" in ln and "Audit trace (Phase M)" not in ln)
-    places = readme_old.count("stays untagged") + changelog_old.count("stays untagged") + manual_phase_m
-    add("four places", "git show 1f9f713^:{README.md,CHANGELOG.md,USER-MANUAL.md}",
-        places, places == 4,
-        "README 2 + CHANGELOG 1 + manual Phase M 1; the manual's audit-trace status row "
-        "is a different claim")
+    if HAVE_HISTORY:
+        readme_old = _git("show", "1f9f713^:README.md")
+        changelog_old = _git("show", "1f9f713^:CHANGELOG.md")
+        manual_old = _git("show", "1f9f713^:docs/USER-MANUAL.md").splitlines()
+        manual_phase_m = sum(1 for ln in manual_old
+                             if "stays untagged" in ln and "Audit trace (Phase M)" not in ln)
+        places = (readme_old.count("stays untagged")
+                  + changelog_old.count("stays untagged") + manual_phase_m)
+        add("four places", "git show 1f9f713^:{README.md,CHANGELOG.md,USER-MANUAL.md}",
+            places, places == 4,
+            "README 2 + CHANGELOG 1 + manual Phase M 1; the manual's audit-trace status row "
+            "is a different claim")
+    else:
+        declare("four places", "git show 1f9f713^:{README.md,CHANGELOG.md,USER-MANUAL.md}",
+                "1f9f713^", "four places")
     facts = (ROOT / "docs/FACTS-SHEET.md").read_text(encoding="utf-8")
     add("AA27", "docs/FACTS-SHEET.md", "AA27" in facts, "AA27" in facts)
     changelog_now = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     add("0.12.1", "CHANGELOG.md 0.12.1 heading",
         "superseded by 0.13.0" in changelog_now,
         "## [0.12.1] — (unreleased; superseded by 0.13.0)" in changelog_now)
-    git_row = next((ln for ln in (ROOT / "docs/USER-MANUAL.md").read_text(
-        encoding="utf-8").splitlines() if ln.startswith("| Git |")), "")
-    add("0.13.0", "docs/USER-MANUAL.md Git status row",
-        "0.13.0" in git_row, "0.13.0" in git_row and "0.12.1" not in git_row)
+    # The 0.13.0 entry says the sweep left the manual's Git row naming 0.13.0.
+    # That is a dated statement about what the sweep corrected, not a live one:
+    # the row has since moved to the released 0.16.0 and the 0.16.1 tree,
+    # correctly. Both halves are read from artifacts in the tree, so the check
+    # does not need commit 1f9f713 (or any history) to be present: the figure
+    # from the changelog sentence, the value from the sweep's own correction
+    # table. The live row is still checked -- against the package version the
+    # repository declares now -- so a manual that drifts from the version does
+    # not pass by being historical.
+    before, after = _sweep_git_row_cells()
+    quoted = re.search(r"it now names `([0-9]+\.[0-9]+\.[0-9]+)`", entries, re.I)
+    add(quoted.group(1) if quoted else "0.13.0",
+        "CHANGELOG.md 0.13.0 Git-row sentence vs docs/VERSION-STATE-SWEEP-2026-11-09.md",
+        after,
+        quoted is not None and "0.13.0" in after and quoted.group(1) == "0.13.0"
+        and "0.12.1" in before,
+        "the sweep's correction must read 0.13.0, and the changelog must quote it")
+    git_row_now = _live_git_row()
+    add("the package version", "docs/USER-MANUAL.md Git status row, live",
+        organica.__version__, organica.__version__ in git_row_now,
+        "the live row must name the version organica/__init__.py declares")
 
     # --- E2. The test-count recorder keeps its recorded date ------------------
     test_count = (ROOT / "tests/test_test_count.py").read_text(encoding="utf-8")
@@ -359,25 +460,30 @@ def _check(entries: str) -> list[dict]:
         "entry quotes no measured figure; names fields and rules only")
 
     # --- E9. The sleep-path split is proven behaviour-preserving -------------
-    numstat = _git("show", "--numstat", "--format=", "7becdb5").strip().splitlines()
-    stats = {}
-    for line in numstat:
-        added_s, removed_s, path = line.split("\t")
-        stats[path] = (int(added_s), int(removed_s))
-    sleep_added, sleep_removed = stats["organica/sleep.py"]
-    add("2,400", "git show --numstat 7becdb5 -- organica/sleep.py",
-        sleep_removed, sleep_removed == 2400,
-        f"sleep.py: +{sleep_added}/-{sleep_removed}; the superseded 2,436 was the --stat "
-        f"changed-line total (+{sleep_added} and -{sleep_removed}), not lines removed")
-    moved = ["organica/sleep_extraction.py", "organica/sleep_selection.py",
-             "organica/sleep_synthesis.py", "organica/sleep_inquiry.py",
-             "organica/candidates.py"]
-    moved_added = sum(stats[p][0] for p in moved)
-    num("2,313", "git show --numstat 7becdb5, additions to the five new modules", moved_added)
-    add("four sleep modules", "git show --numstat 7becdb5, new module paths",
-        [p for p in moved if p in stats], all(p in stats for p in moved),
-        "module gains: " + ", ".join(f"{p.split('/')[-1]} +{stats[p][0]}"
-                                     for p in moved if p in stats))
+    if HAVE_HISTORY:
+        numstat = _git("show", "--numstat", "--format=", "7becdb5").strip().splitlines()
+        stats = {}
+        for line in numstat:
+            added_s, removed_s, path = line.split("\t")
+            stats[path] = (int(added_s), int(removed_s))
+        sleep_added, sleep_removed = stats["organica/sleep.py"]
+        add("2,400", "git show --numstat 7becdb5 -- organica/sleep.py",
+            sleep_removed, sleep_removed == 2400,
+            f"sleep.py: +{sleep_added}/-{sleep_removed}; the superseded 2,436 was the --stat "
+            f"changed-line total (+{sleep_added} and -{sleep_removed}), not lines removed")
+        moved = ["organica/sleep_extraction.py", "organica/sleep_selection.py",
+                 "organica/sleep_synthesis.py", "organica/sleep_inquiry.py",
+                 "organica/candidates.py"]
+        moved_added = sum(stats[p][0] for p in moved)
+        num("2,313", "git show --numstat 7becdb5, additions to the five new modules",
+            moved_added)
+        add("four sleep modules", "git show --numstat 7becdb5, new module paths",
+            [p for p in moved if p in stats], all(p in stats for p in moved),
+            "module gains: " + ", ".join(f"{p.split('/')[-1]} +{stats[p][0]}"
+                                         for p in moved if p in stats))
+    else:
+        for figure in ("2,400", "2,313", "four sleep modules"):
+            declare(figure, "git show --numstat 7becdb5", "7becdb5", figure)
     stale = []
     for path in ("CHANGELOG.md", "tests/test_sleep_split_equivalence.py"):
         for number, line in enumerate((ROOT / path).read_text(encoding="utf-8").splitlines(), 1):
@@ -393,8 +499,12 @@ def _check(entries: str) -> list[dict]:
     cycles_line = re.search(r"^CYCLES = (\d+)$", split_test, re.M).group(1)
     add("twelve cycles", "tests/test_sleep_split_equivalence.py CYCLES",
         cycles_line, cycles_line == "12")
-    add("7becdb5", "git cat-file -t 7becdb5", _git("cat-file", "-t", "7becdb5").strip(),
-        _git("cat-file", "-t", "7becdb5").strip() == "commit")
+    if HAVE_HISTORY:
+        add("7becdb5", "git cat-file -t 7becdb5",
+            _git("cat-file", "-t", "7becdb5").strip(),
+            _git("cat-file", "-t", "7becdb5").strip() == "commit")
+    else:
+        declare("7becdb5", "git cat-file -t 7becdb5", "7becdb5", "7becdb5")
 
     # --- E10. The engine guard was unlocked and re-baselined -----------------
     frozen = _frozen_engine_len()
@@ -408,26 +518,40 @@ def _check(entries: str) -> list[dict]:
     # The audit is a snapshot; later engine work must not fail a sentence
     # about what it found. Compare the changelog with the artifact, then
     # check git only as a lower bound on what the snapshot could have seen.
-    organica_stats = _git("diff", "--numstat", "v0.9.0..HEAD", "--", "organica/").strip().splitlines()
-    live_added = sum(int(ln.split("\t")[0]) for ln in organica_stats)
-    live_removed = sum(int(ln.split("\t")[1]) for ln in organica_stats)
-    live_commits = int(_git("rev-list", "--count", "v0.9.0..HEAD", "--", "organica/").strip())
+        
     audit_commits = _at(audit, "commits_touching_organica_since_freeze")
     add("20 commits", "docs/engine_version_audit.json .commits_touching_organica_since_freeze",
         audit_commits, audit_commits == 20)
-    add("20 commits (git)", "git rev-list --count v0.9.0..HEAD -- organica/",
-        live_commits, live_commits >= audit_commits,
-        "the snapshot cannot exceed git's live count; engine work after the audit raises "
-        "the live count without changing the recorded figure")
     num("3,043", "docs/engine_version_audit.json .insertions", _at(audit, "insertions"))
-    add("3,043 (git)", "git diff v0.9.0..HEAD -- organica/, insertions",
-        live_added, live_added >= _at(audit, "insertions"))
     num("1,791", "docs/engine_version_audit.json .deletions", _at(audit, "deletions"))
-    add("1,791 (git)", "git diff v0.9.0..HEAD -- organica/, deletions",
-        live_removed, live_removed >= _at(audit, "deletions"))
     add("nine files", "docs/engine_version_audit.json .files_changed",
-        _at(audit, "files_changed"),
-        _at(audit, "files_changed") == 9 and len(organica_stats) >= 9)
+        _at(audit, "files_changed"), _at(audit, "files_changed") == 9)
+    if HAVE_HISTORY:
+        organica_stats = _git("diff", "--numstat", "v0.9.0..HEAD", "--",
+                              "organica/").strip().splitlines()
+        live_added = sum(int(ln.split("\t")[0]) for ln in organica_stats)
+        live_removed = sum(int(ln.split("\t")[1]) for ln in organica_stats)
+        live_commits = int(_git("rev-list", "--count", "v0.9.0..HEAD",
+                                "--", "organica/").strip())
+        add("20 commits (git)", "git rev-list --count v0.9.0..HEAD -- organica/",
+            live_commits, live_commits >= audit_commits,
+            "the snapshot cannot exceed git's live count; engine work after the audit raises "
+            "the live count without changing the recorded figure")
+        add("3,043 (git)", "git diff v0.9.0..HEAD -- organica/, insertions",
+            live_added, live_added >= _at(audit, "insertions"))
+        add("1,791 (git)", "git diff v0.9.0..HEAD -- organica/, deletions",
+            live_removed, live_removed >= _at(audit, "deletions"))
+        add("nine files (git)", "git diff v0.9.0..HEAD -- organica/, file count",
+            len(organica_stats), len(organica_stats) >= 9)
+    else:
+        declare("20 commits (git)", "git rev-list --count v0.9.0..HEAD -- organica/",
+                "v0.9.0", "20 commits")
+        declare("3,043 (git)", "git diff v0.9.0..HEAD -- organica/, insertions",
+                "v0.9.0", "3,043")
+        declare("1,791 (git)", "git diff v0.9.0..HEAD -- organica/, deletions",
+                "v0.9.0", "1,791")
+        declare("nine files (git)", "git diff v0.9.0..HEAD -- organica/, file count",
+                "v0.9.0", "nine files")
     frozen_changed = _at(audit, "frozen_files_changed")
     add("two of the seven frozen ones", "docs/engine_version_audit.json .frozen_files_changed",
         f"{len(frozen_changed)} of {len(_at(audit, 'frozen_files_list'))}",
@@ -1069,24 +1193,36 @@ def _check(entries: str) -> list[dict]:
 
     # --- E43. The release gate records the published master ------------------
     release = (ROOT / "docs/RELEASE-GATE-0.13.0.md").read_text(encoding="utf-8")
-    pushed = int(_git("rev-list", "--count", "1f9f713..747d3dd"))
-    add("747d3dd", "docs/RELEASE-GATE-0.13.0.md section 3c; git rev-list 1f9f713..747d3dd",
-        _git("rev-parse", "747d3dd").strip()[:7],
-        "747d3dd" in release and pushed == 3,
-        "the tip the push moved to, and the three commits it carried")
-    add("1f9f713", "git rev-parse 1f9f713", _git("rev-parse", "1f9f713").strip()[:7],
-        _git("rev-parse", "1f9f713").strip().startswith("1f9f713"),
-        "the tip the gate record was read at")
-    after_pin = int(_git("rev-list", "--count", "6e0ff24..747d3dd"))
-    add("67", "git rev-list --count 6e0ff24..747d3dd", after_pin, after_pin == 67)
-    engine_touched = int(_git("rev-list", "--count", "6e0ff24..747d3dd", "--", "organica/"))
-    add("0", "git rev-list --count 6e0ff24..747d3dd -- organica/",
-        engine_touched, engine_touched == 0, "no engine commit since the pin")
-    after_release = int(_git("rev-list", "--count", "v0.12.0..747d3dd"))
-    add("126", "git rev-list --count v0.12.0..747d3dd", after_release, after_release == 126)
-    before_release = int(_git("rev-list", "--count", "v0.12.0..1f9f713"))
-    add("123", "git rev-list --count v0.12.0..1f9f713", before_release,
-        before_release == 123)
+    if HAVE_HISTORY:
+        pushed = int(_git("rev-list", "--count", "1f9f713..747d3dd"))
+        add("747d3dd", "docs/RELEASE-GATE-0.13.0.md section 3c; git rev-list 1f9f713..747d3dd",
+            _git("rev-parse", "747d3dd").strip()[:7],
+            "747d3dd" in release and pushed == 3,
+            "the tip the push moved to, and the three commits it carried")
+        add("1f9f713", "git rev-parse 1f9f713", _git("rev-parse", "1f9f713").strip()[:7],
+            _git("rev-parse", "1f9f713").strip().startswith("1f9f713"),
+            "the tip the gate record was read at")
+        after_pin = int(_git("rev-list", "--count", "6e0ff24..747d3dd"))
+        add("67", "git rev-list --count 6e0ff24..747d3dd", after_pin, after_pin == 67)
+        engine_touched = int(_git("rev-list", "--count", "6e0ff24..747d3dd",
+                                  "--", "organica/"))
+        add("0", "git rev-list --count 6e0ff24..747d3dd -- organica/",
+            engine_touched, engine_touched == 0, "no engine commit since the pin")
+        after_release = int(_git("rev-list", "--count", "v0.12.0..747d3dd"))
+        add("126", "git rev-list --count v0.12.0..747d3dd", after_release,
+            after_release == 126)
+        before_release = int(_git("rev-list", "--count", "v0.12.0..1f9f713"))
+        add("123", "git rev-list --count v0.12.0..1f9f713", before_release,
+            before_release == 123)
+    else:
+        declare("747d3dd", "docs/RELEASE-GATE-0.13.0.md section 3c; git rev-list",
+                "747d3dd", "747d3dd")
+        declare("1f9f713", "git rev-parse 1f9f713", "1f9f713", "1f9f713")
+        declare("67", "git rev-list --count 6e0ff24..747d3dd", "747d3dd", "67")
+        declare("0", "git rev-list --count 6e0ff24..747d3dd -- organica/",
+                "747d3dd", "0")
+        declare("126", "git rev-list --count v0.12.0..747d3dd", "v0.12.0", "126")
+        declare("123", "git rev-list --count v0.12.0..1f9f713", "v0.12.0", "123")
 
     # --- E44. The reopening tally, the Stage B block and the rerun plan -----
     reg = _load("docs/research_question_registry.json")
@@ -1142,22 +1278,34 @@ def _check(entries: str) -> list[dict]:
     overlap = _find_key(stage_b, "overlap_with_consumed")
     add("0", "docs/stage_b_protocol.json overlap_with_consumed",
         overlap, overlap == [], "the candidate block does not intersect the consumed seeds")
-    earlier_stage_b = json.loads(_git("show", "747d3dd^:docs/stage_b_protocol.json"))
-    earlier_proved = _find_key(earlier_stage_b, "disjoint_proved_against")
-    add("146", "git show 747d3dd^:docs/stage_b_protocol.json disjoint_proved_against",
-        earlier_proved, earlier_proved == 146)
+    if HAVE_HISTORY:
+        earlier_stage_b = json.loads(_git("show", "747d3dd^:docs/stage_b_protocol.json"))
+        earlier_proved = _find_key(earlier_stage_b, "disjoint_proved_against")
+        add("146", "git show 747d3dd^:docs/stage_b_protocol.json disjoint_proved_against",
+            earlier_proved, earlier_proved == 146)
+    else:
+        declare("146", "git show 747d3dd^:docs/stage_b_protocol.json "
+                "disjoint_proved_against", "747d3dd^", "146")
 
     # --- E45. Every entry pinned, every override invoked --------------------
-    at_commit = _git("show", "3c9948e:CHANGELOG.md")
-    start = at_commit.index(VERSION_HEADING)
-    stop = at_commit.index("\n## [", start + len(VERSION_HEADING))
-    pinned_entries = re.findall(r"^### ", at_commit[start:stop], re.M)
-    add("42", "git show 3c9948e:CHANGELOG.md, 0.13.0 headings", len(pinned_entries),
-        len(pinned_entries) == 42)
+    if HAVE_HISTORY:
+        at_commit = _git("show", "3c9948e:CHANGELOG.md")
+        start = at_commit.index(VERSION_HEADING)
+        stop = at_commit.index("\n## [", start + len(VERSION_HEADING))
+        pinned_entries = re.findall(r"^### ", at_commit[start:stop], re.M)
+        add("42", "git show 3c9948e:CHANGELOG.md, 0.13.0 headings", len(pinned_entries),
+            len(pinned_entries) == 42)
+    else:
+        declare("42", "git show 3c9948e:CHANGELOG.md, 0.13.0 headings",
+                "3c9948e", "42")
     add("0", "tests/test_changelog_figures.py UNCOVERED_ENTRIES",
         len(UNCOVERED_ENTRIES), len(UNCOVERED_ENTRIES) == 0)
-    add("3c9948e", "git cat-file -t 3c9948e", _git("cat-file", "-t", "3c9948e").strip(),
-        _git("cat-file", "-t", "3c9948e").strip() == "commit")
+    if HAVE_HISTORY:
+        add("3c9948e", "git cat-file -t 3c9948e",
+            _git("cat-file", "-t", "3c9948e").strip(),
+            _git("cat-file", "-t", "3c9948e").strip() == "commit")
+    else:
+        declare("3c9948e", "git cat-file -t 3c9948e", "3c9948e", "3c9948e")
 
     return rows
 
@@ -1175,6 +1323,31 @@ def test_every_0130_changelog_figure_matches_its_artifact():
     assert len(checked) >= 100, f"only {len(checked)} figures were checked"
     failures = _failures(entries)
     assert not failures, "0.13.0 changelog figures drifted from their artifacts:\n" + "\n".join(failures)
+
+
+def test_a_shallow_clone_declares_the_figures_it_cannot_verify():
+    """History-only rows must be declared, not dropped or passed silently.
+
+    A ``git clone --depth 1`` carries none of ``HISTORY_REFS``. The rows that
+    need one still assert that the changelog quotes its figure -- the half that
+    lives in the tree -- and are recorded as declared. This test pins the set
+    to ``HISTORY_FIGURES``, so a figure cannot start depending on history
+    without being named, and a full clone must check every one of them.
+    """
+    rows = _check(_entries())
+    declared = {row["figure"] for row in rows
+                if str(row["actual"]).startswith("not checkable:")}
+    if HAVE_HISTORY:
+        assert declared == set(), (
+            "history is present, so every figure must be checked against it: %s"
+            % sorted(declared))
+        return
+    assert declared == set(HISTORY_FIGURES), (
+        "shallow-clone declarations drifted from HISTORY_FIGURES: %s vs %s"
+        % (sorted(declared), sorted(set(HISTORY_FIGURES))))
+    for row in rows:
+        if str(row["actual"]).startswith("not checkable:"):
+            assert row["ok"], row
 
 
 def test_the_figure_check_fires_when_a_quoted_number_drifts():

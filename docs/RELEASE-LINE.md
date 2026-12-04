@@ -21,7 +21,7 @@ exact number is fixed when the release is cut, and that is the owner's decision.
 
 ## What this note does not change
 
-The package version is **0.16.1** (unreleased, on top of the released 0.16.0) and the engine stays pinned at that version. `organica.__version__` and `pyproject.toml` agree at **0.16.1**; `CITATION.cff` names the released **0.16.0** with its tag date and version DOI, because a citation must resolve to a release rather than to a branch. No tag is moved. A bump to 0.20.0 is a future
+The package version is **0.16.1** (unreleased, on top of the released 0.16.0) and the engine stays pinned at that version. `organica.__version__`, `pyproject.toml` and `CITATION.cff` all agree at **0.16.1** — so a reader who cites the file and installs the tree gets the same number — and the published **0.16.0** record, its tag date and version DOI are named in the citation's `identifiers`, with the concept DOI as its top-level `doi` until 0.16.1 is released. Which version the citation names, and the checks that enforce it, is the standing [`CITATION-VERSION-POLICY.md`](CITATION-VERSION-POLICY.md), so a bump does not re-open it. No tag is moved. A bump to 0.20.0 is a future
 release action: it needs the owner's decision, the three declarations updated together, a changelog entry, and — because the
 engine files are pinned — the pin updated in the same recorded act (AGENTS.md rule 10).
 

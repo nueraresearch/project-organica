@@ -4110,7 +4110,7 @@
     "self_artifact_excluded": "docs/stage_b_protocol.json, docs/stage_b_allocation.json, docs/stage_b_allocation_0.16.0.json and docs/stage_b_runner.json, because each records this block and would otherwise overlap it; plus docs/cross_context_reuse_benchmark_earned.json and docs/cross_context_reuse_priming_provenance.json, which re-measure the block already consumed by docs/cross_context_reuse_benchmark.json; plus docs/a1_seed_reservations.json, a registry of reserved-but-unspent blocks: an integer there is a reservation, not a consumed seed",
     "harvest_rule": "every integer under a key naming a seed, including integers held in lists; the earlier walker missed list-held seeds and undercounted the corpus",
     "scan_outside_docs": {
-      "files_scanned": 10,
+      "files_scanned": 18,
       "with_seed_keys": {},
       "overlap_with_block": [],
       "note": "The same rule run over the rest of the tree, so the width of the scan is measured rather than assumed. A file outside docs/ that names a seed in the block appears here instead of being missed silently."
@@ -4218,8 +4218,8 @@
     "status_field_as_published": "provisional. The block's size is withheld pending independent review, and the reviewer is to see the 48-world floor and the attenuation table together, not the floor alone."
   },
   "no_engine": "No engine ran to write this artifact: no seed was spent, no world was generated and no coefficient was computed here. The 0.9.0 block's 720-world run is a separate artifact (docs/stage_b_runner.json); no 0.16.0 world has run.",
-  "engine_version": "0.16.0",
-  "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
-  "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+  "engine_version": "0.16.1",
+  "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+  "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
   "runner": "__main__"
 }

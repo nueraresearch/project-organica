@@ -111,3 +111,37 @@ def test_check_catches_a_file_that_changed_after_the_set_was_built(
     (out / "02-paper-01" / "01.md").unlink()
     assert any("missing: 02-paper-01/01.md" in line
                for line in zenodo_upload.check())
+
+
+def test_a_published_record_is_never_told_to_publish_again(tmp_path, monkeypatch):
+    """A tagged version's checklist must say the record exists, and the check
+    must fail on a checklist that reverted to the mint instruction.
+
+    The failure this prevents is concrete: the software record is minted at the
+    tag, so a generated set that still says "publish a release at the deposit
+    commit" would send the owner to create a second, competing record whose
+    files cannot be withdrawn.
+    """
+    out = _workspace(tmp_path, monkeypatch)
+    manifest_path = tmp_path / "deposit" / "MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["software_tag_cut"] = True
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    payload = zenodo_upload.build()
+    assert payload["software_tag_cut"] is True
+    text = (out / "README.md").read_text(encoding="utf-8")
+    assert "already published" in text
+    assert "when a release is published at commit" not in text
+    assert "mints it in one action" not in text
+
+    # The checker resolves the tag live; make it agree with the manifest, then
+    # hand it a checklist that tells the reader to publish the release.
+    monkeypatch.setattr(zenodo_upload.deposit_bundle, "release_commit",
+                        lambda *a, **k: manifest["software_commit"])
+    doctored = text.replace("The software record **already exists**",
+                            "The software record goes first: publishing a GitHub "
+                            "release at the deposit commit mints it in one action")
+    (out / "README.md").write_text(doctored, encoding="utf-8")
+    problems = zenodo_upload.check()
+    assert any("already published" in line for line in problems), problems

@@ -11,26 +11,21 @@ abstract: >-
   provenance, cognitive isolation, grounded dreaming, epistemic attention, and
   natural selection.
 type: software
-version: 0.16.0
-# This file names the **released** software record, because that is what a
-# citation resolves to. 0.16.0 was tagged `v0.16.0` at commit `ea2a1d5` on
-# 2026-12-04, and the GitHub release thereof minted the Zenodo software record
-# 10.5281/zenodo.24815247 (concept DOI 10.5281/zenodo.24815245). The working tree
-# carries package version 0.16.1 as unreleased work on top of it
-# (`pyproject.toml`, `organica/__init__.py`); 0.16.1 has no tag and no DOI of
-# its own, so `version`, `date-released` and `doi` here name the release this
-# file cites, not the state of `master`. The engine has advanced past the v0.9.0
-# freeze (see CHANGELOG.md and docs/V1-FREEZE.md); v0.9.0 remains the archival
-# reference for the frozen Organica 1 engine alone.
-date-released: "2026-12-04"
+version: 0.16.1
+# Names the version in this tree: `organica.__version__` and `pyproject.toml`
+# must agree with it (AGENTS rule 10). 0.16.1 is unreleased work on top of the
+# published 0.16.0 record -- tag `v0.16.0` at `ea2a1d5`, released 2026-12-04,
+# version DOI 10.5281/zenodo.24815247 -- so it has no `date-released`; the
+# top-level `doi` is the concept DOI and the record is named under `identifiers`.
+# Policy: docs/CITATION-VERSION-POLICY.md.
 license: Apache-2.0
 repository-code: "https://github.com/nueraresearch/project-organica"
 url: "https://github.com/nueraresearch/project-organica"
-doi: "10.5281/zenodo.24815247"
+doi: "10.5281/zenodo.24815245"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24815247"
-    description: "Version DOI of the release this file names (v0.16.0, released 2026-12-04)"
+    description: "Version DOI of the latest published record (v0.16.0, released 2026-12-04)"
   - type: doi
     value: "10.5281/zenodo.24815245"
     description: "Concept DOI for the Project Organica software record (all versions)"

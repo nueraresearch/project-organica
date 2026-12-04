@@ -2,7 +2,7 @@
   "kind": "question_survival",
   "date": "2026-11-09",
   "note": "Derived from the registry, the decisions index and the engine-version audit. No status is changed and no engine is run.",
-  "pinned_version": "0.16.0",
+  "pinned_version": "0.16.1",
   "populations": {
     "open": 32,
     "future": 6,

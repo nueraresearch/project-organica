@@ -71,7 +71,7 @@
     }
   ],
   "dependency_baseline": {
-    "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+    "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
     "records": {
       "claim:C001": {
         "docs/V1-SYNTHESIS.md": "66b1a864d933c7639682206c4ccec36e15ed9cf4807180321cfff97679973503"
@@ -136,7 +136,7 @@
       "decision:DECISION-0X-ENGINEERING-CHARTER": {
         "docs/0X-ENGINEERING-CHARTER.md": "a76d074b418450a48cc1aaafdde1f7ea0442846d7d175225fee456248104c73b",
         "ROADMAP.md": "4cfa17c36335db7f0c139654a0e38fc0fa2eeb439fa7eedcfcb58ae17e4971d6",
-        "CHANGELOG.md": "79a0b33d95a34725238011dc320803ee0fe45f72e119b960e6b34a5841b777bd"
+        "CHANGELOG.md": "5fb31b58c000e87b37932002b50be255b32b44b12f24e69f59c7f7ccf1b21057"
       },
       "decision:DECISION-A1-C1-CEILING": {
         "docs/A1-C1-CEILING-CONFLICT.md": "05be084f5606ef102e8c27259fd13555524fe6051274cc5ca5e55cbd18d168ac",
@@ -235,7 +235,7 @@
         "docs/presence_conversion_2_n3_tables.json": "458936c668bb72ae3ca0d4978c88a76dd334dde2c7161714a71b67f4610bb416",
         "docs/DECISION-CAP-LEVEL.md": "cf91094504306cbdea9cab9dbe1e96834ac554cd7c814437218b42fc36103a89",
         "docs/LANDING-0.15.0.md": "32cf58ea796b382eaee0b5f1d449f31468384500032a5bf862bcbe357d815f73",
-        "docs/presence_band_rank_prereg.json": "6d1c7d0b9f9c04e3fa0ec5e8be71a4d302038abd79f9100983a75b697e7d4090",
+        "docs/presence_band_rank_prereg.json": "c49b5a7dfab0fbcd5e80b3198b8c0aa67b30f5ddfdacc15196a520ff5fcdf0d8",
         "docs/PRESENCE-BAND-RANK-PREREGISTRATION.md": "33c362ee4bc089c8a5226b0b2489495b97ef8ef867ab4ba661228bf9d6f9dfdd",
         "docs/presence_band_rank_run.json": "7910d4a55c47f27be121b4b0ec5208b25e0b7df6f9a95851223f4b5b7930824a",
         "docs/PRESENCE-BAND-RANK-RESULT.md": "a323022f3151215c8e6d1e9b718af7ceb057c96482e1a60e6c66c3749f0989f7",
@@ -253,14 +253,14 @@
         "docs/CAP-DECISION-BRIEF.md": "5b75a5871da40a9ac483aa1ac916bbf4a8b033d670e329fc12f3ac1b69189701",
         "docs/presence_cap_run.json": "483461ebaee8b3e5ad75c3908bf8bded4fb4651559835c08363f3ef360764312",
         "docs/PRESENCE-CAP-RESULT.md": "97c782ce2264b2eabcf9aa8b330150a4b186bf04f1e89109d646678c3532e503",
-        "docs/block_canaries.json": "118bb148c7494023205dd4f3dbc0e68e019aab7f16024ddc917b1fe2d64c45f6",
+        "docs/block_canaries.json": "249686f7a9ae9ecb63e765a5dde644aff343443a22501b39ade3e9c4b9c10189",
         "docs/PRESENCE-REBUILD-PLAN.md": "98e7c9bdb9319db66247bb92976d91eb3ff90defc7bc619de02953943cb3301b",
         "docs/DECISION-CAP-LEVEL.md": "cf91094504306cbdea9cab9dbe1e96834ac554cd7c814437218b42fc36103a89"
       },
       "decision:DECISION-CAP-SEMANTICS": {
         "docs/CAP-DECISION-BRIEF.md": "5b75a5871da40a9ac483aa1ac916bbf4a8b033d670e329fc12f3ac1b69189701",
         "docs/presence_cap_run.json": "483461ebaee8b3e5ad75c3908bf8bded4fb4651559835c08363f3ef360764312",
-        "docs/block_canaries.json": "118bb148c7494023205dd4f3dbc0e68e019aab7f16024ddc917b1fe2d64c45f6",
+        "docs/block_canaries.json": "249686f7a9ae9ecb63e765a5dde644aff343443a22501b39ade3e9c4b9c10189",
         "docs/DECISION-CAP-SEMANTICS.md": "07308f3ede65ed8de374582da322b92d34ab5819d8085dcdc993887afe31f979"
       },
       "decision:DECISION-DENSITY-EXCLUSION": {
@@ -278,7 +278,7 @@
         "docs/D3-PERSISTENCE-G1-RECALIBRATED-RESULT.md": "5b485b179df6e4cff01d4007880f3aca392f2184b32bd4ec9234dac7a677a57d",
         "docs/d3_persistence_g1_recalibrated_run.json": "0f587c2dd279b28d19638d0d6c657660f89aa74870c3ab38d3b540c2266b011c",
         "docs/claim_ledger.json": "dcbcbbf79f5d0d6b6885949ce79ea7de0979c31aeb5a9f7876d298bf9f4d242f",
-        "docs/ENGINE-CHANGE-AUDIT.md": "030e709fccd62ede04158dc4a51ba8b41b9044db57eb7ece22ce40678e341746"
+        "docs/ENGINE-CHANGE-AUDIT.md": "ca0b2e3691020d5a4b96f7d34816800bbcdba4d534a300faa6d82ecb454ab8c2"
       },
       "decision:DECISION-G1-WITNESS": {
         "docs/DECISION-G1-WITNESS.md": "123f874535cc9452e1de8097fc6a8d6b5c0b30d219fd2315d04f2b9be740ce8d",
@@ -287,7 +287,7 @@
         "docs/d3_persistence_seed_varying_run.json": "4f0c25b565c625e8d5253e05eba386446721ab768e843566113f428989237e44",
         "docs/D3-PERSISTENCE-SEED-VARYING-RESULT.md": "362322d7b266853a41ac28300726d081c7fc0ca73c757bb7a768ee1baebb4f2f",
         "docs/tier1_preflight.json": "924cd68ac934f152b4a480d887708b19bfdeea36a1463ec956a450a73424a729",
-        "docs/engine_pin.json": "f2661bd38b648a38da28f5f2a7ba0c66de8389d0d82fca6ccc734aee304676d1"
+        "docs/engine_pin.json": "2f9579bff6a943544a5ec1416264577bc2e714daa7da0dfb5797ee381efd4586"
       },
       "decision:DECISION-PERSISTENCE-INTERVENTION": {
         "docs/t1b_persistence_off_run.json": "ae218d40d6517bb244279c0108559651f1820a49ace8d847f1e72cc16d7d17ca",
@@ -335,7 +335,7 @@
       "decision:DECISION-V2-CHARTER": {
         "docs/claim_ledger.json": "dcbcbbf79f5d0d6b6885949ce79ea7de0979c31aeb5a9f7876d298bf9f4d242f",
         "docs/DECISION-V2-SCOPE.md": "f575c5caac523445fa8a480829de2f9d7d95fbadc81a9291760ed4f5cbc7f03e",
-        "docs/ORGANICA-V2-DESIGN-BRIEF.md": "8a35e6a42d05e7613a152bc70bede293813cb130ca1260a7c6b354065fb8e5b5",
+        "docs/ORGANICA-V2-DESIGN-BRIEF.md": "f771928150ba70fd984cc0608001a9359871996cf039629c08b4a0f3f2ff0624",
         "docs/GATE13-RANKING-CRITERION.md": "155856ecb34b30aae035053148e931254cb2a964b63e4bcea84fbffa3422c951",
         "docs/BOTTLENECK-MAP.md": "7f05bb3388eb7600fc963c5f8ad6f6e544f80443cb4beb81611b384c2d6d16d4",
         "docs/functional_structure_confirmatory.json": "022f54a66ebf3c3ad038f24ca163726bd373f8781870da42539e51b78c14eb3c",
@@ -398,7 +398,7 @@
         "docs/V2-FIRST-EXPERIMENT-PREREGISTRATION.md": "1be11d417845a69f96800548b38c4f4311b5da9937efd0390d15c737aa8b5369",
         "benchmarks/v2_first_cell_runner.py": "9d25251e66d4c31b5dd6664604664d7e5396fa19b93c68191f204afe74eb9179",
         "tests/test_v2_first_cell_runner.py": "81a76c01007f7178133c299da5b10d86bca08fce56fc78de367579a66f82701b",
-        "CHANGELOG.md": "79a0b33d95a34725238011dc320803ee0fe45f72e119b960e6b34a5841b777bd"
+        "CHANGELOG.md": "5fb31b58c000e87b37932002b50be255b32b44b12f24e69f59c7f7ccf1b21057"
       },
       "decision:DECISION-V2-SCOPE": {
         "docs/V2-CAPACITY-DESIGN-BRIEF.md": "75e7688fd4deabda467069d63f8b7aaa2072311af8ac287fffe3d38b604f6b50",
@@ -444,7 +444,7 @@
         "docs/SUBSTRATE-REPAIR-PREREGISTRATION.md": "9ad7aeb790f355bc8c172fd1196e79151e55e6453070ecc23c19a9343fee0a23"
       },
       "prereg:T1B-PERSISTENCE-OFF": {
-        "docs/t1b_persistence_off_prereg.json": "c2568764efc53cfaf6ee5562b0eb41ad89370ee8b8e03de47cf0da5bca8a0189"
+        "docs/t1b_persistence_off_prereg.json": "e3df15681dce24efccda5de86d50dbcc198169d19f3a4fb3200c590b8c2cf1be"
       },
       "prereg:V2-FIRST-EXPERIMENT-PREREGISTRATION.md": {
         "docs/V2-FIRST-EXPERIMENT-PREREGISTRATION.md": "1be11d417845a69f96800548b38c4f4311b5da9937efd0390d15c737aa8b5369"
