@@ -110,7 +110,11 @@ tree.
 
 `.zenodo.json` at the repository root is the file Zenodo's GitHub integration
 reads when it mints a version DOI for a GitHub release. It carries the same
-creator, license and community as the software record.
+creator as the software record, but the integration does **not** apply its
+`license` or `communities` fields to the minted record — the published record's
+licence and community must be set in the dashboard. The tree's licence is dual:
+Apache-2.0 for the engine and campaign tooling, CC BY 4.0 for the written work,
+so a single `license` field cannot state it whole.
 
 ## The form, answered
 
@@ -183,8 +187,12 @@ nobody has asked for.
 **No GitHub release exists for v0.10.0 or for v0.12.0.** Cutting one is the
 owner's act and it is one step from publishing, so it was not done here. The
 repository's own statements say which thing they mean, so the gap is recorded
-rather than papered over: **0.12.0 is the latest cut version — dated and tagged
-at `5804e60` on 2026-11-06 — and v0.9.0 is the latest published release.** **Corrected 2026-11-29: the `v0.12.0` tag ref *is* on the remote.**
+rather than papered over: **0.16.0 is the latest cut version and the latest
+published release — tagged `v0.16.0` at `ea2a1d5` and released 2026-12-04 — and
+0.12.0 remains an earlier cut, dated and tagged at `5804e60` on 2026-11-06.**
+**Corrected 2026-12-04:** this paragraph said 0.12.0 was the latest cut version and
+v0.9.0 the latest published release; both were overtaken by the v0.16.0 release.
+**Corrected 2026-11-29: the `v0.12.0` tag ref *is* on the remote.**
 `git ls-remote --tags origin` returns `v0.12.0` (`df56bc2`, peeled to
 `5804e60`), so the earlier note that it stopped at `v0.10.0` plus
 `audit-trace-v1` is superseded. **A tag is still not a release.** No release

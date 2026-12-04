@@ -28,8 +28,9 @@ artifacts, and no tag through ``v0.12.0`` carries
 ``docs/self_sourced_reference.json``, which Paper 02's reference-rate
 paragraph cites.  ``SOFTWARE_REF`` names the commit at version ``0.16.0`` and
 the manifest records both the ref and its resolved commit SHA
-(``software_commit``); ``software_tag_cut`` is False because no tag is cut --
-tagging is a release act, not a packaging one.  Nothing here publishes
+(``software_commit``); ``software_tag_cut`` is False because this packaging step
+cuts no tag -- tagging is a release act, not a packaging one, and ``v0.16.0`` was
+cut at that commit on 2026-12-04, after the bundle was built.  Nothing here publishes
 anything.
 
 The file list is written to ``docs/ZENODO-DEPOSIT.md``'s sibling
@@ -66,7 +67,8 @@ OUT = REPO / ".scratch" / "deposit"
 #: The version the software record carries, and the ref it is archived from.
 #: ``0.16.0`` is the package version.  ``SOFTWARE_REF`` names the tree the
 #: archive is taken from -- a resolved commit, not a tag -- and the manifest
-#: records its resolved commit SHA and ``software_tag_cut: False``.
+#: records its resolved commit SHA and ``software_tag_cut: False`` (the bundle cuts no
+#: tag; ``v0.16.0`` was cut at that commit on 2026-12-04).
 SOFTWARE_VERSION = "0.16.0"
 SOFTWARE_REF = os.environ.get("ORGANICA_SOFTWARE_REF", "fadece48145a79ee8f74368fb86c35b25b1b4950")
 

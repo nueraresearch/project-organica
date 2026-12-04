@@ -77,6 +77,12 @@ If any item fails, the release stops and the failure is named. There is no
 
 ## 3. Which commit, and which route
 
+**Executed 2026-12-04:** the release was cut — tag `v0.16.0` at `ea2a1d5`, GitHub
+release, version DOI `10.5281/zenodo.24815247` — and the software record is
+published. Master has **not** been bumped to 0.16.1, so rule 10's guard is red;
+that is the one open item in this section, and the routes below are kept as the
+decision record rather than as pending instructions.
+
 **The tag is cut at the commit the deposit was built from, not at `HEAD`.** Until
 2026-12-04 this section said `git rev-parse HEAD`; the generated checklist said
 `14194deb5a6e53ebabd018086677fae739dbaff2`. The checklist was right.

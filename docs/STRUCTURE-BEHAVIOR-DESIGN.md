@@ -229,7 +229,7 @@ agree to within 0.052 (Monte-Carlo standard error up to 0.028). The closed form 
 work alone.
 
 *The result.* At a true relation of 0.50, the block needs **48** worlds per configuration
-to clear the 0.90 bar (p = 0.902). The full ladder is:
+to clear the 0.90 bar under the **analytic** construction (p = 0.902). The full ladder, also analytic, is:
 
 | True rank relation | 0.30 | 0.40 | 0.50 | 0.60 | 0.70 |
 | --- | --- | --- | --- | --- | --- |
@@ -247,8 +247,7 @@ would let the design pick its own effect size, which is exactly the defect §10 
 **No seed is allocated by this document; the block size is a decision for the record, not a parameter
 of the analysis.**
 
-*What 0.902 is, and what it is not.* It is the simulated probability that this decision rule resolves
-a relation of that size, under the stated data-generating assumptions. It is not a posterior probability
+*What 0.902 is, and what it is not.* It is the **analytic** probability — Fisher's z on Spearman's rho — that this decision rule resolves a relation of that size, under the stated data-generating assumptions. The protocol's own bootstrap is the second construction, and it comes in lower: at n = 48 that cell resolves **0.85** (Monte-Carlo SE 0.025, the n = 48 row of `docs/sign_resolution_structure_behavior.json`), and at the planning row (reliability 0.50, n = 104) it resolves **0.895 ± 0.008**, which `clears_bar: false` in `docs/stage_b_resolution_simulation.json`. **48 is therefore the analytic floor; the bootstrap floor is not established.** It is not a posterior probability
 that the hypothesis is true, not a p-value, not a false-positive rate, and not a property of the engine —
 no engine ran. It describes the relation **as measured**, not a latent relation, and the difference is
 priced in the next paragraph.

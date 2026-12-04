@@ -1,17 +1,21 @@
 # Project Organica
 
-> ### What this project is doing now — 2026-10-28
+> ### What this project is doing now — 2026-12-04
 >
 > **The live study is PAUSED** at 5,396 sleep cycles and stays paused. **V2 is not
 > cut**, and **V2–V5 are not run**.
 >
-> **The acquisition campaign STOPPED AT ITS OWN GATE (2026-10-28).** Its endpoint was
-> audited — seven defects, all confirmed against the code — and the benchmark was rebuilt
-> around a **compositional task** whose gate passes (+0.1035 nats over the strongest simple
-> baseline, 99 % interval [+0.0996, +0.1074], 30 independent worlds). The frozen engine
-> then **failed the preregistered acquisition gate on every inspected seed**: it asserted
-> **0–3 of 112** world edges while its raw memory held **112 / 112**. The cause is one
-> named bound — `MAX_PREDICTIONS = 20` — and raising only that cap restores 98.2–100 %.
+> **The acquisition campaign is COMPLETE — it stopped at its own gate (2026-10-28),
+> and its first diagnosis is superseded.** Its endpoint was audited — seven defects, all confirmed
+> against the code — and the benchmark was rebuilt around a **compositional task**
+> whose gate passes (+0.1035 nats over the strongest simple baseline, 99 % interval
+> [+0.0996, +0.1074], 30 independent worlds). The frozen engine then **failed the
+> preregistered acquisition gate on every inspected seed**: it asserted **0–3 of 112**
+> world edges while its raw memory held **112 / 112**. The first reading blamed the
+> `MAX_PREDICTIONS = 20` cap — but that is **not the deepest cause**: the shipped
+> cap is now **112**, and the project's own record states the failure is a
+> **precision limit, not a capacity limit** (`CHANGELOG.md`, 2026-10-28; Gate 13:
+> precision never exceeds **0.3438** at any budget under either allocation rule).
 > **Transfer was not measured, and it is not a transfer failure.** Pre-registration
 > (Revision 3, Amendment 3):
 > [`docs/ACQUISITION-EXPERIMENT-PREREGISTRATION.md`](docs/ACQUISITION-EXPERIMENT-PREREGISTRATION.md);
@@ -19,10 +23,12 @@
 >
 > **The audit build is FINISHED, TAGGED and FROZEN (2026-10-28).** A1–A7 are all
 > met, the three probe arms are regenerated, and the instrumentation is tagged
-> **`audit-trace-v1`**. From that tag **no feature may be added to it**; it may
-> still be *fixed* if it is found wrong, but not *extended*. The package
-> version was left untagged at that freeze and was released later as **`v0.10.0`** —
-> `audit-trace-v1` marks the instrumentation, not a release.
+> **`audit-trace-v1`**. **The freeze holds the criteria, not the implementation:** no
+> criterion was added or relaxed after the tag, but the instrumentation may still be
+> *fixed* if it is found wrong, and it has been — a diagnostic dimension was added in
+> `bcd7c7e` (2026-11-24). The package version was left untagged at that freeze and was
+> released later as **`v0.10.0`** — `audit-trace-v1` marks the instrumentation, not a
+> release.
 >
 > **Superseded readings.** The V1 synthesis's forward look toward a plasticity study is
 > **superseded (2026-10-26)** by the acquisition experiment as the center of the project. The
@@ -38,10 +44,11 @@
 > It has not yet shown that these structures yield useful knowledge or positive transfer; the
 > acquisition benchmark's first run did not change that — on a compositional task with a
 > genuine generalization gap, the frozen engine asserted almost none of the world's relations
-> and lost to simple transition counting. The benchmark is sound, the obstacle is one named
-> and measured bound, and the organism is not yet able to use it.*
+> and lost to simple transition counting. The benchmark is sound, the obstacle is measured rather than
+> hypothesised — a precision limit, not a capacity limit — and the organism is not yet
+> able to use it.*
 
-> **A Developmental Machine Intelligence.**
+> **A developmental-structure engine.**
 > Growing intelligence from memory, structure, sleep, curiosity, and experimentation rather than pre-trained weights.
 
 ```bash
@@ -463,16 +470,16 @@ The pre-committed terminal outcome fired: **no confirmed family means no V2.**
 
 ## Current state
 
-**Package version 0.14.0** (Semantic Versioning 2.0.0 — the project is pre-1.0, so the public API is not declared stable; 0.14.0 is **unreleased** work on top of the **0.12.0 deposit**, which is cut, dated and tagged (2026-11-06) and, like v0.10.0, has no GitHub release page, so **v0.9.0 is the latest published release**). The **architecture generation is Organica 1**, frozen. The **research campaign is Phase K**, now complete.
+**Package version 0.16.1** (Semantic Versioning 2.0.0 — the project is pre-1.0, so the public API is not declared stable). **0.16.1 is unreleased work on top of 0.16.0, which is released:** tag `v0.16.0` at `ea2a1d5`, GitHub release 2026-12-04, and Zenodo software record version DOI [`10.5281/zenodo.24815247`](https://doi.org/10.5281/zenodo.24815247) (concept DOI [`10.5281/zenodo.24815245`](https://doi.org/10.5281/zenodo.24815245)). The **architecture generation is Organica 1**, frozen. The **research campaign is Phase K**, now complete.
 
 Phases A–E covered the architecture, reproduction pack, growth benchmarks, research-paper drafts, and community infrastructure. The `papers/` directory contains eight manuscript files: four from the original agenda, one philosophical framing, two later concepts, and one empirical follow-up to the mechanism proposals; none has been published. See [`papers/README.md`](papers/README.md) for their current evidence and publication status. Phase F (cross-domain validation) passes. Phase G (endurance) is complete and the live study is **paused after 5,396 sleep cycles** pending a stable V1.0.0 build and review. Phase H found no overall advantage over simple baselines on its tested tasks. Phase I's preregistered regime-shift campaign did not meet its success rule. Phase J found substantially higher Organica NLL than Markov and decayed association in both gradual-transition families; neither primary gate passed. Phase K searched three candidate task families against the strongest simple baseline that could plausibly solve each, and **all three came back REVERSED**. See [`research-journal/phase_g_findings_20261021.md`](research-journal/phase_g_findings_20261021.md) §§27–33.
 
 **The use-path forensic milestone (2026-10-31).** The D0 reproduction audit returned AUDIT REQUIRED on eight seeds, and the cause is now measured rather than hypothesised: **the eight failing seeds are a hash-order artifact.** The engine is byte-identical to the campaign-era state, and under the committed code the campaign's own candidate population is reproduced exactly on all eight seeds once `PYTHONHASHSEED` is varied — the campaign ran with ten worker processes and therefore ten hash seeds, and the audit pinned one. Across the eight seeds **252** candidate IDs are the campaign's and not ours and **288** are ours and not the campaign's, and the two populations part company at sleep cycles 2–11. The sleep window the engine reads back covers only its last two or three cycles, so that instrument bounds what it can see rather than explaining the divergence — which is what the instrument below was built for. → [`docs/CANDIDATE-MEMBERSHIP-AUDIT.md`](docs/CANDIDATE-MEMBERSHIP-AUDIT.md); [`research-journal/phase_g_findings_20261021.md`](research-journal/phase_g_findings_20261021.md) §71.
 **The divergence-cycle capture (2026-10-31).** The next instrument captures the engine's sleep window *at* the cycle where the two populations part company, and its position is proved rather than assumed: the engine stores one `sleep:meta` event per cycle, so the newest marker in the i-th window must carry cycle *i*, and a window that cannot show this is refused rather than reported — **16 of 16** captured window pairs are addressed by their own marker. A pool is a sequence, not a set: across the 16 arm-pairs the two sides hold the **same set** of candidate IDs at the divergence cycle in **11** and the **same order** in only **3**; in **8** the candidates are identical and the order is not. For **T2/20261118, T2/20261123, T2/20261130** the pool is identical in set *and* order and the admitted stream still differs, which puts the divergence inside the cycle rather than in the pool. **Corrected 2026-11-01:** every figure in this paragraph is a measurement one cycle **before** the divergence, because the audit stores `first_cycle` as a zero-based index; re-measured at the divergence cycle itself the two sides hold the **same set** in **0 of 16** arm-pairs and the **same order** in **0 of 16**, so membership differs everywhere and the "inside the cycle" reading does not survive. **Corrected 2026-11-01:** every figure in this paragraph is a measurement one cycle **before** the divergence, because the audit stores `first_cycle` as a zero-based index; re-measured at the divergence cycle itself the two sides hold the **same set** in **0 of 16** arm-pairs and the **same order** in **0 of 16**, so membership differs everywhere and the "inside the cycle" reading does not survive. The candidate list is assembled from sets of strings (`organica/sleep.py:1201`, `:1223`) and the window is read back by timestamp with no rowid tiebreak (`organica/memory.py:390`), so the order is part of what the organism receives. → [`docs/DIVERGENCE-CYCLE-CAPTURE.md`](docs/DIVERGENCE-CYCLE-CAPTURE.md); [`research-journal/phase_g_findings_20261021.md](research-journal/phase_g_findings_20261021.md) §72.
 
-> **Which "v1"?** This repository uses three separate version namespaces, and they are deliberately distinct: the **package version** (`0.14.0`, SemVer 2), the **architecture generation** (*Organica 1*, *Organica 2*), and the **research campaigns** (*Ablation Study 1*, *Ablation Study 2*, *Phase H/I/J/K*). The table is in [`CHANGELOG.md`](CHANGELOG.md).
+> **Which "v1"?** This repository uses three separate version namespaces, and they are deliberately distinct: the **package version** (`0.16.1`, SemVer 2), the **architecture generation** (*Organica 1*, *Organica 2*), and the **research campaigns** (*Ablation Study 1*, *Ablation Study 2*, *Phase H/I/J/K*). The table is in [`CHANGELOG.md`](CHANGELOG.md).
 
-**The project is not at "v1" or "v2" as a release.** It is at 0.14.0, pre-1.0; **the latest cut version is 0.12.0** (dated, tagged and pushed — like v0.10.0 it has no GitHub release page yet, so the latest published release is still v0.9.0), and 0.14.0 is unreleased work on top of it, and **the v0.9.0 tag is the archival reference for the frozen Organica 1 engine** — under v0.10.0 the engine was byte-identical to it apart from the package version string, but the working tree has advanced since: v0.11.0 was never cut, and the engine under 0.12.0 differs from v0.9.0 (the sleep path was rewritten and Amendment 1 landed; see `docs/V1-FREEZE.md` §6). **Organica 1 is frozen as a reference object**: the tag does not move, and the measurements in the papers belong to the builds recorded with their artifacts, not to the current tree. **The engine's identity is enforced by hash, not by the tag:** `docs/engine_pin.json` pins every module under `organica/` and the suite fails when one moves without a version bump. See [`docs/V1-FREEZE.md`](docs/V1-FREEZE.md).
+**The project is not at "v1" or "v2" as a release.** It is at 0.16.1, pre-1.0 — unreleased work on top of the released 0.16.0 — and **0.16.0 is the latest cut version and the latest published release** (tag `v0.16.0` at `ea2a1d5`, GitHub release 2026-12-04); v0.12.0 and v0.10.0 were cut before it, and **the v0.9.0 tag remains the archival reference for the frozen Organica 1 engine**. Under v0.10.0 the engine was byte-identical to v0.9.0 apart from the package version string, but the tree advanced: v0.11.0 was never cut, and the engine under 0.12.0 and later differs from v0.9.0 (the sleep path was rewritten and Amendment 1 landed; see `docs/V1-FREEZE.md` §6). **Organica 1 is frozen as a reference object**: the tag does not move, and the measurements in the papers belong to the builds recorded with their artifacts, not to this tree. **The engine's identity is enforced by hash, not by the tag:** `docs/engine_pin.json` pins every module under `organica/` and the suite fails when one moves without a version bump. See [`docs/V1-FREEZE.md`](docs/V1-FREEZE.md).
 
 **Generation 9 is not available yet, deliberately.** The project exists to earn it.
 
@@ -692,8 +699,12 @@ independent worlds, and the gap on the withheld combination is **4.6×** the
 gap elsewhere — so the benchmark has genuine generalization headroom. The
 **first run of the frozen engine against it failed the preregistered
 acquisition gate on every inspected seed**: the organism asserted **0–3 of 112**
-world edges while its raw memory held **112 / 112**. The cause is one named
-bound (`MAX_PREDICTIONS = 20`), and raising only that cap restores 98.2–100 %.
+world edges while its raw memory held **112 / 112**. The **first reading blamed the
+`MAX_PREDICTIONS = 20` cap**, and raising only that cap restores 98.2–100 %
+— but the project's own Gate 13 analysis measured that as the **proximate** bound,
+not the deepest cause: the shipped cap is **112**, and precision never exceeds
+**0.3438** at any budget under either allocation rule, so the obstacle is a
+**precision limit**, not a capacity limit.
 Organica's readout scored **0.453018** against a replay learner's **0.347521**.
 **Transfer was not measured, and it is not a transfer failure.**
 
@@ -730,8 +741,11 @@ live instrument that can defeat a claim.
 >
 > **The audit layer is FINISHED (2026-10-28).** A1–A7 are all met, the three
 > probe arms are regenerated, and the instrumentation is **tagged and frozen**
-> at **`audit-trace-v1`**. From that tag no feature may be added to it; it may
-> still be *fixed* if found wrong, but not *extended*. The package version was
+> at **`audit-trace-v1`**. **The freeze holds the criteria, not the
+> implementation:** no criterion was added or relaxed after the tag, and no
+> feature may be added — but the instrumentation may still be *fixed* if found
+> wrong, and it has been, in `bcd7c7e` (2026-11-24), which added a diagnostic
+> dimension without changing a criterion. The package version was
 > left untagged at that freeze and was released later as **`v0.10.0`** — the tag
 > marks the instrumentation, not a release.
 

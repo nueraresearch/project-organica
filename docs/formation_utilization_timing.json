@@ -10,7 +10,7 @@
     "cap_A": 20,
     "cap_B": 1000,
     "coverage_gate": 0.5,
-    "precision_ceiling": 0.3443,
+    "precision_ceiling": 0.3438,
     "precision_tolerance": 0.01,
     "attribution_minimum": 0.5,
     "a6_score_tolerance": 0.01,
@@ -1592,5 +1592,5 @@
     "T2": "all eight audits pass or are not applicable, and the admission arms read arm B's temporal graph at every cycle",
     "T1": "all eight audits pass or are not applicable, and the admission arms read arm B's temporal graph at every cycle"
   },
-  "correction_note": "The Gate 13 precision ceiling is 0.3438 (the maximum of the 36 measurements in docs/gate13_allocation_rule.json), not 0.3443. The A3 block's prose and its derived band_upper were corrected on 2026-10-31. No measurement was changed and no audit verdict moved: the highest arm-B Layer-1 precision on T2 is 0.3394, below both band edges. The original is preserved as formation_utilization_timing_pre_correction.json."
+  "correction_note": "The Gate 13 precision ceiling is 0.3438 (the maximum of the 36 measurements in docs/gate13_allocation_rule.json), not 0.3443. The A3 block's prose and its derived band_upper were corrected on 2026-10-31. No measurement was changed and no audit verdict moved: the highest arm-B Layer-1 precision on T2 is 0.3394, below both band edges. The original is preserved as formation_utilization_timing_pre_correction.json. The constants block itself still carried 0.3443 after that correction and was corrected to 0.3438 by field path on 2026-12-04; no measurement, band, audit or verdict changed."
 }

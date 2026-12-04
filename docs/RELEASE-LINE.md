@@ -21,8 +21,8 @@ exact number is fixed when the release is cut, and that is the owner's decision.
 
 ## What this note does not change
 
-The package version remains **0.15.0** and the engine stays pinned at 0.15.0. The three version declarations
-(`organica.__version__`, `pyproject.toml`, `CITATION.cff`) are unchanged, and no tag is moved. A bump to 0.20.0 is a future
+The package version is **0.16.1** (unreleased, on top of the released 0.16.0) and the engine stays pinned at that version. The three version declarations
+(`organica.__version__`, `pyproject.toml`, `CITATION.cff`) agree at **0.16.1**, and no tag is moved. A bump to 0.20.0 is a future
 release action: it needs the owner's decision, the three declarations updated together, a changelog entry, and — because the
 engine files are pinned — the pin updated in the same recorded act (AGENTS.md rule 10).
 
@@ -34,5 +34,5 @@ internal label; this note is the definition that keeps "V2" from being read as a
 
 ## The three namespaces still hold
 
-Package version (`0.x.y`, currently `0.15.0`), architecture generation (*Organica 1* frozen, *Organica 2* planning only), and
+Package version (`0.x.y`, currently `0.16.1`), architecture generation (*Organica 1* frozen, *Organica 2* planning only), and
 research campaign (this programme, releasing as 0.20.0). See [`USER-MANUAL`](USER-MANUAL.md) §11.6.

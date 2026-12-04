@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or the findings it produces, please cite it as below."
-title: "Project Organica: A Developmental Machine Intelligence"
+title: "Project Organica — a developmental-structure engine and its preregistered evidence record"
 abstract: >-
   Project Organica is an experimental architecture for machine intelligence that
   grows its cognitive structures from a raw experience stream through repeated
@@ -11,25 +11,27 @@ abstract: >-
   provenance, cognitive isolation, grounded dreaming, epistemic attention, and
   natural selection.
 type: software
-version: 0.16.0
-# 0.16.0 is unreleased working-tree work: the prediction budget's split into named allocations (E1)
-# and the support-gated admission. No tag is cut for 0.16.0, so `date-released` is omitted -- it is
-# optional in CFF 1.2.0 -- rather than carrying v0.12.0's date under 0.16.0's version number. The
-# deposit record is archived at 0.16.0 from a resolved commit (see docs/ZENODO-DEPOSIT.md). v0.12.0
-# is the latest cut tag (2026-11-06) and v0.10.0 the previous one, neither with a GitHub release
-# page. v0.9.0 remains the archival reference for the frozen Organica 1 engine alone; the engine in
-# this tree has advanced past that freeze (see CHANGELOG.md and docs/V1-FREEZE.md).
+version: 0.16.1
+# 0.16.1 is unreleased working-tree work on top of the released 0.16.0: the
+# review-driven editorial pass (README banner, this file, the review package's
+# power numbers, the deposit metadata). No tag is cut for 0.16.1, so `date-released`
+# is omitted -- it is optional in CFF 1.2.0 -- rather than dating a release that does
+# not exist, and `doi` names the concept DOI, which resolves for every version.
+# 0.16.0 was released on 2026-12-04 as tag v0.16.0 at commit ea2a1d5, with a GitHub
+# release and the Zenodo software record 10.5281/zenodo.24815247. The engine has
+# advanced past the v0.9.0 freeze (see CHANGELOG.md and docs/V1-FREEZE.md); v0.9.0
+# remains the archival reference for the frozen Organica 1 engine alone.
 license: Apache-2.0
 repository-code: "https://github.com/nueraresearch/project-organica"
 url: "https://github.com/nueraresearch/project-organica"
-doi: "10.5281/zenodo.24815247"
+doi: "10.5281/zenodo.24815245"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24815247"
-    description: "Version DOI for the v0.16.0 software record"
-  - type: doi
     value: "10.5281/zenodo.24815245"
-    description: "Concept DOI for the Project Organica software record (all versions)"
+    description: "Concept DOI for the Project Organica software record (all versions); the DOI of this unreleased working tree, which has no version DOI"
+  - type: doi
+    value: "10.5281/zenodo.24815247"
+    description: "Version DOI for the v0.16.0 software record (the latest release)"
 keywords:
   - developmental machine intelligence
   - explainable ai

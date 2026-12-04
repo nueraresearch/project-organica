@@ -27,11 +27,11 @@ def test_the_charter_links_it() -> None:
 def test_the_manual_holds_the_three_namespaces_and_the_release_line() -> None:
     manual = (ROOT / "docs" / "USER-MANUAL.md").read_text(encoding="utf-8")
     assert "### 11.6 The three version namespaces" in manual
-    assert "**0.15.0**, pre-1.0" in manual
+    assert "**0.16.1**, pre-1.0" in manual
     assert "planned as **0.20.0**" in manual
 
 
 def test_the_shipped_version_is_the_one_the_release_line_records() -> None:
-    # 0.16.0 is the K1S admission build. This is the stop-check for the next bump:
-    # a version that moves without this line moving is a build nobody recorded.
-    assert organica.__version__ == "0.16.0"
+    # 0.16.1 is the review-driven editorial build. This is the stop-check for the next
+    # bump: a version that moves without this line moving is a build nobody recorded.
+    assert organica.__version__ == "0.16.1"

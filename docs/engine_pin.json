@@ -1,9 +1,9 @@
 {
-  "version": "0.16.0",
-  "head_at_pin": "716da31be3f304715c3ecbd4063dcac44abb54e1",
-  "pinned": "2026-11-20",
+  "version": "0.16.1",
+  "head_at_pin": "61237950781c1206373b8cb256e4b99014c39e3f",
+  "pinned": "2026-12-04",
   "files": {
-    "organica/__init__.py": "f890e1d9f4da72252d2e774c09a1164d2c41b8169ec4946397662715d82e0365",
+    "organica/__init__.py": "124fec563f7380adaddec38fa549487b8ff3c968e518ff3d4a3fb0d5e69d02c2",
     "organica/branch_streams.py": "e466ae55d3075fe4d31c88d22402a0f6df80ff73c97ff61143870e22d9b8c29f",
     "organica/candidates.py": "a91d58b325b69ecaef9ab7fe9a1f006538a6d7418110c0a053eb8ceb36722d3a",
     "organica/environment.py": "63aff73afcb9ee2ce5e93aeb8502e7d09ba9be850dec0008dd7770c6c69c99dd",

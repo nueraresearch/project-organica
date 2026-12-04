@@ -31,7 +31,7 @@ carries it.
 | A structural property predicting the organism's **own later behaviour** | **not established for any structural variable** | this protocol is the first test |
 | Stability of any such relation across generating configurations | **not established** | — |
 | Within-run resolution versus between-world replication | **measured**; the 100-cycle window is the adopted, provisional convention | `docs/SCALING-LADDER.md` §§8–10 |
-| Whether this block can resolve the relation it proposes to test | **computed before any seed**: a rank relation of 0.50 needs **48 worlds per configuration** at the 0.90 bar (p = 0.902), and that is a **floor**; at reliability 0.80 it is 79. No engine ran, no seed was spent | `docs/sign_resolution_structure_behavior.json` |
+| Whether this block can resolve the relation it proposes to test | **computed before any seed**: a rank relation of 0.50 needs **48 worlds per configuration** at the 0.90 bar under the **analytic** construction (p = 0.902) — the protocol's own bootstrap resolves 0.895 at the planning row and does not clear the bar — and 48 is a **floor**; at reliability 0.80 it is 79. No engine ran, no seed was spent | `docs/sign_resolution_structure_behavior.json` |
 | A causal role for structure | **not attempted** | §1 of the protocol |
 
 ## 3. What the package deliberately does not contain
@@ -67,10 +67,15 @@ record still states the three outcomes and the exclusion of the author.
 The protocol's §6 carries this, and it belongs in the package rather than in the protocol alone, because a
 reviewer asked to approve a block of a given size must be able to see where the size came from.
 
-- **What the number is.** `0.902` is the simulated frequency with which this protocol's decision rule
-  resolves a rank relation of 0.50 at 48 worlds per configuration — Spearman rho, an interval from
-  resampling worlds at 98.33 %, resolved only when that interval excludes zero with the predicted sign. It
-  is not a posterior probability, not a p-value, and not a claim about the engine: no engine ran.
+- **What the number is.** `0.902` is the **analytic** frequency (Fisher's z on Spearman's rho) with which
+  this protocol's decision rule resolves a rank relation of 0.50 at 48 worlds per configuration. The
+  decision rule itself — Spearman rho, an interval from resampling worlds at 98.33 %, resolved only when
+  that interval excludes zero with the predicted sign — was also simulated: at n = 48 the bootstrap
+  realisation is **0.85** (Monte-Carlo SE 0.025), and at the planning reliability of 0.50 (n = 104) it is
+  **0.895 ± 0.008**, which **does not clear the 0.90 bar** (`clears_bar: false` in
+  `docs/stage_b_resolution_simulation.json`). Over six cells the two constructions agree to within 0.052,
+  so the closed form is not doing the work alone. `0.902` is not a posterior probability, not a p-value,
+  and not a claim about the engine: no engine ran.
 - **It is a floor, not a target, and the curve is not a product rule.** Classical error in the predictor
   multiplies the Pearson correlation by `sqrt(reliability)`; the Spearman value follows from
   `(6/pi) asin(rho_g/2)`. That curve is computed and checked by Monte Carlo to within 0.021:

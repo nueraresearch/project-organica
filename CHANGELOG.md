@@ -5,6 +5,23 @@ All notable changes to Project Organica are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [0.16.1] — (unreleased)
+
+### Changed
+
+- **The review-driven editorial pass is recorded as a version, and nothing measured
+  moved.** Following an academic review of the 0.16.0 deposit, the README banner,
+  `CITATION.cff`, `docs/REVIEW-PRIMER.md`, `docs/REVIEW-PACKAGE.md`,
+  `docs/STRUCTURE-BEHAVIOR-DESIGN.md`, `.zenodo.json`, `zenodo/software-v0.16.0.json`
+  and `docs/ZENODO-DEPOSIT.md` now state the released 0.16.0; the acquisition failure
+  as a precision limit (Gate 13 ceiling 0.3438, shipped cap 112) rather than the
+  one-bound reading; the `audit-trace-v1` freeze as holding criteria rather than
+  implementation; and 0.902 as the analytic construction with its bootstrap
+  companions (0.85 at n = 48, 0.895 ± 0.008 at n = 104). Paper 01 §2.2 names the
+  released version. **No engine behaviour, seed, cell, verdict, artifact or
+  measurement changed**: apart from the package version string the engine bytes are
+  those of 0.16.0, and the pin and freeze checks compare them.
+
 ## [0.16.0] — 2026-12-04
 
 ### Added
@@ -1938,7 +1955,7 @@ They are deliberately distinct, and they are what the version number
 
 | Namespace | Form | Meaning | Current |
 |---|---|---|---|
-| **Package version** | `0.x.y` (SemVer 2) | the released, installable, citable artifact | **0.15.0** (unreleased) · 0.12.0 cut 2026-11-06 · v0.10.0 is the previous tag · v0.9.0 the latest published release |
+| **Package version** | `0.x.y` (SemVer 2) | the released, installable, citable artifact | **0.16.0**, released 2026-12-04 (tag `v0.16.0` at `ea2a1d5`; version DOI `10.5281/zenodo.24815247`) · 0.12.0 cut 2026-11-06 · v0.10.0 the tag before it |
 | **Architecture generation** | *Organica 1*, *Organica 2* | a generation of the eight-layer engine. Organica 1 is frozen; Organica 2 is planned | **Organica 1** |
 | **Research campaign** | *Ablation Study 1*, *Ablation Study 2* | the experimental series. Study 1 is the eleven-condition ablation; Study 2 is the six-colony Tier-1 matrix | **Study 2 in flight** |
 

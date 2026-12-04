@@ -471,8 +471,11 @@ The compositional task is the **instrument**; the acquisition gate is the
 | `20261100` (exploratory) | 0 / 112 = **0.0 %** | 112 / 112 = **100 %** |
 | `20261101`–`20261105` (diagnostic) | **0.0 % – 2.7 %** (0–3 of 112) | 112 / 112 = **100 %** |
 
-The world **is** in memory; the organism did not **assert** it. The cause is one
-named bound. `_build_predictions` sorts candidates by raw temporal count and
+The world **is** in memory; the organism did not **assert** it. The proximate cause
+is the `MAX_PREDICTIONS = 20` cap — but it is **not the deepest cause**: the Gate 13
+causal account finds a **precision** limit (never above **0.3438** at any budget
+under either allocation rule), and the shipped cap is 112. `_build_predictions`
+sorts candidates by raw temporal count and
 truncates at `MAX_PREDICTIONS = 20`; on this stimulus the two tags of a cell
 co-occur in every event of that cell, so **within-cell pairs accumulate higher
 counts than the cross-cell transitions that carry the law** and take all 20 slots.

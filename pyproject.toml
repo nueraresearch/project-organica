@@ -6,14 +6,14 @@ build-backend = "setuptools.build_meta"
 name = "organica"
 # Keep in sync with organica.__version__ and CITATION.cff --
 # tests/test_versioning.py asserts that all three agree.
-version = "0.16.0"
+version = "0.16.1"
 description = "A developmental machine intelligence organism that grows understanding from experience, sleep, curiosity, and experimentation."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []   # Zero external dependencies — pure Python standard library
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "pyyaml>=6.0", "jsonschema>=4.18"]
 
 [tool.setuptools.packages.find]
 # The repository root also contains research and output directories; only the
