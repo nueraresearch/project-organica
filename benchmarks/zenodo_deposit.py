@@ -493,8 +493,11 @@ def main(argv: list[str] | None = None) -> int:
                                prev_dep_id=prev_dep)
         results.append(result)
 
-        # Track latest deposition ID after successful publish or draft creation
-        if result.get("draft_id") and not result.get("upload_errors"):
+        # Track latest deposition ID ONLY after a successful publication.
+        # A deleted draft (--delete-after) or a failed publication must not
+        # overwrite the tracker: otherwise the next --new-version run would
+        # point at a deleted/unpublished deposition and fail.
+        if result.get("status") == "published" and result.get("draft_id"):
             latest_depositions[pid] = result["draft_id"]
             save_latest_depositions(latest_depositions)
 
