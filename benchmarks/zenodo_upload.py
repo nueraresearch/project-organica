@@ -207,9 +207,11 @@ def render_checklist(payload: dict) -> str:
             lines += [
                 "This record is minted by the Zenodo GitHub app when a release is",
                 "published at commit `%s`, using the repository's root" % commit,
-                "`.zenodo.json` — see `docs/RELEASE-RUNBOOK.md` §3. The files in",
+                "`.zenodo.json`. The files in",
                 "`%s/` are the manual fallback: upload them through the form" % info["directory"],
-                "only if the record is created by hand instead.",
+                "only if the record is created by hand instead — which of the two",
+                "applies, and the commit a tag must name, is `docs/RELEASE-RUNBOOK.md`",
+                "§3.",
                 "",
             ]
         lines += ["Files — `%s/`:" % info["directory"], ""]

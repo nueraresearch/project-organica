@@ -65,6 +65,11 @@ declare, and whose changelog heading still reads *(unreleased)*. **Whether a tag
 0.16.0 is the owner's release act, not a step in this document.** Until it is, the commit SHA
 (`software_commit` in the manifest) is the identifier, which is the pattern the 0.11.0 archive
 used; once it is, the tag is the identifier and `docs/RELEASE-RUNBOOK.md` is the procedure.
+**Recommended 2026-12-04:** the record is created by hand from that commit, with no
+tag — Paper 01's front matter already states the record is archived from a resolved
+commit rather than a tag, the bundle is verified at it, and a tag cut there would
+freeze a tree whose changelog heading still reads *(unreleased)*. The reasoning and
+the two alternatives are `docs/RELEASE-RUNBOOK.md` §3.
 The check now reports **0** missing.
 
 **The engine is not frozen in this tree, and the record now says so.** The `v0.9.0` tag

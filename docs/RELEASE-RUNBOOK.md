@@ -5,6 +5,11 @@ GitHub app was authorised on 2026-11-29, so a GitHub release now mints a
 permanent public DOI — and the order in which the records are published decides
 what can still be linked afterwards.
 
+**Revised 2026-12-04:** §3 names the commit a tag must be cut at and sets out the
+three routes to a record. Until this revision §3 said `git rev-parse HEAD` while
+the generated checklist said `14194de…`, and the two could not both be followed.
+Nothing in this file has been run either way.
+
 **Who runs it:** the owner. The agent workspace has no `gh`, and a release is
 the owner's act, not a maintenance step.
 
@@ -58,10 +63,11 @@ perfect a description — but do not publish a tree you have not checked.
    at a different commit (rule 10).
 4. **Engine identity:** `python -m benchmarks.engine_pin --check`.
 5. **Cited artifacts:** `python -m benchmarks.deposit_bundle --check` → 0 missing
-   at the commit being released.
+   **at the commit being released**, which is the commit `SOFTWARE_REF` names and
+   not necessarily `HEAD` (§3).
 6. **Suite green:** `python -m pytest tests -q`.
-7. **The commit is the one you inspected:** `git rev-parse HEAD`, with nothing
-   uncommitted.
+7. **The commit is the one the deposit names and you inspected:** `$COMMIT` from
+   §3, with nothing uncommitted.
 8. **No paper DOIs exist yet.** Expected. They are added in §5.
 
 If any item fails, the release stops and the failure is named. There is no
@@ -69,14 +75,75 @@ If any item fails, the release stops and the failure is named. There is no
 
 ---
 
-## 3. Cutting the release
+## 3. Which commit, and which route
+
+**The tag is cut at the commit the deposit was built from, not at `HEAD`.** Until
+2026-12-04 this section said `git rev-parse HEAD`; the generated checklist said
+`14194deb5a6e53ebabd018086677fae739dbaff2`. The checklist was right.
+`benchmarks/deposit_bundle.py` archives `SOFTWARE_REF`, so the cited artifacts, the
+checksums and the reproduction bundle were all computed there. `HEAD` is fourteen
+commits later (`829b46d`, 2026-12-04). §2.5 and §2.7 ask that the released commit be
+the deposit's, so a tag on `HEAD` would publish a tree whose checks passed somewhere
+else — and `deposit_bundle --check` would be validating a tree that is not the
+record. The two instructions agree only when the deposit has been rebuilt at the
+commit being tagged, which is route C.
+
+Resolve the commit from the bundle, never from memory:
 
 ```bash
 git switch master && git pull --ff-only
-git rev-parse HEAD                 # record this SHA; it is the record's identity
-git log --oneline -1
-git status --short                 # must be empty
-git tag -a v0.16.0 -m "Project Organica v0.16.0 — the deposit snapshot"
+COMMIT=$(python -c "from benchmarks import deposit_bundle as d; print(d.SOFTWARE_REF)")
+git cat-file -e "$COMMIT^{commit}"              # it exists
+git merge-base --is-ancestor "$COMMIT" HEAD     # and it is on master
+python -m benchmarks.deposit_bundle --check     # 0 missing, at that commit
+git status --short                              # empty
+```
+
+Three routes lead to a record. A record's **files** cannot be changed after
+publication (§1), so the choice is which tree is frozen, not how it is described.
+
+| Route | What it is | What it leaves behind |
+|---|---|---|
+| **A** | The record is created **by hand** from `zenodo-upload/01-software/` at `$COMMIT` | no tag; `software_commit` is the identifier; a later git tag mints the repository's own concept DOI, separate from this record |
+| **B** | `v0.16.0` is tagged **at `$COMMIT`**, released, and master then bumps to 0.16.1 in the DOI commit | a tag fourteen commits behind master, and a permanent record whose own `CHANGELOG.md` heading and `CITATION.cff` comment call 0.16.0 unreleased |
+| **C** | `HEAD` is prepared for release, the deposit is **rebuilt there**, and `v0.16.0` is tagged at that commit | a tag at master's tip; costs a full rebuild, and its own archiving caveat (3.3) |
+
+**Recommendation for the 2026-12-06 deadline: route A.** Paper 01's front matter,
+inside the PDF being uploaded, already states that the record is "archived from a
+resolved commit rather than a tag"; a tag cut now would make that sentence false
+inside the record that cites it, and a published file's bytes cannot be replaced.
+The bundle is built and verified at `$COMMIT` — `--check` reports 0 missing, the
+licence check passes, every checksum in `zenodo-upload/` matches — so A publishes
+exactly what was checked and needs no commit, tag or version change.
+
+**B is not recommended even though it is legal.** It publishes a tree that calls
+itself unreleased, and §4.3's bump cannot repair that: the bump moves master, and
+the record keeps the files it was published with. **C** is the only route that
+opens a tag at master's tip, and it is more than a rebuild — see 3.3. If a tagged
+record matters more than the deadline, take C *before* any record exists; a tag
+cannot be retrofitted onto a record created by hand.
+
+Whichever route runs, mint **one** software record. A second record for the same
+tree is a second DOI for the same version.
+
+### 3.1 Route A — the record created by hand
+
+Zenodo → New upload → type *Software*, then:
+
+1. Upload `zenodo-upload/01-software/project-organica-v0.16.0.tar.gz` and its
+   `SHA256SUMS`.
+2. Paste the metadata from `zenodo-upload/metadata/software-v0.16.0.json`.
+3. Set **Version** to `0.16.0`, and make **Related identifiers** the repository
+   URL plus the tree itself:
+   `https://github.com/nueraresearch/project-organica/tree/$COMMIT`.
+4. Publish, and copy both DOIs. Nothing needs bumping: with no tag, rule 10 is
+   satisfied by the `(unreleased)` changelog heading. The DOI commit records the
+   DOIs (§4.2) and **adds no tag**.
+
+### 3.2 Route B — the tag at the deposit commit
+
+```bash
+git tag -a v0.16.0 "$COMMIT" -m "Project Organica v0.16.0 — the deposit snapshot"
 git push origin v0.16.0
 gh release create v0.16.0 \
   --title "Project Organica v0.16.0" \
@@ -95,6 +162,37 @@ passed at the tagged commit (see the preconditions above).
 NOTES
 )"
 ```
+
+**The tag is pushed before the release is created, so the release takes the tag's
+commit.** Do not let `gh` create the tag: it would put the tag on the default
+branch's tip, which is the tree this route exists to avoid.
+
+`tests/test_versioning.py::test_a_released_version_is_checkable` fails from the
+moment this tag exists until §4.3's bump commit lands — the tag is on an ancestor
+while master still declares 0.16.0. That is why §4.3 is mandatory on this route,
+not advisory.
+
+### 3.3 Route C — release at `HEAD`, after a rebuild
+
+This is what the pre-2026-12-04 §3 described, and it is the only route that opens
+a tag at master's tip. It is a rebuild, not a re-tag:
+
+1. Date the changelog heading: `## [0.16.0] — (unreleased)` becomes
+   `## [0.16.0] — <tag date>`, and commit. A released heading with no tag fails
+   `test_a_released_version_is_checkable`, so the commit, the push and the tag go
+   out together.
+2. Rebuild at that commit: `python -m benchmarks.paper_toolchain --install`, then
+   `python benchmarks/render_papers.py && python -m benchmarks.deposit_bundle`
+   with `ORGANICA_SOFTWARE_REF=<commit>`, then `python -m benchmarks.zenodo_upload`
+   and its `--check`.
+3. Then §3.2's tag and release, with `$COMMIT` the new commit, and §4.3's bump.
+
+**C has a caveat the route table cannot show.** The archived commit cannot contain
+its own SHA, so the archived `benchmarks/deposit_bundle.py` still defaults to the
+*previous* deposit unless the pin is moved in a later commit — exactly the drift
+that produced `14194de` versus `HEAD` in the first place. A reader who checks out
+the tagged tree and runs `deposit_bundle --check` gets the older bundle. Route A
+avoids this by naming the commit the tooling already pins.
 
 **The notes are inline and nothing else is needed.** The previous draft pointed
 `--notes-file` at a path under `.scratch/`, which is gitignored and absent on a
@@ -120,10 +218,14 @@ citing one specific release cites the version DOI.
 
 1. Open the record and verify: title, creators and ORCIDs, `Apache-2.0` at record
    level, description, community, the ZIP's filename, and the version string
-   (it must equal the tag).
+   (it must equal the tag; on route A, the form's **Version** field reads 0.16.0
+   and the identifier is `software_commit`).
 2. Record both DOIs where they will be found: README badge, `CHANGELOG.md`, and a
    manual row.
-3. **The commit that records the DOI must also bump the version.** Tagging
+3. **Routes B and C only — the commit that records the DOI must also bump the
+   version.** On route A there is no tag, so there is nothing to move out from
+   under master: record the DOIs and leave the version at 0.16.0 until a tagged
+   release is cut. On B and C, tagging
    `v0.16.0` at the tip and then committing anything leaves `v0.16.0` pointing at
    an older commit than HEAD, which rule 10 forbids. Bump to `0.16.1` (DOI
    recorded, no behaviour change) or `0.17.0` (further work) in the same commit
@@ -151,6 +253,8 @@ citing one specific release cites the version DOI.
 | Release cut from a commit other than the inspected one | The archived tree is not the checked one. New version required. |
 | `.zenodo.json` still naming an old version | A wrongly-labelled record. The title is editable; the DOI's landing page carried the error. |
 | Two releases for one version | Two version DOIs for one tree. The concept DOI keeps the lineage; the citation must be the right one. |
+| A tag cut at `HEAD` while the deposit was built at another commit | The record is a tree whose cited-artifact check, checksums and reproduction bundle were computed somewhere else. New version required. |
+| A hand-created record, then a tag for the same tree | Two concept DOIs for one version. No repair; the citation must name one of them and say which. |
 | Tag pushed, no release created | Nothing minted. Inert, and safely reversible by deleting the tag. |
 | Deleting the GitHub release to "undo" a mint | Does nothing to Zenodo. The DOI stays. |
 
