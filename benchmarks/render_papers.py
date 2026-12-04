@@ -494,7 +494,6 @@ def pin_figures(tex_path: Path) -> int:
             out.append(text[i:])
             break
         out.append(text[i:start])
-        out.append("\\begin{figure}[H]")
         end = text.find("\\end{figure}", start)
         if end < 0:
             raise SystemExit("unterminated figure environment in %s" % tex_path.name)
@@ -516,8 +515,33 @@ def pin_figures(tex_path: Path) -> int:
                 e += 1
             block = block[:cap] + block[e + 1:]
             removed += 1
+        # The caption is the manuscript's own bold paragraph beneath the image,
+        # and a paragraph can break across a page while the image stays behind.
+        # \samepage did not prevent that -- a paragraph may still break inside
+        # it -- so the pair goes in a minipage, which is set as one box.
+        after = end + len("\\end{figure}")
+        cursor = after
+        while cursor < len(text) and text[cursor] in " \t\n":
+            cursor += 1
+        caption = ""
+        if text.startswith("\\textbf{Figure ", cursor):
+            para_end = text.find("\n\n", cursor)
+            if para_end < 0:
+                para_end = len(text)
+            caption = text[cursor:para_end].rstrip("\n")
+            after = para_end
+        # A minipage is set as one box, so the image and the caption cannot
+        # land on different pages -- which samepage did not prevent, because a
+        # paragraph may still break inside it.  The braces confine \centering
+        # to the image; the caption keeps the manuscript's own justification
+        # and its bold "Figure N." lead.
+        out.append("\\noindent\\begin{minipage}{\\linewidth}\n{\n")
         out.append(block.rstrip("\n") + "\n")
-        i = end
+        out.append("\\par}\n")
+        if caption:
+            out.append("\n" + caption + "\n")
+        out.append("\\end{minipage}\\par\\medskip\n")
+        i = after
     tex_path.write_text("".join(out), encoding="utf-8")
     return removed
 

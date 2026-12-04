@@ -72,6 +72,14 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   window, because `render_papers.py` embeds the committed `docs/*.pdf` and they had not been
   regenerated since the SVGs changed on 2026-11-22. Both are regenerated, and `SOFTWARE_REF`
   moves to `6f4aab2`, the commit that carries the corrected figures.
+- **Neither manuscript calls itself unpublished, and no caption is set apart from its figure.**
+  Both Draft-status blocks ended "Not submitted or published", which a Zenodo preprint makes
+  false on the day it resolves; they now read "Not submitted for peer review". The captions
+  that broke across a page (Paper 01 pp. 10-11 and 15-16, and Paper 02 Figure 1) are now kept
+  with their images: `pin_figures` sets each image and the manuscript's own caption inside one
+  `minipage`, because `samepage` did not stop a paragraph from breaking inside it. Paper 02 is
+  16 pages and Paper 01 stays at 26, and `SOFTWARE_REF` moves to the commit that carries those
+  manuscripts, so the archived tree reproduces the PDFs.
 
 ## Addendum — 2026-11-16: a runtime failure is a pre-committed disposition, not a retry
 
