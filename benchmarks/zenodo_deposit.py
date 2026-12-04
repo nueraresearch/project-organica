@@ -27,6 +27,29 @@ SHA256SUMS.repro to avoid overwriting the paper's checksum file.
 A production deposit mints a permanent DOI and cannot be deleted by the
 depositor.  The script defaults to sandbox and requires --publish to
 actually publish, so a bare run never mints a DOI.
+
+Versioning workflow (newversion):
+    Zenodo mints a new DOI for every published version.  By default this
+    script creates a fresh, independent deposition (--force-new).  To create
+    a new version that shares the same concept DOI as the previous one,
+    use --new-version.  This calls Zenodo's
+    POST /api/deposit/depositions/{id}/actions/newversion, which creates a
+    draft copy of the previous deposition (metadata + files) under the same
+    concept DOI.  The script then re-uploads all files (overwriting by
+    name), updates metadata, and publishes — minting a new version DOI but
+    keeping the concept DOI stable.
+
+    The latest deposition ID per paper is tracked in
+    zenodo/latest_depositions.json (committed, survives workspace resets).
+    Use --prev-deposition to override the stored value.
+
+    # Create a new version (shares concept DOI with previous)
+    python -m benchmarks.zenodo_deposit --environment production \
+        --new-version --publish
+
+    # Force a fresh independent deposition instead
+    python -m benchmarks.zenodo_deposit --environment production \
+        --force-new --publish
 """
 
 from __future__ import annotations
@@ -45,7 +68,7 @@ REPO = Path(__file__).resolve().parent.parent
 ZENODO_DIR = REPO / "zenodo"
 UPLOAD_DIR = REPO / "zenodo-upload"
 REPRO_DIR = UPLOAD_DIR / "05-reproduction"
-LATEST_DEPOSITIONS_FILE = REPO / ".scratch" / "zenodo_latest_depositions.json"
+LATEST_DEPOSITIONS_FILE = REPO / "zenodo" / "latest_depositions.json"
 
 # Map paper ID -> (bundle directory, metadata file, display name)
 PAPERS: dict[str, dict] = {
