@@ -1,7 +1,7 @@
 # Paper 2: Reconstructing Evidence and Selection from Organica's Surviving State
 
 **Author:** Jeremy Beebe (Nuera RDL) — https://orcid.org/0009-0009-2394-9714 — jeremy@nueraresearch.com
-**Draft status:** Evidence-alignment revision, 2026-10-27; A5/A6 closed and the audit layer frozen at `audit-trace-v1` on 2026-10-28. Academic-grade revision, 2026-10-29: the abstract and §3 still stated that A5 and A6 "remain pending" and that the instrumentation "is not yet frozen", contradicting this line and the conclusion of the same document; the contradiction is corrected here and recorded in this line rather than applied silently. References added 2026-10-29: §2's five sourcing notes now carry named references, each retrieved and read at its cited URL on 2026-10-29, and the section's "Open for submission" note is replaced by the reference list; the note's forward-looking requirement — that the citations be supplied before submission — is met rather than restated. Declarations and sole authorship set for submission, 2026-10-31. Not submitted for peer review.
+**Draft status:** Evidence-alignment revision, 2026-10-27; A5/A6 closed and the audit layer frozen at `audit-trace-v1` on 2026-10-28. Academic-grade revision, 2026-10-29. **New version 2026-12-04 (preprint v2):** engine versions reconciled (0.16.0 regeneration is the primary result; 0.15.0 readings are historical comparisons; v0.9.0 is the freeze-test reference, not the measurement build); candidate-death claim narrowed to retained and rank-rejected candidates only (zero candidates died in all three probes). Version table added at §3.1a. Not submitted for peer review.
 **License:** CC-BY-4.0. Copyright 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See `papers/LICENSE`.
 **Scope:** Reconstruction fidelity for tested probes and surviving current structures.
 **Repository:** [`nueraresearch/project-organica`](https://github.com/nueraresearch/project-organica), branch `master`; instrumentation frozen at tag `audit-trace-v1`.
@@ -18,9 +18,9 @@ A developmental architecture forms candidate structures from experience. Those s
 
 The first is that the system's self-report is sufficient: the belief carries a support count and a confidence, and those numbers are the explanation. The second is that an outside observer can reconstruct the formation history from the substrate alone, with no reliance on the system's self-report. The third, which we adopt, is that reconstruction is possible **within a stated scope**, and that the scope — which structures, which history, which implementation, which population — must be part of the claim rather than a caveat appended to it.
 
-Our subject is Organica 1, a developmental architecture in which candidate structures are formed by a fixed engine over a stream of tagged events and consolidated across cycles. The engine is frozen at tag `v0.9.0` and the audit instrumentation is frozen at `audit-trace-v1`; no engine file was modified, instrumented, or re-run with different semantics for the measurements reported here.
+Our subject is Organica 1, a developmental architecture in which candidate structures are formed by a fixed engine over a stream of tagged events and consolidated across cycles. The **audit instrumentation** is frozen at tag `audit-trace-v1` and is a read-only observer that does not depend on the engine build. The engine itself has two relevant roles: the reference build against which the freeze test compares is `v0.9.0`, but the measurements in this paper come from the **0.16.0 regeneration** (2026-11-21 and 2026-11-22), which is the primary result. Earlier readings from 0.15.0 are historical comparisons, not the current result. No engine file was modified, instrumented, or re-run with different semantics for the measurements reported here. See §3.1a for the full version reconciliation table.
 
-We report three measurements. **A1** tests whether an outside observer can replay the evidence behind every reported belief; **A2** tests whether it can reproduce the selection contest exactly, including the candidates that died and the candidates that lost on rank; **A7** tests whether it can attribute every supporting transition to specific event identifiers and split them by world/self provenance. **A3** separately tests ancestry honesty, **A4** separately tests that the observer does not perturb the organism, and **A5**/**A6** enforce that every numeric field in the emitted record carries its exact semantics and that no counterfactual field appears in the trace.
+We report three measurements. **A1** tests whether an outside observer can replay the evidence behind every reported belief; **A2** tests whether it can reproduce the selection contest exactly, including retained and rank-rejected candidates; candidate death was not exercised in these probes (see §4.1, where all three arms report zero candidates that died); **A7** tests whether it can attribute every supporting transition to specific event identifiers and split them by world/self provenance. **A3** separately tests ancestry honesty, **A4** separately tests that the observer does not perturb the organism, and **A5**/**A6** enforce that every numeric field in the emitted record carries its exact semantics and that no counterfactual field appears in the trace.
 
 The paper's claim is deliberately narrow: *for the tested probes, the tested engine states, and the tested SQLite implementation, an outside observer can reconstruct the surviving developmental state and the evidence behind it exactly, and can be held to account when it is wrong.* It is not a claim of causal explanation, of complete historical recovery, or of independent replication.
 
@@ -47,6 +47,24 @@ Each of the three distinctions is stated with the scope it is meant to cover. No
 Organica 1 receives a stream of tagged events, stores them in a SQLite substrate (`events`, `precedes`, `cooccurrences`, `tag_counts`, `sleep_cycles`, `meta`), and forms candidate structures during a periodic consolidation cycle. Beliefs are hypotheses: a subject, an expectation, a support count, a competing-flow count, and a confidence, together with a salience computed from tension, curiosity, novelty and revision components.
 
 The engine is frozen at `v0.9.0`; `tests/test_v1_freeze.py` compares every frozen file against that tag and fails if one differs. The audit instrumentation is frozen at `audit-trace-v1`; no feature may be added to it from that tag, though it may be *fixed* if found wrong.
+
+### 3.1a Engine and instrumentation versions
+
+The frozen audit instrumentation (`audit-trace-v1`) is a read-only observer that does not depend on the engine build; the measurements it reports come from specific engine builds. The introduction's statement that the engine is frozen at `v0.9.0` refers to the **frozen audit instrumentation's reference engine**, not to the build that produced every measurement in this paper. The table below reconciles each probe and result with its engine version, instrumentation version, source artifact, and archived commit or tag.
+
+| Probe / result | Engine version | Instrumentation version | Source artifact | Archived commit / tag |
+|---|---|---|---|---|
+| A1 (evidence replay) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
+| A2 (selection reconstruction) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
+| A2 (stress arm) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe_stress.json` | 14719d8 (pin) |
+| A2 (forced-tie arm) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe_tie.json` | 14719d8 (pin) |
+| A3 (ancestry honesty) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
+| A7 (event attribution) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
+| Self-sourced share (withdrawn) | 0.15.0 | pre-fix observer | `docs/audit_trace_probe.json` (historical) | pre-ff15068 |
+| Cognition window (1.7 cycles) | 0.15.0 | pre-fix observer | `docs/audit_trace_probe.json` (historical) | pre-ff15068 |
+| Engine freeze reference | 0.9.0 | — | `tests/test_v1_freeze.py` | v0.9.0 tag |
+
+The **0.16.0 regeneration** is the primary result for all A1, A2, A3 and A7 measurements. The 0.15.0 readings (17.9 % self-sourced share, 1.7-cycle cognition window) are historical comparisons from a pre-fix observer and are withdrawn, not marked. The `v0.9.0` tag is the frozen engine reference against which the freeze test compares; it is not the build that produced the measurements in this paper.
 
 ### 3.2 The observer
 
