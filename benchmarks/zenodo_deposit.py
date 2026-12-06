@@ -50,6 +50,16 @@ Versioning workflow (newversion):
     # Force a fresh independent deposition instead
     python -m benchmarks.zenodo_deposit --environment production \
         --force-new --publish
+
+Supersession of the pre-newversion records:
+    The first three paper records (v1.0.0) and the revised ones (v1.0.1) sit in
+    separate concept chains, because the revision was deposited before
+    --new-version existed and created fresh depositions instead.  A published
+    DOI cannot be un-minted, so the pair was declared in metadata on 2026-12-06
+    -- `version: v1.0.0` / `v1.0.1` plus an `isObsoletedBy` / `obsoletes`
+    relation pair, with the v1.0.1 record canonical.  Nothing here writes that
+    declaration: it was a one-off repair, and --verify audits it so that a
+    later edit which drops it fails the audit rather than passing unnoticed.
 """
 
 from __future__ import annotations
@@ -98,6 +108,20 @@ ENVIRONMENTS: dict[str, dict] = {
         "base_url": "https://zenodo.org",
         "token_env": "ZENODO_TOKEN",
     },
+}
+
+# The v1.0.0 paper records were deposited ~24 minutes before the v1.0.1 revision,
+# and that revision ran before this script supported Zenodo's actions/newversion:
+# it created three fresh depositions instead of three new versions, so each paper
+# ended up in two concept chains (/versions reports 1 in each) rather than one
+# chain of two versions.  A published DOI cannot be un-minted, so the pair was
+# declared in metadata on 2026-12-06; these constants are what --verify reads.
+# The v1.0.1 record is canonical -- it carries the corrected files, and the
+# software record's isDocumentedBy links already point at its concept DOIs.
+SUPERSEDED: dict[str, dict] = {
+    "01": {"superseded": 24835964, "canonical": 24836569},
+    "02": {"superseded": 24835982, "canonical": 24836579},
+    "07": {"superseded": 24836000, "canonical": 24836589},
 }
 
 
@@ -176,6 +200,19 @@ def delete_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict]:
     """Delete a deposition (only works for unpublished drafts)."""
     url = _auth_url(base, "/api/deposit/depositions/%d" % dep_id, token)
     return _request("DELETE", url)
+
+
+def _record_doi(dep_id: int) -> str:
+    return "10.5281/zenodo.%d" % dep_id
+
+
+def _has_relation(meta: dict, relation: str, identifier: str) -> bool:
+    """True when meta's related_identifiers carry this relation target."""
+    for r in meta.get("related_identifiers") or []:
+        if (r.get("relation") == relation
+                and r.get("identifier") == identifier):
+            return True
+    return False
 
 
 def get_git_commit() -> str | None:
@@ -602,6 +639,44 @@ def verify_software(base: str, token: str, paper_concept_dois: list[str]) -> dic
     return result
 
 
+def verify_supersession(base: str, token: str,
+                        paper_ids: list[str]) -> list[dict]:
+    """Audit the declared v1.0.0 -> v1.0.1 supersession pairs."""
+    results: list[dict] = []
+    for pid in paper_ids:
+        pair = SUPERSEDED.get(pid)
+        if pair is None:
+            results.append({"paper": pid, "status": "FAIL", "checks": {},
+                            "error": "no declared pair"})
+            continue
+        old_id, new_id = pair["superseded"], pair["canonical"]
+        checks: dict = {}
+        entry: dict = {"paper": pid, "superseded": _record_doi(old_id),
+                       "canonical": _record_doi(new_id), "checks": checks}
+        old_status, old = fetch_deposition(base, token, old_id)
+        new_status, new = fetch_deposition(base, token, new_id)
+        checks["both_records_resolve"] = (old_status == 200
+                                         and new_status == 200)
+        if not checks["both_records_resolve"]:
+            entry["status"] = "FAIL"
+            entry["error"] = {"superseded_http": old_status,
+                              "canonical_http": new_status}
+            results.append(entry)
+            continue
+        assert isinstance(old, dict) and isinstance(new, dict)
+        old_meta = old.get("metadata") or {}
+        new_meta = new.get("metadata") or {}
+        checks["superseded_version_label"] = old_meta.get("version") == "v1.0.0"
+        checks["canonical_version_label"] = new_meta.get("version") == "v1.0.1"
+        checks["superseded_isObsoletedBy_canonical"] = _has_relation(
+            old_meta, "isObsoletedBy", _record_doi(new_id))
+        checks["canonical_obsoletes_superseded"] = _has_relation(
+            new_meta, "obsoletes", _record_doi(old_id))
+        entry["status"] = "PASS" if all(checks.values()) else "FAIL"
+        results.append(entry)
+    return results
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -703,6 +778,15 @@ def main(argv: list[str] | None = None) -> int:
             if vr.get("extra_files"):
                 print("      extra: %s" % ", ".join(vr["extra_files"]))
 
+        print("\n=== VERIFY: supersession links (v1.0.0 -> v1.0.1) ===")
+        supersession = verify_supersession(base_url, token, paper_ids)
+        for sr in supersession:
+            print("  Paper %s: %s" % (sr["paper"], sr.get("status")))
+            for k, v in sr.get("checks", {}).items():
+                print("      %-34s %s" % (k, "OK" if v else "FAIL"))
+            if sr.get("error"):
+                print("      error: %s" % sr["error"])
+
         print("\n=== VERIFY: software record ===")
         if paper_concept_dois:
             sw = verify_software(base_url, token, paper_concept_dois)
@@ -720,6 +804,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("      %s" % r)
 
         all_pass = (all(v.get("status") == "PASS" for v in verify_results)
+                    and all(s.get("status") == "PASS" for s in supersession)
                     and sw.get("status") == "PASS")
         print("\n" + "=" * 60)
         print("VERIFY: %s" % ("ALL CHECKS PASSED" if all_pass else "FAILURES FOUND"))
@@ -729,7 +814,8 @@ def main(argv: list[str] | None = None) -> int:
         out_path = REPO / ".scratch" / "zenodo_verify_results.json"
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(
-            json.dumps({"papers": verify_results, "software": sw}, indent=2,
+            json.dumps({"papers": verify_results, "software": sw,
+                        "supersession": supersession}, indent=2,
                        default=str), encoding="utf-8")
         print("results written to %s" % out_path)
         return 0 if all_pass else 1

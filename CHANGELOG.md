@@ -36,6 +36,19 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Fixed
 
+- **The six published paper records now declare which edition supersedes which.** The
+  v1.0.1 deposit of 2026-12-04 ran before `benchmarks/zenodo_deposit.py` supported
+  Zenodo's `actions/newversion`, so it created three fresh depositions rather than three
+  new versions: three papers, six records, six concept DOIs. Published DOIs cannot be
+  un-minted, and both editions hold different, real content, so nothing was deleted.
+  The six records were corrected in place with `version: v1.0.0` / `v1.0.1` and a
+  supersession relation pair (`isObsoletedBy` / `obsoletes`);
+  `python -m benchmarks.zenodo_deposit --verify` asserts it, and the v1.0.1 records are
+  named canonical in
+  `papers/README.md`, `CITATION.cff`, `docs/ZENODO-DEPOSIT.md` and the manual. No file
+  inside any record was changed, no DOI was minted or withdrawn, and no engine, seed,
+  cell, verdict or measurement changed.
+
 - **`CITATION.cff` names the working tree's version, and the released record it sits
   on is named in its identifiers.** The file carried `version: 0.16.1` with no
   `date-released` and the concept DOI, which is the right shape for an unreleased

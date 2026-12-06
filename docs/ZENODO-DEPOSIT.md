@@ -1,6 +1,6 @@
 # Zenodo deposit package
 
-**Status (updated 2026-12-04): the software record is published; the three paper records are not.**
+**Status (updated 2026-12-06): the software record and the three paper records are published.**
 
 The GitHub release `v0.16.0` (id 468749472, published 2026-12-04T05:56:25Z at commit
 `ea2a1d5`, tag `v0.16.0`) was picked up by the Zenodo GitHub app and minted the software
@@ -11,18 +11,22 @@ record:
 
 The record is published (state: done, submitted), carries the GitHub archive
 `nueraresearch/project-organica-v0.16.0.zip`, and its metadata matches root `.zenodo.json`.
-Its `isDocumentedBy` links to the three papers are **not yet present** — they are added at
-step 6, once the paper DOIs exist (a published record's metadata stays editable, so the
-links can wait; its files cannot be changed after upload).
+Its `isDocumentedBy` links to the three papers are **present** — added on 2026-12-04, they
+point at the v1.0.1 concept DOIs `10.5281/zenodo.24836568`, `10.5281/zenodo.24836578` and
+`10.5281/zenodo.24836587`, which resolve to the canonical paper records (a published
+record's metadata stays editable, so the links could wait for the paper DOIs; its files
+cannot be changed after upload).
 
-**The three paper records (Papers 01, 02, 07) are still unpublished.** Their bundles are
-built and checksummed in `zenodo-upload/` (`02-paper-01`, `03-paper-02`, `04-paper-07`),
-their metadata files conform (`python benchmarks/zenodo_metadata.py` passes), and the
-reproduction bundle (`05-reproduction/`) is ready to attach. Publishing them remains the
-owner's action through the Zenodo web form. The deferral that previously governed this
-document applied to the deposit as a whole; the software half is now discharged by
-publication, so it no longer governs the software record — only the remaining paper
-uploads, which are the open item.
+**The three paper records (Papers 01, 02, 07) are published — each in two editions.**
+Papers 01, 02 and 07 were deposited on 2026-12-04 through
+`benchmarks/zenodo_deposit.py`, with the reproduction bundle included in the initial
+deposit (single publish, MD5-verified on every upload). A revised (v1.0.1) deposit
+followed about 24 minutes later and, because that revision ran before the script
+supported `actions/newversion`, it created three further independent records instead of
+three new versions. There are therefore **six records and six concept DOIs**, and the
+v1.0.1 records are the **canonical** ones. Nothing was deleted. The next section records
+what happened and what the records now declare; `papers/README.md` carries the DOIs a
+reader should cite.
 
 > **RELEASE HAZARD — 2026-11-29: the Zenodo GitHub app is authorised, so a DOI mints
 > automatically.** Every GitHub **release** on this repository is now archived by Zenodo and
@@ -52,9 +56,51 @@ arXiv route can still be taken later without redoing the metadata.
 | Record | Type | Version | Metadata file |
 |---|---|---|---|
 | The developmental-structure engine and its preregistered evidence record | software | **v0.16.0** — **published** 2026-12-04 from the `v0.16.0` GitHub release (id 468749472, commit `ea2a1d5`); version DOI `10.5281/zenodo.24815247`, concept DOI `10.5281/zenodo.24815245` | root `.zenodo.json` (release) / `zenodo/software-v0.16.0.json` (manual fallback) |
-| Paper 01 — Developmental structure formation | publication (preprint) | 1.0.0 | `zenodo/paper-01-preprint.json` |
-| Paper 02 — Persistent structural provenance | publication (preprint) | 1.0.0 | `zenodo/paper-02-preprint.json` |
-| Paper 07 — When the Architecture's Own Theory Fails | publication (preprint) | 1.0.0 | `zenodo/paper-07-preprint.json` |
+| Paper 01 — Developmental structure formation | publication (preprint) | **1.0.1, canonical** — `10.5281/zenodo.24836569`; 1.0.0 superseded — `10.5281/zenodo.24835964` | `zenodo/paper-01-preprint.json` |
+| Paper 02 — Persistent structural provenance | publication (preprint) | **1.0.1, canonical** — `10.5281/zenodo.24836579`; 1.0.0 superseded — `10.5281/zenodo.24835982` | `zenodo/paper-02-preprint.json` |
+| Paper 07 — When the Architecture's Own Theory Fails | publication (preprint) | **1.0.1, canonical** — `10.5281/zenodo.24836589`; 1.0.0 superseded — `10.5281/zenodo.24836000` | `zenodo/paper-07-preprint.json` |
+
+## The six paper records: two editions, declared
+
+Each paper has **two published records**, both from 2026-12-04:
+
+| Paper | Canonical (v1.0.1) | Superseded (v1.0.0) |
+|---|---|---|
+| 01 | `10.5281/zenodo.24836569` | `10.5281/zenodo.24835964` |
+| 02 | `10.5281/zenodo.24836579` | `10.5281/zenodo.24835982` |
+| 07 | `10.5281/zenodo.24836589` | `10.5281/zenodo.24836000` |
+
+**What happened.** The revised (v1.0.1) deposit ran about 24 minutes after the first, at a
+commit where `benchmarks/zenodo_deposit.py` had no `actions/newversion` support and the
+tracker `zenodo/latest_depositions.json` did not yet exist. It called
+`create_deposition` three times, producing three more independent records instead of
+three new versions of the existing ones. Each `/api/records/<id>/versions` reports
+`total: 1`, and the two editions carry different `conceptrecid` values — the signature of
+a duplicate rather than a version.
+
+**Why nothing was deleted.** Zenodo lets an owner delete a record within 30 days of
+publication, and that window was open when this was found (it closed on 2027-01-03). It
+was not used: a DOI cannot be un-minted, so deletion leaves a tombstone page the DOI still
+resolves to; the two editions hold different, real content (v1.0.1 is the patch-level
+correction set); and each record's reproduction bundle carries all three paper PDFs, so a
+deletion removes more than its own title suggests. Declaring the relation costs nothing
+and keeps both landing pages truthful.
+
+**What the records now say.** The v1.0.0 records carry `version: v1.0.0` and
+`isObsoletedBy` the matching v1.0.1 record; the v1.0.1 records carry `version: v1.0.1` and
+the inverse `obsoletes`. It was written once during the 2026-12-06 repair, through the
+API and metadata only; no writer for it ships, because a second run would have nothing to
+do. `python -m benchmarks.zenodo_deposit --verify` has a supersession section that
+asserts all of it, so a later metadata edit which drops the pair fails there rather than
+passing unnoticed. `zenodo/paper-0N-preprint.json` carries the same `obsoletes` entry, so
+the committed metadata matches the live record.
+
+**What is not repairable.** The "Versions" grouping is a property of a concept chain, not
+of metadata, so the v1.0.0 records will never appear as earlier versions of the v1.0.1
+records. Publishing another copy to obtain that grouping would mint a seventh DOI and
+repeat the defect; `--new-version`, which calls `actions/newversion`, is what prevents it
+going forward, and `zenodo/latest_depositions.json` already tracks the canonical IDs.
+**Cite the v1.0.1 records.**
 
 **The software record carries v0.16.0, on whichever of two paths runs first.** If the GitHub
 release is cut before the record exists, the tag names the version and Zenodo's integration
