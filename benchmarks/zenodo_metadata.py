@@ -12,6 +12,15 @@ reject.
 With no ``--schema`` the schema is fetched from Zenodo's repository and
 cached under ``.scratch/``.  The check is offline if the schema is already
 cached.
+
+Two exclusions keep it honest rather than red:
+
+* ``zenodo/latest_depositions.json`` is the deposit **tracker** (paper ID to
+deposition ID, plus the concept DOIs), not a deposit record, so it is not
+validated here.
+* ``version`` is accepted although the legacy schema fetched above does not
+declare it; see ``ALLOWED_EXTRA_FIELDS`` for why that is the schema's gap and
+not the metadata's.
 """
 
 from __future__ import annotations
@@ -27,16 +36,30 @@ SCHEMA_URL = ("https://raw.githubusercontent.com/zenodo/zenodo/master/"
                "legacyrecord.json")
 SCHEMA_CACHE = REPO / ".scratch" / "zenodo_legacyrecord.json"
 
+#: The deposit tracker, not a deposit record: it maps paper ID to deposition
+#: ID and carries the concept DOIs, so the deposit schema does not describe it.
+TRACKER_FILE = "zenodo/latest_depositions.json"
+
+#: Fields Zenodo accepts on a deposit that the schema fetched above does not
+#: declare.  ``version`` is a standard field of the deposit form -- the API
+#: stored it on all six paper records on 2026-12-06, and the form requires it
+#: for a new version -- but ``legacyrecord.json`` predates it, so a strict
+#: additionalProperties check reports a legitimate field as unknown.  Naming it
+#: here keeps every *other* unknown field fatal; dropping the check would not.
+ALLOWED_EXTRA_FIELDS = {"version"}
+
 #: Every file that carries deposit metadata: the GitHub-integration file and
-#: every record under ``zenodo/``.  The list is read from the directory rather
-#: than written out here because the software record's filename carries a
-#: version, and a hard-coded copy of that version goes stale silently: this
-#: check went on listing ``software-v0.10.0.json`` after the record had moved
-#: to a new version, so it failed on a missing file instead of validating the
-#: metadata it exists to validate -- a check that is red for the wrong reason
-#: is a check nobody reads.
+#: every record under ``zenodo/``, but not the tracker.  The list is read from
+#: the directory rather than written out here because the software record's
+#: filename carries a version, and a hard-coded copy of that version goes stale
+#: silently: this check went on listing ``software-v0.10.0.json`` after the
+#: record had moved to a new version, so it failed on a missing file instead of
+#: validating the metadata it exists to validate -- a check that is red for the
+#: wrong reason is a check nobody reads.
 METADATA_FILES = [".zenodo.json"] + sorted(
-    str(path.relative_to(REPO).as_posix()) for path in (REPO / "zenodo").glob("*.json"))
+    str(path.relative_to(REPO).as_posix())
+    for path in (REPO / "zenodo").glob("*.json")
+    if path.relative_to(REPO).as_posix() != TRACKER_FILE)
 
 
 def fetch_schema() -> dict:
@@ -55,7 +78,7 @@ def validate(document: dict, schema: dict, label: str) -> list[str]:
     problems: list[str] = []
     properties = schema.get("properties", {})
     allowed = set(properties)
-    extra = set(document) - allowed
+    extra = set(document) - allowed - ALLOWED_EXTRA_FIELDS
     if extra:
         problems.append("%s: field(s) not in the schema: %s"
                         % (label, ", ".join(sorted(extra))))

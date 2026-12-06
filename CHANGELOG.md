@@ -49,6 +49,16 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   inside any record was changed, no DOI was minted or withdrawn, and no engine, seed,
   cell, verdict or measurement changed.
 
+- **The deposit-metadata check passes on this repository's own records again.** It
+  reported `version` as a field the schema does not define, and it swept in
+  `zenodo/latest_depositions.json`, which is the tracker rather than a deposit record —
+  two reds for the wrong reason, so the check was one nobody could read. `version` is a
+  standard deposit field (the API stored it on all six paper records) that the legacy
+  `legacyrecord.json` this check fetches predates, so it is named in
+  `ALLOWED_EXTRA_FIELDS` and every other unknown field stays fatal; the tracker is
+  excluded from `METADATA_FILES`. `python benchmarks/zenodo_metadata.py` now prints
+  "all metadata files conform to the deposit schema".
+
 - **`CITATION.cff` names the working tree's version, and the released record it sits
   on is named in its identifiers.** The file carried `version: 0.16.1` with no
   `date-released` and the concept DOI, which is the right shape for an unreleased
