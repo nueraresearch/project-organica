@@ -125,6 +125,19 @@ SUPERSEDED: dict[str, dict] = {
 }
 
 
+# Files the reproduction bundle writes at build time.  ``ENVIRONMENT.json`` holds
+# the build date, the Python version, the platform and the absolute toolchain
+# paths; ``REPRODUCE.md`` substitutes those values into its text; and the repro
+# ``SHA256SUMS`` (uploaded as ``SHA256SUMS.repro``) hashes both of them.  Their
+# bytes are a property of the machine and the day, not of the sources, so a
+# published copy can never equal a fresh build; --verify compares them for
+# presence and names them as not compared, so a rebuild cannot report every
+# record as failed and a missing file is still caught.
+BUILD_STAMPED_FILES: tuple[str, ...] = (
+    "ENVIRONMENT.json", "REPRODUCE.md", "SHA256SUMS.repro",
+)
+
+
 def _token(env_name: str) -> str | None:
     return os.environ.get(env_name)
 
@@ -587,6 +600,8 @@ def verify_paper(base: str, token: str, paper_id: str, dep_id: int) -> dict:
         missing = [n for n in expected if n not in remote_map]
         mismatched = []
         for n, md5 in expected.items():
+            if n in BUILD_STAMPED_FILES:
+                continue
             if n in remote_map and remote_map[n] is not None \
                     and remote_map[n] != md5:
                 mismatched.append({"file": n, "local": md5,
@@ -598,6 +613,8 @@ def verify_paper(base: str, token: str, paper_id: str, dep_id: int) -> dict:
         result["missing_files"] = missing
         result["mismatched_checksums"] = mismatched
         result["extra_files"] = extra
+        result["files_not_compared"] = [
+            n for n in BUILD_STAMPED_FILES if n in expected and n in remote_map]
         result["file_count_expected"] = len(expected)
         result["file_count_remote"] = len(remote_map)
     else:
@@ -798,6 +815,10 @@ def main(argv: list[str] | None = None) -> int:
                           (m["file"], m["local"], m["remote"]))
             if vr.get("extra_files"):
                 print("      extra: %s" % ", ".join(vr["extra_files"]))
+            if vr.get("files_not_compared"):
+                print("      not compared           %s (written at build time: date, "
+                      "platform, Python and toolchain paths)"
+                      % ", ".join(vr["files_not_compared"]))
             if vr.get("files_checked") is False:
                 print("      files                  NOT CHECKED: %s"
                       % vr.get("files_not_checked_because"))

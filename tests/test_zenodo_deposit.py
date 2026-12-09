@@ -180,3 +180,46 @@ def test_verify_exit_code_follows_the_supersession_audit_without_bundles(monkeyp
     monkeypatch.setattr(zd, "fetch_deposition",
                         _supersession_fetch(drop=("isObsoletedBy", "07")))
     assert zd.main(list(argv)) == 1
+
+
+def test_verify_skips_content_only_of_build_stamped_files(monkeypatch, tmp_path):
+    """A rebuild cannot match ENVIRONMENT.json, REPRODUCE.md or SHA256SUMS.repro.
+
+    They carry the build date, the platform, the Python version and the absolute
+    toolchain paths, so their bytes belong to the machine and the day.  They are
+    still required to be present, and every source-determined file is still
+    compared: this test would fail if the exclusion swallowed a real drift.
+    """
+    bundle = tmp_path / "02-paper-01"
+    bundle.mkdir()
+    (bundle / "paper.pdf").write_bytes(b"a paper")
+    (bundle / "ENVIRONMENT.json").write_bytes(b"built today")
+    repro = tmp_path / "05-reproduction"
+    repro.mkdir()
+    (repro / "REPRODUCE.md").write_bytes(b"built today")
+    (repro / "SHA256SUMS").write_bytes(b"built today")
+
+    monkeypatch.setitem(zd.PAPERS["01"], "bundle", bundle)
+    monkeypatch.setattr(zd, "REPRO_DIR", repro)
+    monkeypatch.setattr(zd, "fetch_deposition",
+                        lambda *a: _record(24836569, "v1.0.1"))
+
+    def remote(paper_md5):
+        return [{"filename": "paper.pdf", "checksum": "md5:" + paper_md5},
+                {"filename": "ENVIRONMENT.json", "checksum": "md5:5fe23f0f"},
+                {"filename": "REPRODUCE.md", "checksum": "md5:a407ce55"},
+                {"filename": "SHA256SUMS.repro", "checksum": "md5:162e8086"}]
+
+    monkeypatch.setattr(zd, "list_deposition_files",
+                        lambda *a: remote(zd.compute_md5(bundle / "paper.pdf")))
+    result = zd.verify_paper("https://zenodo.org", "tok", "01", 24836569)
+    assert result["files_not_compared"] == [
+        "ENVIRONMENT.json", "REPRODUCE.md", "SHA256SUMS.repro"]
+    assert result["checks"]["checksums_match"] is True
+    assert result["mismatched_checksums"] == []
+
+    monkeypatch.setattr(zd, "list_deposition_files",
+                        lambda *a: remote("00000000000000000000000000000000"))
+    result = zd.verify_paper("https://zenodo.org", "tok", "01", 24836569)
+    assert result["checks"]["checksums_match"] is False
+    assert [m["file"] for m in result["mismatched_checksums"]] == ["paper.pdf"]

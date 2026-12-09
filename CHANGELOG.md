@@ -24,6 +24,17 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Added
 
+- **The published bundle checksums are now audited in CI, where the upload set is
+  built.** `zenodo_deposit --verify` compares the files in `zenodo-upload/` against the
+  MD5s on the live records, and that directory is gitignored — so on any checkout that
+  has not built it, the file half reports `NOT CHECKED` and the published files are
+  never compared with anything. `.github/workflows/zenodo-verify.yml` builds the set and
+  runs the whole audit: the pinned toolchain, `paper_build`, `zenodo_upload`, then
+  `--environment production --verify`. It runs on changes to `papers/`, `zenodo/`, the
+  deposit scripts and `docs/paper_pdf_hashes.json`, weekly for edits made in Zenodo's
+  web interface, and on demand. It fails fast when `ZENODO_TOKEN` is absent instead of
+  auditing nothing, and `--verify` mutates nothing: no DOI is minted, no record edited.
+
 - **The three paper records are published on Zenodo.** Papers 01, 02 and 07 were
   deposited via `benchmarks/zenodo_deposit.py` with the reproduction bundle included
   in the initial deposit (single publish, MD5-verified): Paper 01 —
@@ -35,6 +46,15 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   No engine, seed, cell, verdict or measurement changed.
 
 ### Fixed
+
+- **`--verify` no longer calls every record failed when the upload set has just been
+  rebuilt.** The reproduction bundle writes `ENVIRONMENT.json`, `REPRODUCE.md` and
+  `SHA256SUMS.repro` at build time, so they carry the build date, the Python version, the
+  platform and the absolute toolchain paths; a fresh build can never equal the published
+  copy, and the checksum audit failed on all three paper records for that reason alone.
+  Those three names are now compared for presence and printed as `not compared`, while
+  every file whose bytes come from the sources is still compared — so the audit passes on
+  a fresh build, a missing file is still caught, and a source file that drifts still fails.
 
 - **The six published paper records now declare which edition supersedes which.** The
   v1.0.1 deposit of 2026-12-04 ran before `benchmarks/zenodo_deposit.py` supported

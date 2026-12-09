@@ -1,9 +1,9 @@
 {
   "command": "python -m pytest tests -q",
-  "date": "2026-12-04",
+  "date": "2026-12-09",
   "exit_code": 0,
-  "collected": 3166,
-  "passed": 3159,
-  "skipped": 7,
+  "collected": 3197,
+  "passed": 3183,
+  "skipped": 14,
   "failed": 0
 }

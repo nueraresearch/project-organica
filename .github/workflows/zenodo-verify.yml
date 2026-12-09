@@ -1,0 +1,90 @@
+name: zenodo-verify
+
+# The bundle-checksum half of `zenodo_deposit --verify` compares the files in
+# the local upload set against the MD5s of the published records.  That half
+# needs `zenodo-upload/`, which is gitignored and built on demand, so on a
+# machine that has not built it the audit reports NOT CHECKED and the published
+# files are never compared with anything.  This job builds the set here and
+# runs the audit, so the comparison happens somewhere that does not depend on
+# what a local checkout happened to have.
+#
+# The job reads only.  `--verify` makes no mutation: it mints no DOI, publishes
+# nothing, creates no draft and edits no record.  It does read the live records,
+# so it needs the `ZENODO_TOKEN` secret, and it does not run on pull requests
+# from forks, where secrets are not available.
+
+on:
+  push:
+    paths:
+      - "papers/**"
+      - "zenodo/**"
+      - "benchmarks/deposit_bundle.py"
+      - "benchmarks/paper_build.py"
+      - "benchmarks/render_papers.py"
+      - "benchmarks/zenodo_deposit.py"
+      - "benchmarks/zenodo_upload.py"
+      - "docs/paper_pdf_hashes.json"
+      - ".github/workflows/zenodo-verify.yml"
+  schedule:
+    # Weekly, because a record can also be edited in Zenodo's web interface,
+    # without any commit here to trigger a run.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle-checksums:
+    name: build the upload set and audit it against the live records
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          # The software bundle is packed from the archived commit that the
+          # published record was minted from, not from this branch, so the job
+          # needs the history and the tags, not one commit.
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Token present
+        if: env.ZENODO_TOKEN == ''
+        run: |
+          echo "::error::ZENODO_TOKEN is not set, so the bundle checksums cannot be audited."
+          echo "Add it under Settings -> Secrets and variables -> Actions."
+          exit 1
+
+      - name: Install pinned toolchain
+        run: python -m benchmarks.paper_toolchain --install
+
+      - name: Build the deposit bundles
+        run: python -m benchmarks.paper_build
+
+      - name: Build the upload set
+        run: python -m benchmarks.zenodo_upload
+
+      - name: Audit the live records and the bundle checksums
+        run: python -m benchmarks.zenodo_deposit --environment production --verify
+
+      - name: Keep the audit result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zenodo-verify-results
+          path: .scratch/zenodo_verify_results.json
+          if-no-files-found: ignore

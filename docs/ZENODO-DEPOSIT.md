@@ -95,7 +95,15 @@ asserts all of it, so a later metadata edit which drops the pair fails there rat
 passing unnoticed. That audit runs in a clean checkout: the file checksums are the only
 part that needs `zenodo-upload/` (gitignored, built on demand), and with the bundles
 absent the file half reports `NOT CHECKED` while the DOI, state, version and
-supersession checks still decide the exit code. `zenodo/paper-0N-preprint.json` carries
+supersession checks still decide the exit code. So that the checksums are audited
+somewhere other than a machine that happened to build the bundle,
+`.github/workflows/zenodo-verify.yml` builds the deposit bundles and the upload set and
+then runs the audit in CI, on deposit-path changes, weekly and on demand. That rebuild
+also showed that three files of the reproduction bundle cannot be compared by checksum:
+`ENVIRONMENT.json`, `REPRODUCE.md` and `SHA256SUMS.repro` carry the build date, the
+platform, the Python version and the absolute toolchain paths, so a fresh build never
+equals the published copy. They are required to be present and reported as `not
+compared`; every file whose bytes come from the sources is still compared by checksum. `zenodo/paper-0N-preprint.json` carries
 the same `obsoletes` entry, so the committed metadata matches the live record.
 
 **What is not repairable.** The "Versions" grouping is a property of a concept chain, not
