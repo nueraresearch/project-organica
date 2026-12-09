@@ -13,6 +13,13 @@ gate red, instead of leaving a number that quietly describes an older suite.
 Nothing is written in ``--check`` mode: a gate that regenerates before judging
 would pass a stale count every time.
 
+The count describes the environment the documents tell a reader to create: install the dev
+extras, run pytest. That reader has no rendered manuscripts, so the thirteen tests in
+``tests/test_deposit_bundle.py`` skip for them. The measurement therefore points
+``$ORGANICA_PAPERS_BUILD`` at an empty directory, because ``papers/build/`` is gitignored
+build output and a machine that built the PDFs would otherwise publish a higher count that
+the reader cannot reproduce.
+
 The date in the record is the date the result was **established**, not the date it was last
 seen. A re-run that reproduces the same counts and the same exit code keeps the date already
 on record, so it rewrites the marked region identically and leaves the tree clean; a run whose
@@ -29,6 +36,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -42,11 +50,20 @@ MARK_END = "<!-- /tests:auto -->"
 COMMAND = [sys.executable, "-m", "pytest", "tests", "-q"]
 COLLECT_COMMAND = [sys.executable, "-m", "pytest", "tests", "--collect-only", "-q"]
 
+#: What ``tests/test_deposit_bundle.py`` reads to find the rendered manuscripts.
+BUILD_DIR_ENV = "ORGANICA_PAPERS_BUILD"
+
 
 def _run(args, timeout=900):
     env = dict(os.environ)
     env["PYTHONPATH"] = str(ROOT)
-    return subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True, timeout=timeout)
+    # The measurement is a repository state, not a machine state: an empty build directory
+    # is what a clone holds, whatever this checkout has rendered into ``papers/build/``.
+    with tempfile.TemporaryDirectory(prefix="organica-empty-build-") as build_dir:
+        env[BUILD_DIR_ENV] = build_dir
+        return subprocess.run(
+            args, cwd=ROOT, env=env, capture_output=True, text=True, timeout=timeout
+        )
 
 
 def parse_summary(text):

@@ -40,7 +40,8 @@ gitignored: a fresh clone holds the sources and not the PDFs, and rendering them
 needs pandoc and a LaTeX toolchain.  The module skips on that condition and names
 the command that would fix it; ``test_the_render_prerequisite_names_the_files_it_skips_on``
 asserts the condition itself, so a drifted path fails there instead of turning
-thirteen tests into silent skips.
+thirteen tests into silent skips.  ``$ORGANICA_PAPERS_BUILD`` selects the
+directory, so the count can be measured with the manuscripts absent.
 """
 
 from __future__ import annotations
@@ -49,6 +50,7 @@ LAYER = "static"  # benchmarks/test_layers.py: the module's execution layer
 import copy
 import hashlib
 import json
+import os
 import shutil
 import sys
 import tarfile
@@ -73,17 +75,19 @@ LATE_ARTIFACTS = (
 #: licence check exists to catch; it is real history, not a fabricated tree.
 PRE_GRANT_REF = "803893c562b430e6e8b3bbeaf5c39a2881933092"
 
-#: The rendered manuscripts the bundles carry, in the order ``PAPERS`` declares.
-#: ``papers/build/`` is gitignored and written by ``benchmarks/render_papers.py``.
-RENDERED_PAPERS = tuple(
-    Path("papers") / "build" / (Path(rel).stem + ".pdf")
-    for rel in deposit_bundle.PAPERS.values()
-)
+#: Where the rendered manuscripts are read from.  ``papers/build/`` is gitignored and
+#: written by ``benchmarks/render_papers.py``; ``$ORGANICA_PAPERS_BUILD`` redirects it,
+#: which ``benchmarks/test_count.py`` uses to measure the count a plain clone sees --
+#: the PDFs absent -- rather than the count this machine's build output raises.
+BUILD_DIR = Path(os.environ.get("ORGANICA_PAPERS_BUILD", REPO / "papers" / "build")).expanduser()
+
+#: The rendered manuscript file names the bundles carry, in the order ``PAPERS`` declares.
+RENDERED_PAPERS = tuple(Path(rel).stem + ".pdf" for rel in deposit_bundle.PAPERS.values())
 
 
-def missing_rendered_papers(root: Path = REPO) -> list[Path]:
-    """The rendered manuscripts absent under ``root``, in bundle order."""
-    return [rel for rel in RENDERED_PAPERS if not (root / rel).exists()]
+def missing_rendered_papers(build_dir: Path = BUILD_DIR) -> list[str]:
+    """The rendered manuscripts absent from ``build_dir``, in bundle order."""
+    return [name for name in RENDERED_PAPERS if not (build_dir / name).exists()]
 
 
 @pytest.fixture(scope="module")

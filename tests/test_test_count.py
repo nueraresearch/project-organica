@@ -2,6 +2,8 @@
 LAYER = "dry-run"  # benchmarks/test_layers.py: the module's execution layer
 
 import json
+import types
+from pathlib import Path
 
 import pytest
 
@@ -97,6 +99,27 @@ def test_the_writer_replaces_only_the_region(tmp_path, monkeypatch):
     tc.write(record)
     assert document.read_text(encoding="utf-8") == (
         "before " + tc.MARK_START + tc.render_fragment(record) + tc.MARK_END + " after\n"
+    )
+
+
+def test_the_count_is_measured_without_local_build_output(monkeypatch):
+    # The documents tell a reader to install the dev extras and run pytest. That reader has
+    # no rendered manuscripts, so thirteen bundle tests skip for them. A count that rose
+    # because this machine built the PDFs would not be the count the documents promise.
+    monkeypatch.setenv(tc.BUILD_DIR_ENV, str(tc.ROOT / "papers" / "build"))
+    seen = {}
+
+    def fake_run(args, **kwargs):
+        build_dir = Path(kwargs["env"][tc.BUILD_DIR_ENV])
+        seen["build_dir"] = build_dir
+        seen["empty"] = not any(build_dir.iterdir())
+        return types.SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr(tc.subprocess, "run", fake_run)
+    tc._run(["pytest"])
+    assert seen["empty"], "the count was measured with rendered manuscripts present"
+    assert seen["build_dir"] != tc.ROOT / "papers" / "build", (
+        "an inherited ORGANICA_PAPERS_BUILD must not redirect the measurement"
     )
 
 

@@ -47,6 +47,17 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Fixed
 
+- **The published test count described this machine, not the install the documents
+  describe.** The record said 3,183 passed and 14 skipped because this checkout had
+  rendered the manuscripts and installed the paper toolchain, so the thirteen tests in
+  `tests/test_deposit_bundle.py` ran instead of skipping. A reader who installs the dev
+  extras has no `papers/build/`, gets 27 skips, and cannot reproduce that number.
+  `benchmarks/test_count.py` now measures with `$ORGANICA_PAPERS_BUILD` pointed at an
+  empty directory — the state a clone is in — so a local build cannot raise the published
+  count, `tests/test_deposit_bundle.py` reads that variable for the directory it needs,
+  and one test asserts the redirection holds even when the parent process sets the
+  variable. The count is re-derived by one full suite run.
+
 - **`--verify` no longer calls every record failed when the upload set has just been
   rebuilt.** The reproduction bundle writes `ENVIRONMENT.json`, `REPRODUCE.md` and
   `SHA256SUMS.repro` at build time, so they carry the build date, the Python version, the
