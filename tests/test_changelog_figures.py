@@ -1064,8 +1064,21 @@ def _check(entries: str) -> list[dict]:
     papers_readme = (ROOT / "papers/README.md").read_text(encoding="utf-8")
     add("eight", "papers/README.md inventory", "eight manuscript files" in papers_readme,
         "eight manuscript files" in papers_readme)
-    add("zero published", "papers/README.md inventory",
-        "zero published" in papers_readme, "zero published" in papers_readme)
+    # The 0.13.0 sentence is dated: it records the inventory as it stood then
+    # (eight manuscript files, zero published). Papers 01, 02 and 07 were
+    # published on 2026-12-04, so what is checkable now is that the changelog
+    # keeps quoting the sentence and that the live index no longer claims the old
+    # inventory -- not that today's index repeats the old wording. Asserting the
+    # old phrase against the live file made this row red for a change that was
+    # correct, which is the defect this row is supposed to catch. The live half is
+    # "the phrase is gone", not a pinned count: requiring "three published" would
+    # make a fourth deposit red, which is the same defect once more.
+    add("zero published", "papers/README.md inventory (derived from the 0.13.0 entry)",
+        "absent" if "zero published" not in papers_readme else "still stated",
+        "zero published" in entries and "zero published" not in papers_readme,
+        "the 0.13.0 sentence is dated and stays quotable; the live index must no "
+        "longer say 'zero published' once any paper is deposited, and no count is "
+        "pinned, so a further deposit cannot turn this row red")
     add("23", "docs/research_question_registry.json (2026-11-07 tally, superseded)", 23, None,
         "the registry now carries 51 questions; this entry records the 23-question state")
 

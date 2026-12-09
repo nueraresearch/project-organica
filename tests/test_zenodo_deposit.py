@@ -82,3 +82,101 @@ def test_tracker_updated_after_successful_publication(monkeypatch):
     # prior value preserved for other papers is not relevant here; ensure
     # the new id landed
     assert saved["calls"][-1]["07"] != 1000
+
+
+# --- The supersession audit, and the clean checkout it has to survive -------
+#
+# The six paper records carry a declared v1.0.0 -> v1.0.1 pair.  `--verify`
+# audits it, and the audit must decide the exit code in a clean checkout, where
+# the gitignored `zenodo-upload/` bundles do not exist.  These four tests pin
+# both halves: the file audit degrades to NOT CHECKED rather than failing or
+# crashing, and the supersession audit still fails when a relation is dropped.
+
+
+def _record(dep_id, version, related=None):
+    return (200, {
+        "id": dep_id,
+        "doi": "10.5281/zenodo.%d" % dep_id,
+        "conceptdoi": "10.5281/zenodo.%d" % (dep_id - 1),
+        "state": "done",
+        "metadata": {"version": version,
+                     "related_identifiers": list(related or []),
+                     "notes": "Source commit: abc1234"},
+        "files": [],
+    })
+
+
+def _supersession_fetch(drop=None):
+    """Serve the six supersession records; ``drop`` removes one relation."""
+    def fetch(base, token, dep_id):
+        for paper_id, pair in zd.SUPERSEDED.items():
+            old, new = pair["superseded"], pair["canonical"]
+            if dep_id == old:
+                related = [{"scheme": "doi", "identifier": zd._record_doi(new),
+                            "relation": "isObsoletedBy"}]
+                if drop == ("isObsoletedBy", paper_id):
+                    related = []
+                return _record(old, "v1.0.0", related)
+            if dep_id == new:
+                related = [{"scheme": "doi", "identifier": zd._record_doi(old),
+                            "relation": "obsoletes"}]
+                if drop == ("obsoletes", paper_id):
+                    related = []
+                return _record(new, "v1.0.1", related)
+        raise AssertionError("unexpected record %s" % dep_id)
+    return fetch
+
+
+def test_verify_supersession_passes_on_the_declared_pairs(monkeypatch):
+    monkeypatch.setattr(zd, "fetch_deposition", _supersession_fetch())
+    results = zd.verify_supersession("https://zenodo.org", "tok",
+                                     ["01", "02", "07"])
+    assert [r["status"] for r in results] == ["PASS", "PASS", "PASS"]
+
+
+def test_verify_supersession_fails_when_a_relation_is_dropped(monkeypatch):
+    monkeypatch.setattr(zd, "fetch_deposition",
+                        _supersession_fetch(drop=("obsoletes", "02")))
+    results = {r["paper"]: r for r in zd.verify_supersession(
+        "https://zenodo.org", "tok", ["01", "02", "07"])}
+    assert results["01"]["status"] == "PASS"
+    assert results["02"]["status"] == "FAIL"
+    assert results["02"]["checks"]["canonical_obsoletes_superseded"] is False
+    assert results["02"]["checks"]["superseded_isObsoletedBy_canonical"] is True
+
+
+def test_verify_paper_marks_an_absent_bundle_as_not_checked(monkeypatch, tmp_path):
+    """A clean checkout has the records but not the gitignored bundles."""
+    monkeypatch.setitem(zd.PAPERS["01"], "bundle", tmp_path / "absent")
+    monkeypatch.setattr(zd, "fetch_deposition",
+                        lambda *a: _record(24836569, "v1.0.1"))
+
+    def _never(*a, **k):
+        raise AssertionError(
+            "the remote file list must not be requested without local bundles")
+
+    monkeypatch.setattr(zd, "list_deposition_files", _never)
+    result = zd.verify_paper("https://zenodo.org", "tok", "01", 24836569)
+    assert result["status"] == "PASS"
+    assert result["files_checked"] is False
+    assert "all_files_present" not in result["checks"]
+    reason = result["files_not_checked_because"]
+    assert "gitignored" in reason and "zenodo_upload" in reason, reason
+
+
+def test_verify_exit_code_follows_the_supersession_audit_without_bundles(monkeypatch):
+    """The guard we kept must be the thing that decides a clean checkout."""
+    monkeypatch.setattr(zd, "verify_paper", lambda base, token, pid, dep: {
+        "paper": pid, "status": "PASS", "checks": {},
+        "files_checked": False,
+        "conceptdoi": "10.5281/zenodo.24836568"})
+    monkeypatch.setattr(zd, "verify_software",
+                        lambda *a, **k: {"status": "PASS", "checks": {}})
+    argv = ["--environment", "production", "--token", "tok", "--verify"]
+
+    monkeypatch.setattr(zd, "fetch_deposition", _supersession_fetch())
+    assert zd.main(list(argv)) == 0
+
+    monkeypatch.setattr(zd, "fetch_deposition",
+                        _supersession_fetch(drop=("isObsoletedBy", "07")))
+    assert zd.main(list(argv)) == 1

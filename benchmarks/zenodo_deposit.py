@@ -562,36 +562,57 @@ def verify_paper(base: str, token: str, paper_id: str, dep_id: int) -> dict:
     notes = meta.get("notes") or ""
     result["checks"]["notes_has_commit"] = ("Source commit:" in str(notes))
 
-    # File checksum audit
-    local_files = _collect_files(info["bundle"], REPRO_DIR)
-    expected: dict[str, str] = {}
-    for fp, name in local_files:
-        expected[name or fp.name] = compute_md5(fp)
+    # File checksum audit.  The bundles live under zenodo-upload/, which is
+    # gitignored and built by zenodo_upload.py: a clean checkout holds the
+    # records but not the files.  That is a precondition, not a failure, so the
+    # file half is reported as not checked and excluded from the verdict, while
+    # everything read from the live record still decides it.  An absent bundle
+    # must never read as "nothing expected", which would pass the file check.
+    bundle_dir = info["bundle"]
+    result["files_checked"] = bundle_dir.is_dir()
+    if result["files_checked"]:
+        local_files = _collect_files(bundle_dir, REPRO_DIR)
+        expected: dict[str, str] = {}
+        for fp, name in local_files:
+            expected[name or fp.name] = compute_md5(fp)
 
-    remote_files = list_deposition_files(base, token, dep_id)
-    remote_map: dict[str, str | None] = {}
-    for f in remote_files:
-        c = f.get("checksum")
-        if isinstance(c, str):
-            c = c.removeprefix("md5:")
-        remote_map[f.get("filename")] = c
+        remote_files = list_deposition_files(base, token, dep_id)
+        remote_map: dict[str, str | None] = {}
+        for f in remote_files:
+            c = f.get("checksum")
+            if isinstance(c, str):
+                c = c.removeprefix("md5:")
+            remote_map[f.get("filename")] = c
 
-    missing = [n for n in expected if n not in remote_map]
-    mismatched = []
-    for n, md5 in expected.items():
-        if n in remote_map and remote_map[n] is not None \
-                and remote_map[n] != md5:
-            mismatched.append({"file": n, "local": md5,
-                               "remote": remote_map[n]})
-    extra = [n for n in remote_map if n not in expected]
+        missing = [n for n in expected if n not in remote_map]
+        mismatched = []
+        for n, md5 in expected.items():
+            if n in remote_map and remote_map[n] is not None \
+                    and remote_map[n] != md5:
+                mismatched.append({"file": n, "local": md5,
+                                   "remote": remote_map[n]})
+        extra = [n for n in remote_map if n not in expected]
 
-    result["checks"]["all_files_present"] = (len(missing) == 0)
-    result["checks"]["checksums_match"] = (len(mismatched) == 0)
-    result["missing_files"] = missing
-    result["mismatched_checksums"] = mismatched
-    result["extra_files"] = extra
-    result["file_count_expected"] = len(expected)
-    result["file_count_remote"] = len(remote_map)
+        result["checks"]["all_files_present"] = (len(missing) == 0)
+        result["checks"]["checksums_match"] = (len(mismatched) == 0)
+        result["missing_files"] = missing
+        result["mismatched_checksums"] = mismatched
+        result["extra_files"] = extra
+        result["file_count_expected"] = len(expected)
+        result["file_count_remote"] = len(remote_map)
+    else:
+        try:
+            where = bundle_dir.relative_to(REPO).as_posix()
+        except ValueError:
+            where = str(bundle_dir)
+        result["files_not_checked_because"] = (
+            "%s is absent (gitignored; build it with "
+            "python -m benchmarks.zenodo_upload)" % where)
+        result["missing_files"] = []
+        result["mismatched_checksums"] = []
+        result["extra_files"] = []
+        result["file_count_expected"] = None
+        result["file_count_remote"] = None
 
     # Core (hard) checks: everything except the advisory metadata-injection
     # checks, which only apply to records published after that feature landed.
@@ -777,6 +798,9 @@ def main(argv: list[str] | None = None) -> int:
                           (m["file"], m["local"], m["remote"]))
             if vr.get("extra_files"):
                 print("      extra: %s" % ", ".join(vr["extra_files"]))
+            if vr.get("files_checked") is False:
+                print("      files                  NOT CHECKED: %s"
+                      % vr.get("files_not_checked_because"))
 
         print("\n=== VERIFY: supersession links (v1.0.0 -> v1.0.1) ===")
         supersession = verify_supersession(base_url, token, paper_ids)
@@ -802,6 +826,14 @@ def main(argv: list[str] | None = None) -> int:
             print("  desired related_identifiers:")
             for r in sw.get("desired_related", []):
                 print("      %s" % r)
+
+        unchecked = [v for v in verify_results
+                     if v.get("files_checked") is False]
+        if unchecked:
+            print("\nNOTE: the file checksums of %d paper record(s) were not "
+                  "audited: zenodo-upload/ is gitignored and absent. Every other "
+                  "check above ran, and a supersession failure still fails this "
+                  "audit." % len(unchecked))
 
         all_pass = (all(v.get("status") == "PASS" for v in verify_results)
                     and all(s.get("status") == "PASS" for s in supersession)

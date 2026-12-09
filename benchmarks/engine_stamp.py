@@ -129,6 +129,7 @@ DERIVED = {
     "a1_two_path.py",  # dry-run manifest and grant gate; opens no database
     "g9_stage_ledger.py",  # validator fixtures/page; runs no engine and writes no ledger
     "carrier_formation_a0.py",  # read-only join of carrier and provenance rows; runs no engine
+    "zenodo_deposit.py",  # deposits to Zenodo's API; writes the tracker and verify reports, runs no engine
 }
 
 _COMMIT = re.compile(r"^[0-9a-f]{40}$")

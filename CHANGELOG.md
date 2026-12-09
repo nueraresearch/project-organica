@@ -49,6 +49,22 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   inside any record was changed, no DOI was minted or withdrawn, and no engine, seed,
   cell, verdict or measurement changed.
 
+- **`--verify` runs in a clean checkout, and the supersession audit decides its exit
+  code there.** The file-checksum half needs `zenodo-upload/`, which is gitignored and
+  built on demand, so a clean checkout used to die before reaching the supersession
+  section — the guard only worked on a machine that had already built the upload. The
+  file half now reports `NOT CHECKED` and is excluded from the verdict, while the DOI,
+  state, version and supersession checks still decide; the summary names the records
+  whose checksums went unaudited. Two tests prove the guard fires by dropping
+  `isObsoletedBy` and `obsoletes` from a stubbed record.
+
+- **The 0.13.0 changelog-figure check no longer asserts a dated sentence against
+  today's inventory.** Its `zero published` row required `papers/README.md` to still say
+  what it said before the 2026-12-04 deposits, so the suite was red on a correct change.
+  The row now asserts the two halves that hold: the changelog still quotes the dated
+  figure, and the live index no longer says `zero published`. It does not pin a count,
+  so a fourth deposit cannot turn it red either.
+
 - **The deposit-metadata check passes on this repository's own records again.** It
   reported `version` as a field the schema does not define, and it swept in
   `zenodo/latest_depositions.json`, which is the tracker rather than a deposit record —
@@ -58,6 +74,22 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
   `ALLOWED_EXTRA_FIELDS` and every other unknown field stays fatal; the tracker is
   excluded from `METADATA_FILES`. `python benchmarks/zenodo_metadata.py` now prints
   "all metadata files conform to the deposit schema".
+
+- **The five pre-existing suite reds are repaired, each at its cause.** (1)
+  `tests/test_propagate_dois.py` declared no `LAYER`, so the layer census reported it
+  untagged and the split counted 302 of 303 modules; it is tagged `static` — it monkeypatches
+  `compute_dois` and touches only temporary copies. (2) `benchmarks/zenodo_deposit.py` was
+  reported as an artifact writer that does not stamp. It deposits to Zenodo's API and
+  writes the deposition tracker and verification reports; it runs no engine, so a stamp
+  would name a build that measured nothing, and it joins the derived-writer exemption with
+  that reason. (3) `docs/governance_ops.json`'s dependency baseline is re-taken, because
+  `DECISION-0X-ENGINEERING-CHARTER` and `DECISION-V2-RUNTIME-FAILURE` depend on
+  `CHANGELOG.md`, which this section changes; only the `CHANGELOG.md` hashes move. (4) `benchmarks/stage_b_protocol.py`
+  counted `zenodo-upload/` — gitignored build output — when it measured the width of its
+  outside-`docs/` seed scan, so the stored artifact said 18 files on a machine that had
+  built the upload and 13 here; the scan now skips build output and the artifact is rebuilt
+  at 13. (5) `docs/stage_b_protocol.json` is rebuilt from source for that reason. No engine
+  module, seed, cell, verdict or measurement changed.
 
 - **`CITATION.cff` names the working tree's version, and the released record it sits
   on is named in its identifiers.** The file carried `version: 0.16.1` with no

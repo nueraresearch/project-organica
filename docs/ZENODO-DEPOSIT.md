@@ -92,8 +92,11 @@ the inverse `obsoletes`. It was written once during the 2026-12-06 repair, throu
 API and metadata only; no writer for it ships, because a second run would have nothing to
 do. `python -m benchmarks.zenodo_deposit --verify` has a supersession section that
 asserts all of it, so a later metadata edit which drops the pair fails there rather than
-passing unnoticed. `zenodo/paper-0N-preprint.json` carries the same `obsoletes` entry, so
-the committed metadata matches the live record.
+passing unnoticed. That audit runs in a clean checkout: the file checksums are the only
+part that needs `zenodo-upload/` (gitignored, built on demand), and with the bundles
+absent the file half reports `NOT CHECKED` while the DOI, state, version and
+supersession checks still decide the exit code. `zenodo/paper-0N-preprint.json` carries
+the same `obsoletes` entry, so the committed metadata matches the live record.
 
 **What is not repairable.** The "Versions" grouping is a property of a concept chain, not
 of metadata, so the v1.0.0 records will never appear as earlier versions of the v1.0.1
