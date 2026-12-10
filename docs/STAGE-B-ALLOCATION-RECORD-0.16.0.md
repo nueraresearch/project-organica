@@ -1,4 +1,11 @@
-# Stage B — seed-allocation record for the 0.16.0 build
+# Stage B — seed-allocation record for the 0.16.1 build
+
+**Re-pinned 2026-12-10; the file keeps its `0.16.0` name.** It was drafted against the 0.16.0 build,
+and the path is the one the runner reads and every other document links (`§7`), so renaming it would
+break those pointers for a version string. The block is named by the engine version the tree under it
+reports — `build_identity()` in `benchmarks/stage_b_runner.py` sets `block` from
+`engine_stamp.engine_version()` — so a block that runs on 0.16.1 is **the 0.16.1 block**. The history
+of the header and the reason for the re-pin are in the dated note before §7.1.
 
 **Status: DRAFT — HELD, NOT PUT FORWARD FOR SIGNATURE WHILE §7.2 STANDS. NOTHING IS ALLOCATED, NO
 CELL HAS RUN, AND NO SEED HAS BEEN DRAWN BY THIS DOCUMENT.**
@@ -16,9 +23,11 @@ threshold, seed, build or prior verdict was changed, and no Stage B seed was spe
 owner's; the wording of this record is not.** This is the record the owner signs; the machine file a
 runner reads is a separate dated artifact (see §7).
 
-**Build under allocation:** engine **0.16.0**, commit `716da31be3f304715c3ecbd4063dcac44abb54e1`,
-engine SHA-256 `25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236`. A different engine
-byte or commit voids this allocation and needs a new signature.
+**Build under allocation:** engine **0.16.1**, commit `61237950781c1206373b8cb256e4b99014c39e3f`,
+engine SHA-256 `429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c`. This is the build
+`docs/stage_b_protocol.json` and `docs/engine_pin.json` already name; the header said 0.16.0 until
+2026-12-10, and the note before §7.1 records the change and its evidence. A different engine byte or
+commit voids this allocation and needs a new signature.
 
 ---
 
@@ -50,7 +59,7 @@ the record and not of the fine print:
    overwritten**: the signed 0.16.0 record is written to its own path (§7).
 2. **This is not a replication.** `DECISION-STAGE-B-SEQUENCE.md` §D15 already rules that a later
    engine may not be used to produce "the same" block: a different engine is a different measurement
-   instrument and needs its own pre-registration. The 0.16.0 block is named *the 0.16.0 block*; its
+   instrument and needs its own pre-registration. The 0.16.1 block is named *the 0.16.1 block*; its
    result may be compared to the 0.9.0 result and may not be presented as reproducing it.
 3. **The four spares do not make this a fresh block.** Four seeds cannot carry a 180-per-
    configuration conjunction. This record does not draw them, and substitution remains closed: a
@@ -176,8 +185,8 @@ parameter in them. Two inherited facts the owner should have in view:
 Signing this record — §8, which is **held, not withdrawn** (§7.2) — authorises **only**:
 
 1. The **720 pre-assigned seeds** `700000001`–`700000720`, 180 per configuration, to be spent by a
-   Stage B block on the **0.16.0 build named above** — as a second use of spent integers, named the
-   **0.16.0 block**.
+   Stage B block on the **0.16.1 build named above** — as a second use of spent integers, named the
+   **0.16.1 block**.
 2. That block's cells to be run against the frozen protocol's predictor, endpoint, eligibility rule
    and analysis, unchanged.
 3. The four spares `700000721`–`700000724` to stay **undrawn**, with substitution **closed**.
@@ -202,15 +211,17 @@ These are preconditions, not parameters, and none of them is satisfied by signin
 
 1. **The machine record exists at its own path, and names this block and build.** The signed
    document is written as `docs/stage_b_allocation_0.16.0.json`, and the 0.9.0
-   `docs/stage_b_allocation.json` is left untouched. The runner now reads **only** the 0.16.0 path,
-   and it refuses any record that does not carry an `identity` naming **this** block and **this**
-   build — `{"block": "0.16.0", "engine_version": "0.16.0", "engine_commit": …,
-   "engine_sha256": …}`, the block and the three build fields this record's header names —
-   alongside `allocated: true` and the 720 seeds.
+   `docs/stage_b_allocation.json` is left untouched. The runner now reads **only** the
+   `docs/stage_b_allocation_0.16.0.json` path, and it refuses any record that does not carry an
+   `identity` naming **this** block and **this** build — `{"block": "0.16.1", "engine_version":
+   "0.16.1", "engine_commit": …,
+   "engine_sha256": …}`, the block and the three build fields this record's header now names —
+   alongside `allocated: true` and the 720 seeds. **With the header re-pinned to 0.16.1 this identity
+   is accepted on this tree; it was refused while the header said 0.16.0.**
 
    That check is not a formality. The 720 integers are the ones the 0.9.0 block spent, and its
    record allocates every one of them with `allocated: true`; read by content alone it would
-   authorise a 0.16.0 cell. `--self-test` reads that committed file and proves it is refused, and
+   authorise a 0.16.1 cell. `--self-test` reads that committed file and proves it is refused, and
    refuses in the same way a record naming another block, another commit, or no identity at all.
    What remains is the signature and the file: the agent writes neither.
 2. **A preflight on this build — done 2026-12-10, on the tree's 0.16.1 build; see the note below.**
@@ -226,7 +237,7 @@ These are preconditions, not parameters, and none of them is satisfied by signin
    its scope — one 4-CPU machine, one serial run per cell, and a parallel efficiency carried from the
    0.9.x smoke (§2.3). Re-run it if the campaign runs on different hardware or a later build.
 4. **The protocol's status block stops saying "NOT RUN" — done 2026-11-27.** `docs/stage_b_protocol.json`
-   now scopes `seeds_allocated: 0` and `worlds_run: 0` to the 0.16.0 block and records the 0.9.0 block
+   now scopes `seeds_allocated: 0` and `worlds_run: 0` to the 0.16.1 block and records the 0.9.0 block
    under `status.prior_block`: 720 worlds, 587 eligible and scored, `NOT SUPPORTED`, `re_scored: false`,
    `is_a_replication: false`. `docs/STAGE-B-PROTOCOL.md`'s header, its "no relation has been computed"
    paragraph, §11 and the review-sequencing line were restated to match, with a dated correction note in
@@ -243,18 +254,28 @@ These are preconditions, not parameters, and none of them is satisfied by signin
    `docs/di_transition_construct.json` and it is the number the 0.9.x calibrations passed. The
    decision it leaves with the owner is narrowed in §7.2.
 
-**Note, 2026-12-10 — the preflight passes, and it names the wrong build on the tree.** The two
-preflight runs above were made in this working tree, whose `organica/__init__.py` says **0.16.1**, so
-`engine_stamp` stamped them `0.16.1` / `6123795` / `429f7f75…`, and `docs/stage_b_runner_self_test.json`
-now carries that stamp. Handing `stage_b_runner.check_identity` a record with this section's own
-header identity (`block` `0.16.0`, commit `716da31`, sha `25843ded…`) is **refused**: "the allocation
-record names block '0.16.0', not '0.16.1'". So a signature written against the header as it stands
-cannot authorise a cell on this tree. Git history bounds the difference: after the 0.16.0 build
-(`3e2412f`) the only commit touching `organica/` is `383ac35`, which changes one line of
-`organica/__init__.py` — the version string — so the behaviour exercised is the 0.16.0 engine. That
-is a statement about behaviour, and neither the pin nor the guard is about behaviour: they name bytes.
-Re-pinning this record's header to 0.16.1, or recording a dated decision that the version string is
-not a new instrument, is the owner's act and is not done here.
+**Note, 2026-12-10 — the preflight passes on this tree's 0.16.1 build, and the header was re-pinned to
+match it.** The two preflight runs above were made in this working tree, whose
+`organica/__init__.py` says **0.16.1**, so `engine_stamp` stamped them `0.16.1` / `6123795` /
+`429f7f75…`, and `docs/stage_b_runner_self_test.json` now carries that stamp. Handing
+`stage_b_runner.check_identity` a record with the header identity this section carried before the
+re-pin (`block` `0.16.0`, commit `716da31`, sha `25843ded…`) was **refused**: "the allocation record
+names block '0.16.0', not '0.16.1'" — so a signature written against the header as it stood could not
+authorise a cell on this tree. Git history bounds the difference: after the 0.16.0 build (`3e2412f`)
+the only commit touching `organica/` is `383ac35`, which changes one line of `organica/__init__.py` —
+the version string — so the behaviour exercised is the 0.16.0 engine. That is a statement about
+behaviour, and neither the pin nor the guard is about behaviour: they name bytes, which is why the
+header had to move rather than the guard.
+
+**The re-pin itself, 2026-12-10.** At the owner's direction the header now names engine **0.16.1** at
+`6123795` with sha `429f7f75…` — the identity `docs/engine_pin.json` and `docs/stage_b_protocol.json`
+already carried, so this record catches up with them rather than moving ahead of them. The decision it
+records is narrow: **the version string is not a new instrument here.** The evidence is the history
+above (one commit, one line, `organica/__init__.py`), and it is evidence for behaviour only; the
+record still names bytes, and those bytes are now the tree's. Nothing else moved: no threshold, seed,
+cell, criterion, verdict or cost figure changed, §7.1 and §7.2 still report cells stamped 0.16.0
+because that is the build they ran on, and §8 is still **held** under §7.2. What remains is the
+signature and the machine record at `docs/stage_b_allocation_0.16.0.json`, and both are the owner's.
 
 ### 7.1 Resolution-rule preflight on 0.16.0 — does not pass (2026-11-29)
 
@@ -377,7 +398,7 @@ pre-registration with its own allocation under §D14 (§6, §7.2), and an amende
 amendment re-derived on data it does not judge (AGENTS rule 19). Signing below authorises §5 and
 nothing wider, including nothing about Option B.
 
-I allocate the 720 pre-assigned seeds `700000001`–`700000720` to the Stage B **0.16.0** block, 180
+I allocate the 720 pre-assigned seeds `700000001`–`700000720` to the Stage B **0.16.1** block, 180
 per configuration, at the restated cost in §2 and under the reliability assumption in §3, with the
 four spares `700000721`–`700000724` undrawn and substitution closed. I have read §1: this is a second
 use of seeds the 2026-11-04 block spent, on a different engine, and it is not a replication of that
@@ -410,4 +431,5 @@ block.
 | the rule as the protocol states it | `docs/stage_b_protocol.json` → `eligibility.resolution_rule` |
 | 0.9.0 realised onset SD by configuration | `docs/stage_b_runner.json` → `cells` |
 | frozen hypothesis, endpoint, eligibility | `docs/STAGE-B-PROTOCOL.md` §§1–4 |
-| build identity | `docs/stage_b_protocol.json` → `engine_version`, `engine_commit`, `engine_sha256` |
+| build identity | `docs/stage_b_protocol.json` → `engine_version`, `engine_commit`, `engine_sha256`; `docs/engine_pin.json` → `version`, `head_at_pin` |
+| the header's re-pin from 0.16.0 to 0.16.1 (2026-12-10) | `docs/engine_pin.json`; `383ac35`, the only commit touching `organica/` after the 0.16.0 build `3e2412f` |
