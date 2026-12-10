@@ -192,8 +192,8 @@ def plan() -> dict:
             "The frozen plan for the Stage B world/clock arm. It moves the late "
             "entities' arrival cycle by one fixed offset per design seed and holds "
             "everything else constant, to decide whether the compressed DI-onset "
-            "spread is the world's arrival clock or 0.16.0's DI dynamics. No Stage B "
-            "seed is allocated and no cell has run.",
+            "spread is the world's arrival clock or the build's DI dynamics. No "
+            "Stage B seed is allocated and no cell has run.",
         "status": {
             "state": "FROZEN, NOT RUN",
             "cells_run": 0,
@@ -213,14 +213,19 @@ def plan() -> dict:
         "build": {
             "engine": _build_block(),
             "note": "read from docs/stage_b_protocol.json, the same identity the "
-                    "allocation record pins; a different build voids the plan",
+                    "allocation record pins. Re-pinned to 0.16.1 on 2026-12-10 "
+                    "(from 0.16.0/716da31) with the allocation record's header: "
+                    "organica/ is byte-identical to the 0.16.0 build 3e2412f "
+                    "except the __version__ line, so the cells, offsets and "
+                    "decision rule are unchanged and the re-pin allocates no seed "
+                    "and runs no cell. A different build voids the plan",
         },
         "question": {
             "two_hypotheses": {
                 "clock": "the onset spread is the arrival clock's: onset follows the "
                          "late entities' arrival, and the compression is that clock's "
                          "determinism (a fixed 0.25 x horizon with no seed dispersion)",
-                "intrinsic": "the onset spread is 0.16.0's DI dynamics: onset does not "
+                "intrinsic": "the onset spread is the build's DI dynamics: onset does not "
                              "follow the arrival clock, so no world/clock change can "
                              "restore the 3.0-cycle SD",
             },
@@ -334,8 +339,8 @@ def plan() -> dict:
                 "predictor or an amended criterion with a new measurement basis, "
                 "neither of which this arm authorises.",
             "INTRINSIC":
-                "onset does not follow the arrival clock; the compression is 0.16.0's "
-                "DI dynamics. Re-centring the clock is closed for this build, and the "
+                "onset does not follow the arrival clock; the compression is the "
+                "build's DI dynamics. Re-centring the clock is closed for this build, and the "
                 "only remaining route to Option A is an amended criterion re-derived "
                 "on data it does not judge (AGENTS 19).",
             "INCONCLUSIVE":

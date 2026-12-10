@@ -284,6 +284,9 @@ The protocol states the criterion in `docs/stage_b_protocol.json` →
 construct record's own distribution function and its own bar to the twelve design-block cells (four
 configurations × seeds `20261023`–`20261025`), and writes
 `docs/stage_b_resolution_preflight.json` stamped `engine_version 0.16.0`, `engine_commit 716da31`.
+That commit is the 0.16.0 pin's checkout, not the commit that holds the hashed bytes: the cells' byte
+set is the 0.16.0 file map first committed at `3e2412f`, and the artifact's dated `stamp_provenance`
+note records it (2026-12-10).
 All twelve cells are uncensored and eligible, so this is not censoring: onset is defined everywhere
 and it lands in a one-to-three-cycle band.
 

@@ -8,8 +8,23 @@ VERDICT IS RE-SCORED.**
 from the world module's constants and the 24 committed design-block cells; the gate is
 `python -m benchmarks.stage_b_world_clock_arm --check`.
 
-**Build:** engine 0.16.0, the identity `docs/stage_b_protocol.json` pins. A different
-build voids the plan.
+**Build:** engine **0.16.1** (`6123795`, sha `429f7f75…`), the identity
+`docs/stage_b_protocol.json` pins. A different build voids the plan.
+
+**What the 2026-12-10 re-pin means for this arm.** The plan was written from
+`docs/stage_b_protocol.json` on 2026-12-03, when that file pinned **0.16.0**. The
+allocation record's header was re-pinned to **0.16.1** on 2026-12-10, so the plan is
+regenerated against the same file and now names 0.16.1. This renames the build, it does
+not change it: `organica/` differs from the 0.16.0 build (`3e2412f`) only in the
+`__version__` line (`git diff 3e2412f HEAD -- organica/` is one file, one line), and the
+0.16.1 commit (`383ac35`) records that no engine behaviour, cell, verdict or measurement
+changed. Every number below — the 24 baseline onsets, the offsets, the predicted onsets,
+the eligibility arithmetic and the decision rule — is unchanged, and the 24 baseline
+cells keep the 0.16.0 stamp they were measured under. That stamp's `engine_commit`
+(`716da31`) is the commit the pin was taken on, not the commit that holds the hashed
+bytes; the dated note in `docs/stage_b_resolution_preflight.json` names the 0.16.0 byte
+set and its first commit (`3e2412f`). The re-pin allocates no seed, runs no cell, moves
+no bar and leaves the allocation record's §8 held.
 
 ---
 
@@ -28,7 +43,7 @@ Two hypotheses are on the table:
 | hypothesis | claim | what it predicts for the arm |
 | --- | --- | --- |
 | **clock** | onset follows the late entities' arrival, and the compression is that clock's determinism — a fixed `0.25 × horizon` with no across-seed dispersion | onset moves by the arrival offset in every configuration; the arm's SD follows the clock's SD |
-| **intrinsic** | onset is 0.16.0's DI dynamics and does not follow arrival | onset stays at its baseline value; the mean shift is ~0 while arrival moves |
+| **intrinsic** | onset is the build's DI dynamics and does not follow arrival | onset stays at its baseline value; the mean shift is ~0 while arrival moves |
 
 ## 2. What the baseline cells already show, and what they cannot
 
@@ -101,7 +116,7 @@ offset`, and SD over the six arm onsets:
 | --- | --- | --- |
 | **`CLOCK_PARAMETER`** | every configuration: `max \|e\| ≤ 8` **and** `SD ≥ 3.0` **and** `SD ≥ 0.6 × 10.247 = 6.148` | the spread follows the world's arrival clock. Re-centring the **horizon** alone cannot satisfy the bar, because a deterministic clock has no dispersion; any re-centred study must vary the arrival cycle across seeds, and that is a new pre-registration with its own allocation under §D14 — the owner's decision, not this arm's. |
 | **`LEVEL_TRACKS_SPREAD_COMPRESSED`** | every configuration: `max \|e\| ≤ 8`, but the SD condition fails | the onset level tracks the clock, but the spread does not follow it closely enough to call the compression a clock property: engine damping and partial following are the same arithmetic, and this arm cannot separate them. No re-centring that keeps the residual tolerance and the **0.6** share floor passes this arm's clock test — but a re-centred study whose only change is a larger dispersion could clear the **3.0**-cycle bar without the spread following the clock, so it would need its own residual test. The routes left are a different predictor or an amended criterion with a new measurement basis — neither authorised here. |
-| **`INTRINSIC`** | `max \|e\| > 8` somewhere, **and** every configuration: `\|mean d\| ≤ 3` and `SD < 3.0` | onset does not follow the arrival clock; the compression is 0.16.0's DI dynamics. Re-centring is closed for this build, and the remaining route to Option A is an amended criterion re-derived on data it does not judge (AGENTS rule 19). |
+| **`INTRINSIC`** | `max \|e\| > 8` somewhere, **and** every configuration: `\|mean d\| ≤ 3` and `SD < 3.0` | onset does not follow the arrival clock; the compression is the build's DI dynamics. Re-centring is closed for this build, and the remaining route to Option A is an amended criterion re-derived on data it does not judge (AGENTS rule 19). |
 | **`INCONCLUSIVE`** | none of the above | the arm separated nothing. Do not spend the Stage B block, and do not read a null as either hypothesis. |
 
 The residual tolerance is **8** cycles: the baseline lag is 0–5, so 8 leaves three

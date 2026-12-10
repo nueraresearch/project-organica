@@ -1,6 +1,6 @@
 {
   "not_a_result": true,
-  "what_this_is": "The frozen plan for the Stage B world/clock arm. It moves the late entities' arrival cycle by one fixed offset per design seed and holds everything else constant, to decide whether the compressed DI-onset spread is the world's arrival clock or 0.16.0's DI dynamics. No Stage B seed is allocated and no cell has run.",
+  "what_this_is": "The frozen plan for the Stage B world/clock arm. It moves the late entities' arrival cycle by one fixed offset per design seed and holds everything else constant, to decide whether the compressed DI-onset spread is the world's arrival clock or the build's DI dynamics. No Stage B seed is allocated and no cell has run.",
   "status": {
     "state": "FROZEN, NOT RUN",
     "cells_run": 0,
@@ -14,13 +14,13 @@
     "why_not_need_owner_decision": "design seeds are consumed smoke seeds and the runner's allocation guard only covers the 724-integer Stage B block. Running the arm is the agent's build work; spending a Stage B seed is not, and this arm names none."
   },
   "build": {
-    "engine": "0.16.0 716da31be3f304715c3ecbd4063dcac44abb54e1 25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
-    "note": "read from docs/stage_b_protocol.json, the same identity the allocation record pins; a different build voids the plan"
+    "engine": "0.16.1 61237950781c1206373b8cb256e4b99014c39e3f 429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+    "note": "read from docs/stage_b_protocol.json, the same identity the allocation record pins. Re-pinned to 0.16.1 on 2026-12-10 (from 0.16.0/716da31) with the allocation record's header: organica/ is byte-identical to the 0.16.0 build 3e2412f except the __version__ line, so the cells, offsets and decision rule are unchanged and the re-pin allocates no seed and runs no cell. A different build voids the plan"
   },
   "question": {
     "two_hypotheses": {
       "clock": "the onset spread is the arrival clock's: onset follows the late entities' arrival, and the compression is that clock's determinism (a fixed 0.25 x horizon with no seed dispersion)",
-      "intrinsic": "the onset spread is 0.16.0's DI dynamics: onset does not follow the arrival clock, so no world/clock change can restore the 3.0-cycle SD"
+      "intrinsic": "the onset spread is the build's DI dynamics: onset does not follow the arrival clock, so no world/clock change can restore the 3.0-cycle SD"
     },
     "what_the_baseline_already_shows": "onset lands 0-5 cycles after arrival on all 24 design cells, but the four configurations confound clock with horizon and the arrival is deterministic. The arm perturbs arrival at a fixed horizon per configuration and gives the clock across-seed dispersion.",
     "structural_lower_bound": "onset >= arrival is not a measurement: no late feature exists before the late entities arrive, so DI cannot be non-zero earlier. The arm tests whether onset FOLLOWS arrival, not whether it can precede it."
@@ -448,7 +448,7 @@
   "decision_table": {
     "CLOCK_PARAMETER": "the spread follows the world's arrival clock. Re-centring the horizon alone cannot satisfy the 3.0 bar (a deterministic clock has no dispersion); any re-centred study must vary the arrival cycle across seeds, and that is a new pre-registration with its own allocation under DECISION-STAGE-B-SEQUENCE section D14, the owner's decision, not this arm's.",
     "LEVEL_TRACKS_SPREAD_COMPRESSED": "the onset level tracks the clock, but the spread does not follow it closely enough to call the compression a clock property: engine damping and partial following are the same arithmetic, and this arm cannot separate them. No re-centring that keeps this arm's residual tolerance and 0.6 share floor passes its clock test; a re-centred study whose only change is a larger dispersion could clear the 3.0-cycle bar without the spread following the clock, which is why it would need its own residual test. The remaining routes are a different predictor or an amended criterion with a new measurement basis, neither of which this arm authorises.",
-    "INTRINSIC": "onset does not follow the arrival clock; the compression is 0.16.0's DI dynamics. Re-centring the clock is closed for this build, and the only remaining route to Option A is an amended criterion re-derived on data it does not judge (AGENTS 19).",
+    "INTRINSIC": "onset does not follow the arrival clock; the compression is the build's DI dynamics. Re-centring the clock is closed for this build, and the only remaining route to Option A is an amended criterion re-derived on data it does not judge (AGENTS 19).",
     "INCONCLUSIVE": "the arm separated nothing. Do not spend the Stage B block, and do not read a null as either hypothesis."
   },
   "eligibility": {
@@ -473,8 +473,8 @@
     "no behavioural outcome is scored: a clock result says nothing about the onset-outcome relation",
     "the four configurations differ in horizon as well as support ratio, and the arm keeps each at its own horizon; it does not isolate ratio from horizon"
   ],
-  "engine_version": "0.16.0",
-  "engine_commit": "716da31be3f304715c3ecbd4063dcac44abb54e1",
-  "engine_sha256": "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236",
+  "engine_version": "0.16.1",
+  "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+  "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
   "runner": "__main__"
 }
