@@ -213,9 +213,12 @@ These are preconditions, not parameters, and none of them is satisfied by signin
    authorise a 0.16.0 cell. `--self-test` reads that committed file and proves it is refused, and
    refuses in the same way a record naming another block, another commit, or no identity at all.
    What remains is the signature and the file: the agent writes neither.
-2. **A preflight on this build.** `benchmarks.stage_b_runner --self-test` passes, and one consumed
-   design-block seed demonstrates that the withholding world, the confirmed-onset predictor and the
-   `revision_held_out` endpoint run on 0.16.0. A design-block cell is smoke, not a Stage B cell.
+2. **A preflight on this build — done 2026-12-10, on the tree's 0.16.1 build; see the note below.**
+   `benchmarks.stage_b_runner --self-test` returned **17 of 17** checks true, including the two
+   that refuse the committed 0.9.0 record and a record naming no block or build, and one consumed
+   design-block cell (`6:1`, seed `20261023`) ran the whole path: onset **111**, eligible, **32**
+   withheld-pair occurrences and mean held-out loss **0.148651**. A design-block cell is smoke, not
+   a Stage B cell.
 3. **A measured cost on this build — done 2026-11-27.** `--rate-check` and `--estimate` were re-run
    on 0.16.0 over the ten design-block cells and written to `stage_b_cost_estimate_0.16.0.json` and
    `stage_b_rate_check_0.16.0.json`: **0.063806 s/cycle**, **6.49 serial hours** at the estimate's
@@ -239,6 +242,19 @@ These are preconditions, not parameters, and none of them is satisfied by signin
    did not move the spread; no threshold was moved either, because the bar is read from
    `docs/di_transition_construct.json` and it is the number the 0.9.x calibrations passed. The
    decision it leaves with the owner is narrowed in §7.2.
+
+**Note, 2026-12-10 — the preflight passes, and it names the wrong build on the tree.** The two
+preflight runs above were made in this working tree, whose `organica/__init__.py` says **0.16.1**, so
+`engine_stamp` stamped them `0.16.1` / `6123795` / `429f7f75…`, and `docs/stage_b_runner_self_test.json`
+now carries that stamp. Handing `stage_b_runner.check_identity` a record with this section's own
+header identity (`block` `0.16.0`, commit `716da31`, sha `25843ded…`) is **refused**: "the allocation
+record names block '0.16.0', not '0.16.1'". So a signature written against the header as it stands
+cannot authorise a cell on this tree. Git history bounds the difference: after the 0.16.0 build
+(`3e2412f`) the only commit touching `organica/` is `383ac35`, which changes one line of
+`organica/__init__.py` — the version string — so the behaviour exercised is the 0.16.0 engine. That
+is a statement about behaviour, and neither the pin nor the guard is about behaviour: they name bytes.
+Re-pinning this record's header to 0.16.1, or recording a dated decision that the version string is
+not a new instrument, is the owner's act and is not done here.
 
 ### 7.1 Resolution-rule preflight on 0.16.0 — does not pass (2026-11-29)
 
