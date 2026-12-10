@@ -8,6 +8,11 @@ name: zenodo-verify
 # runs the audit, so the comparison happens somewhere that does not depend on
 # what a local checkout happened to have.
 #
+# The audit also compares each live record's metadata with the committed
+# `zenodo/paper-0N-preprint.json`, which is what catches an edit made in
+# Zenodo's web interface: such an edit changes no file here, so the checksums
+# have nothing to compare.
+#
 # The job reads only.  `--verify` makes no mutation: it mints no DOI, publishes
 # nothing, creates no draft and edits no record.  It does read the live records,
 # so it needs the `ZENODO_TOKEN` secret, and it does not run on pull requests

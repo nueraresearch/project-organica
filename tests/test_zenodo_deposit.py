@@ -12,6 +12,7 @@ from __future__ import annotations
 
 LAYER = "static"
 
+import json
 import sys
 from pathlib import Path
 
@@ -149,7 +150,7 @@ def test_verify_paper_marks_an_absent_bundle_as_not_checked(monkeypatch, tmp_pat
     """A clean checkout has the records but not the gitignored bundles."""
     monkeypatch.setitem(zd.PAPERS["01"], "bundle", tmp_path / "absent")
     monkeypatch.setattr(zd, "fetch_deposition",
-                        lambda *a: _record(24836569, "v1.0.1"))
+                        lambda *a: _live_paper("01"))
 
     def _never(*a, **k):
         raise AssertionError(
@@ -202,7 +203,7 @@ def test_verify_skips_content_only_of_build_stamped_files(monkeypatch, tmp_path)
     monkeypatch.setitem(zd.PAPERS["01"], "bundle", bundle)
     monkeypatch.setattr(zd, "REPRO_DIR", repro)
     monkeypatch.setattr(zd, "fetch_deposition",
-                        lambda *a: _record(24836569, "v1.0.1"))
+                        lambda *a: _live_paper("01"))
 
     def remote(paper_md5):
         return [{"filename": "paper.pdf", "checksum": "md5:" + paper_md5},
@@ -223,3 +224,114 @@ def test_verify_skips_content_only_of_build_stamped_files(monkeypatch, tmp_path)
     result = zd.verify_paper("https://zenodo.org", "tok", "01", 24836569)
     assert result["checks"]["checksums_match"] is False
     assert [m["file"] for m in result["mismatched_checksums"]] == ["paper.pdf"]
+
+
+# --- The metadata comparison: a web-interface edit must be caught -------------
+#
+# A published record's metadata stays editable in Zenodo's web interface.  Such
+# an edit changes no file in this repository, so the file checksums cannot see
+# it and a version-only check cannot either: the audit compares every field of
+# `zenodo/paper-0N-preprint.json` with the live record and fails on a difference.
+
+
+def _committed(paper_id):
+    return json.loads((REPO / "zenodo" / ("paper-%s-preprint.json" % paper_id))
+                      .read_text(encoding="utf-8"))
+
+
+def _live_metadata(paper_id):
+    """The live metadata as Zenodo returns it for a record we did not edit.
+
+    It carries the committed fields minus community membership (which the API
+    does not echo), the licence lower-cased, and the four fields Zenodo assigns
+    itself.
+    """
+    live = {k: v for k, v in _committed(paper_id).items()
+            if k != "communities"}
+    live["license"] = live["license"].lower()
+    live["doi"] = "10.5281/zenodo.24836569"
+    live["prereserve_doi"] = {"doi": "10.5281/zenodo.24836569",
+                              "recid": 24836569}
+    live["publication_date"] = "2026-12-04"
+    live["imprint_publisher"] = "Zenodo"
+    return live
+
+
+def _live_paper(paper_id, metadata=None):
+    return (200, {
+        "id": 24836569,
+        "doi": "10.5281/zenodo.24836569",
+        "conceptdoi": "10.5281/zenodo.24836568",
+        "state": "done",
+        "metadata": _live_metadata(paper_id) if metadata is None else metadata,
+        "files": [],
+    })
+
+
+def _verify_01(monkeypatch, tmp_path, metadata=None):
+    monkeypatch.setitem(zd.PAPERS["01"], "bundle", tmp_path / "absent")
+    monkeypatch.setattr(zd, "fetch_deposition",
+                        lambda *a: _live_paper("01", metadata))
+    return zd.verify_paper("https://zenodo.org", "tok", "01", 24836569)
+
+
+def test_verify_passes_when_the_live_metadata_is_the_committed_record(
+        monkeypatch, tmp_path):
+    result = _verify_01(monkeypatch, tmp_path)
+    assert result["status"] == "PASS"
+    assert result["checks"]["metadata_matches_local"] is True
+    assert result["metadata_mismatches"] == []
+    assert result["metadata_file"] == "zenodo/paper-01-preprint.json"
+    # The fields that decide what the record says are all compared.
+    for field in ("title", "description", "creators", "keywords",
+                  "related_identifiers", "notes", "version", "license",
+                  "upload_type", "publication_type", "access_right"):
+        assert field in result["metadata_fields_compared"], field
+
+
+def test_the_two_normalisations_do_not_hide_a_real_edit(monkeypatch, tmp_path):
+    """A case-folded licence and a reordered tag list pass; content does not."""
+    meta = _live_metadata("01")
+    meta["keywords"] = list(reversed(meta["keywords"]))
+    assert _verify_01(monkeypatch, tmp_path, meta)["status"] == "PASS"
+
+    meta = _live_metadata("01")
+    meta["license"] = "CC-BY-NC-4.0"
+    result = _verify_01(monkeypatch, tmp_path, meta)
+    assert result["status"] == "FAIL"
+    assert [m["field"] for m in result["metadata_mismatches"]] == ["license"]
+
+
+def test_verify_fails_when_a_field_is_edited_in_the_web_interface(
+        monkeypatch, tmp_path):
+    meta = _live_metadata("01")
+    meta["title"] = "Developmental Structure Formation in Organica 1 (revised)"
+    meta["description"] = "Edited in the web interface."
+    result = _verify_01(monkeypatch, tmp_path, meta)
+    assert result["status"] == "FAIL"
+    assert result["checks"]["metadata_matches_local"] is False
+    assert [m["field"] for m in result["metadata_mismatches"]] == [
+        "description", "title"]
+    assert result["metadata_mismatches"][1]["committed"] == \
+        _committed("01")["title"]
+
+
+def test_verify_fails_when_a_field_is_dropped_or_added(monkeypatch, tmp_path):
+    meta = _live_metadata("01")
+    del meta["notes"]
+    meta["subjects"] = [{"subject": "other"}]
+    result = _verify_01(monkeypatch, tmp_path, meta)
+    assert result["status"] == "FAIL"
+    assert [m["field"] for m in result["metadata_mismatches"]] == [
+        "notes", "subjects"]
+    assert result["metadata_mismatches"][0]["live"] == "<absent>"
+    assert result["metadata_mismatches"][1]["committed"] == "<absent>"
+
+
+def test_every_uncompared_field_is_named_with_its_reason(monkeypatch, tmp_path):
+    """A field the audit cannot compare is reported, never silently skipped."""
+    result = _verify_01(monkeypatch, tmp_path)
+    named = {n["field"]: n["reason"] for n in result["metadata_not_compared"]}
+    assert set(named) == set(zd.SERVER_ASSIGNED_METADATA) | {"communities"}
+    assert all(named.values())
+    assert "community" in named["communities"]

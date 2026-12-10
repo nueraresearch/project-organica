@@ -24,6 +24,26 @@ and the project follows [Semantic Versioning 2.0.0](https://semver.org/).
 
 ### Added
 
+- **`--verify` compares each live record's metadata with the committed
+  `zenodo/paper-0N-preprint.json`, so an edit made in Zenodo's web interface now fails
+  the audit.** A published record's metadata stays editable, and such an edit changes no
+  file here, so neither the file checksums nor a version-only check could see it: a
+  reworded title or description, a changed keyword, a dropped relation or an unexpected
+  extra field passed unnoticed. The audit now compares every field of the committed
+  record with the live one and prints each mismatch with both values, then drives the
+  exit code. Two normalisations are deliberate: the licence is compared
+  case-insensitively because the API lower-cases the SPDX id, and the keyword and
+  relation lists are compared as sets because their order carries no meaning. The four
+  fields Zenodo assigns itself (`doi`, `prereserve_doi`, `publication_date`,
+  `imprint_publisher`) and `communities` — which neither endpoint returns — are named in
+  the output as not compared rather than silently skipped. Five tests pin it: a matching
+  record passes, an edited title and description fail, a dropped or added field fails,
+  a changed licence fails while a reordered tag list does not, and every uncompared
+  field is reported with its reason. The live records match their committed files today,
+  so the audit still passes. The recorded count moves to **3,176 passed, 27 skipped, 0
+  failed of 3,203 collected (2026-12-09)**, re-derived by one full run; no record, DOI,
+  file, engine, seed, cell, verdict or measurement changed.
+
 - **The published bundle checksums are now audited in CI, where the upload set is
   built.** `zenodo_deposit --verify` compares the files in `zenodo-upload/` against the
   MD5s on the live records, and that directory is gitignored — so on any checkout that

@@ -137,6 +137,28 @@ BUILD_STAMPED_FILES: tuple[str, ...] = (
     "ENVIRONMENT.json", "REPRODUCE.md", "SHA256SUMS.repro",
 )
 
+# Fields a record's metadata carries because Zenodo assigned them, not because
+# the committed record names them: the DOI, its prereserved form, the
+# publication date the publish minted and the publisher imprint.  --verify
+# leaves them out of the metadata comparison and names them as such, so they
+# cannot hide an edit to a field the committed JSON does decide.
+SERVER_ASSIGNED_METADATA: tuple[str, ...] = (
+    "doi", "prereserve_doi", "publication_date", "imprint_publisher",
+)
+
+# Fields the deposition API does not return, so an edit to them cannot be
+# compared here.  Named rather than dropped: a check that silently ignores a
+# field reads as a check that passed on it.  Community membership is set through
+# a separate endpoint, and neither /api/deposit/depositions nor /api/records
+# echoes it back.
+NOT_RETURNED_METADATA: dict[str, str] = {
+    "communities": "the API does not return community membership",
+}
+
+# Fields whose order carries no meaning, so a server-side reordering is not an
+# edit.  Creator order is not in this set: the author order is the claim.
+UNORDERED_METADATA: frozenset[str] = frozenset({"keywords", "related_identifiers"})
+
 
 def _token(env_name: str) -> str | None:
     return os.environ.get(env_name)
@@ -532,6 +554,57 @@ def fetch_deposition(base: str, token: str, dep_id: int) -> tuple[int, dict | st
     return _request("GET", url)
 
 
+def _metadata_value(field: str, value):
+    """The comparable form of one metadata field's value."""
+    if field == "license" and isinstance(value, str):
+        # Zenodo stores the SPDX id lower-cased ('cc-by-4.0'); the committed
+        # record writes it as the licence's own name ('CC-BY-4.0').
+        return value.lower()
+    if field in UNORDERED_METADATA and isinstance(value, list):
+        return sorted(json.dumps(v, sort_keys=True) for v in value)
+    return value
+
+
+def compare_metadata(local: dict, live: dict) -> dict:
+    """Compare a committed record's metadata with the live record's metadata.
+
+    Every field of the committed file is compared, so an edit made through
+    Zenodo's web interface -- a reworded title or description, a changed
+    keyword, a dropped relation, an added field -- fails the audit even when no
+    file in this repository changed.  Zenodo-assigned fields are excluded by
+    name, as are fields the API does not return; both exclusions are reported,
+    because a field that is silently skipped reads as a field that passed.
+    """
+    compared: list[str] = []
+    mismatches: list[dict] = []
+    not_compared: list[dict] = []
+    for field in sorted(set(local) | set(live)):
+        if field in SERVER_ASSIGNED_METADATA:
+            not_compared.append({"field": field,
+                                 "reason": "assigned by Zenodo"})
+            continue
+        if field in NOT_RETURNED_METADATA:
+            not_compared.append({"field": field,
+                                 "reason": NOT_RETURNED_METADATA[field]})
+            continue
+        compared.append(field)
+        if field not in live:
+            mismatches.append({"field": field, "committed": local[field],
+                               "live": "<absent>"})
+            continue
+        if field not in local:
+            mismatches.append({"field": field, "committed": "<absent>",
+                               "live": live[field]})
+            continue
+        a = _metadata_value(field, local[field])
+        b = _metadata_value(field, live[field])
+        if a != b:
+            mismatches.append({"field": field, "committed": local[field],
+                               "live": live[field]})
+    return {"fields_compared": compared, "mismatches": mismatches,
+            "not_compared": not_compared}
+
+
 def _related_equal(a: list[dict], b: list[dict]) -> bool:
     def norm(r):
         return (r.get("scheme"), r.get("identifier"), r.get("relation"))
@@ -574,6 +647,16 @@ def verify_paper(base: str, token: str, paper_id: str, dep_id: int) -> dict:
 
     notes = meta.get("notes") or ""
     result["checks"]["notes_has_commit"] = ("Source commit:" in str(notes))
+
+    # The whole committed metadata record, not only its version: a record can be
+    # edited in Zenodo's web interface without a commit here, so the audit has to
+    # compare what the live record says with what this repository says it says.
+    result["metadata_file"] = info["metadata"].relative_to(REPO).as_posix()
+    comparison = compare_metadata(local_meta, meta)
+    result["metadata_fields_compared"] = comparison["fields_compared"]
+    result["metadata_mismatches"] = comparison["mismatches"]
+    result["metadata_not_compared"] = comparison["not_compared"]
+    result["checks"]["metadata_matches_local"] = not comparison["mismatches"]
 
     # File checksum audit.  The bundles live under zenodo-upload/, which is
     # gitignored and built by zenodo_upload.py: a clean checkout holds the
@@ -715,6 +798,12 @@ def verify_supersession(base: str, token: str,
     return results
 
 
+def _short(value, limit: int = 160) -> str:
+    """One line of a metadata value, for the audit's terminal output."""
+    text = json.dumps(value, ensure_ascii=False, sort_keys=True)
+    return text if len(text) <= limit else text[:limit - 3] + "..."
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -754,7 +843,8 @@ def main(argv: list[str] | None = None) -> int:
                              "module to write)")
     parser.add_argument("--verify", action="store_true",
                         help="audit live Zenodo records: published DOIs, file "
-                             "checksums, metadata, and software-record "
+                             "checksums, metadata against the committed "
+                             "zenodo/*.json, and software-record "
                              "isDocumentedBy links (no mutations)")
     args = parser.parse_args(argv)
 
@@ -807,6 +897,18 @@ def main(argv: list[str] | None = None) -> int:
             for k, v in vr.get("checks", {}).items():
                 tag = "OK" if v else ("FAIL" if k not in advisory else "advisory")
                 print("      %-22s %s" % (k, tag))
+            print("      metadata               %d field(s) compared with %s%s"
+                  % (len(vr.get("metadata_fields_compared") or []),
+                     vr.get("metadata_file", "the committed record"),
+                     "" if vr.get("checks", {}).get("metadata_matches_local")
+                     else " — DIFFERS"))
+            for m in vr.get("metadata_mismatches") or []:
+                print("      METADATA MISMATCH %s: committed=%s live=%s"
+                      % (m["field"], _short(m["committed"]),
+                         _short(m["live"])))
+            for n in vr.get("metadata_not_compared") or []:
+                print("      metadata not compared  %s (%s)"
+                      % (n["field"], n["reason"]))
             if vr.get("missing_files"):
                 print("      missing: %s" % ", ".join(vr["missing_files"]))
             if vr.get("mismatched_checksums"):

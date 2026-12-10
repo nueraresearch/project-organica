@@ -95,7 +95,21 @@ asserts all of it, so a later metadata edit which drops the pair fails there rat
 passing unnoticed. That audit runs in a clean checkout: the file checksums are the only
 part that needs `zenodo-upload/` (gitignored, built on demand), and with the bundles
 absent the file half reports `NOT CHECKED` while the DOI, state, version and
-supersession checks still decide the exit code. So that the checksums are audited
+supersession checks still decide the exit code. **`--verify` also compares the live
+metadata with the committed record, field by field.** A published record's metadata stays
+editable in Zenodo's web interface, and such an edit changes no file here, so the
+checksums cannot see it: every field of `zenodo/paper-0N-preprint.json` is compared with
+what the record now says, and a reworded title, a changed description, a dropped keyword
+or relation, or an unexpected extra field fails the audit. Two normalisations are
+deliberate and stated in the output: the licence is compared case-insensitively because
+the API lower-cases the SPDX id, and the keyword and relation lists are compared as sets
+because their order carries no meaning. The four fields Zenodo assigns itself (`doi`,
+`prereserve_doi`, `publication_date`, `imprint_publisher`) are named as not compared, and
+so is `communities`, which neither the deposition endpoint nor the records endpoint
+returns: a field the audit cannot compare is reported, never silently skipped. The
+software record is not compared this way, because `zenodo/software-v0.16.0.json` is the
+manual-fallback metadata rather than the record's source — the record is minted from root
+`.zenodo.json`. So that the checksums are audited
 somewhere other than a machine that happened to build the bundle,
 `.github/workflows/zenodo-verify.yml` builds the deposit bundles and the upload set and
 then runs the audit in CI, on deposit-path changes, weekly and on demand. That rebuild
