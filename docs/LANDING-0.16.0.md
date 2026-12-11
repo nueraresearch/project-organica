@@ -3,6 +3,12 @@
 **Status: LANDED** on 2026-11-20 (`3e2412f`). The package is `0.16.0`, the Layer-1 cap is still
 `112`, `docs/engine_pin.json` names 0.16.0 over fourteen files at
 `716da31be3f304715c3ecbd4063dcac44abb54e1`, and the four canaries were re-recorded on those bytes.
+
+**Note, 2026-12-10 — the pin's head is where the pin was taken, not the commit that holds the bytes.**
+`716da31` is the commit checked out when the 0.16.0 pin was written; its own tree declares `0.15.0`
+and digests to `d4eeefcf…` (the 0.15.0 canary value above). The bytes the canaries were re-recorded
+on are the 14-file map, first committed at `3e2412f`, and its digest is the `25843ded…` in the table
+below. No canary digest, pin hash or landing figure is changed by this note.
 **No campaign cell ran.** The granted `COOCCURRENCE-A-T1` block (`20261300`–`20261309`, 20 cells at
 floor 35) stays unrun and is not part of this landing.
 

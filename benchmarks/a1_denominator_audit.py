@@ -13,10 +13,12 @@ target-selection counts; it opens no engine and runs no cell.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 from pathlib import Path
 
 from benchmarks import engine_stamp
+from benchmarks.stamp_provenance import STAMP_PROVENANCE_0160
 from benchmarks.a1_gate_readiness import (
     C7_C8_DENOMINATOR_RECORD,
     C7_C8_DENOMINATOR_UNIT,
@@ -323,6 +325,9 @@ def build() -> dict:
             "thresholds. It runs no cell, assigns no seed, and does not measure "
             "C1, C4, C7 or C8."
         ),
+        # The 0.16.0 stamp's commit field is a checkout label, not the byte set;
+        # this is the same dated reading the other 0.16.0 artifacts carry.
+        "stamp_provenance": copy.deepcopy(STAMP_PROVENANCE_0160),
     }
 
 
