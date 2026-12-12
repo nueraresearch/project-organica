@@ -23,7 +23,7 @@ import json
 from pathlib import Path
 
 from benchmarks.stamp_provenance import (
-    BYTES_0160, NOTE_DATE, STAMP_PROVENANCE_0160, problems,
+    BYTES_0160, NOTE_DATE, STAMP_PROVENANCE_0160, markdown_problems, problems,
 )
 
 REPO = Path(__file__).resolve().parent.parent
@@ -89,3 +89,38 @@ def test_the_guard_can_fire():
     other = dict(good, engine_sha256="d4eeefcf" + "0" * 56)
     assert problems(other) == []
     assert NOTE_DATE == STAMP_PROVENANCE_0160["dated"]
+
+
+def test_every_markdown_mention_carries_the_reading():
+    """The prose copies the reading too; a commit quoted alone is the drift."""
+    found = markdown_problems(REPO)
+    assert found == [], "\n".join(found)
+
+
+def test_the_markdown_guard_can_fire():
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        bare = root / "bare.md"
+        bare.write_text("The record's stamp names engine_commit 716da31.\n",
+                        encoding="utf-8")
+        assert markdown_problems(root), "a bare commit mention was not caught"
+
+        # The same sentence with the reading beside it is what the guard wants.
+        bare.write_text(
+            "The record's stamp names engine_commit 716da31, the pin's checkout; "
+            "the hashed bytes are the map at 3e2412f.\n", encoding="utf-8")
+        assert markdown_problems(root) == []
+
+        # The full 40-character hash is judged by the same rule.
+        full = root / "full.md"
+        full.write_text("head_at_pin is 716da31be3f304715c3ecbd4063dcac44abb54e1\n",
+                        encoding="utf-8")
+        assert markdown_problems(root), "the long hash form was not caught"
+
+        # A mention whose reading sits in another block is still a failure.
+        split = root / "split.md"
+        split.write_text("A quote of 716da31.\n\nThe bytes are the map at 3e2412f.\n",
+                         encoding="utf-8")
+        assert markdown_problems(root), "a reading in another paragraph was accepted"

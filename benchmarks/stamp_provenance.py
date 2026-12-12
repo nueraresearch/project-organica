@@ -14,13 +14,30 @@ preflight writes it, the A1 denominator audit writes it, and
 Nothing here re-measures or re-stamps an artifact; the note reads a field that
 was already there.
 
+The same reading has to sit beside the commit in the prose, not only in the
+artifacts: `markdown_problems` reads every `.md` file and refuses a mention of
+`716da31` whose own paragraph or table row does not carry `3e2412f`.
+
 Verified 2026-12-10: all 14 hashes in `docs/engine_pin.json` at `3e2412f`
 match that tree file by file, and the `716da31` tree digests differently.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 #: The date the reading was taken and added to the artifacts.
 NOTE_DATE = "2026-12-10"
+
+#: The pin's checkout, as documents quote it: a seven-character prefix that
+#: also matches the full 40-character hash.
+PIN_CHECKOUT = "716da31"
+
+#: The first commit that holds the 0.16.0 bytes; the mention above needs it.
+READING_COMMIT = "3e2412f98663dab4765c4660f6df38bdbb5acac3"
+
+#: Directories a document scan must not walk into.
+SKIP_DIRS = frozenset({".git", ".scratch", "node_modules", "__pycache__",
+                       ".venv", "venv"})
 
 #: The canonical digest over the 0.16.0 module file map.
 BYTES_0160 = "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236"
@@ -83,4 +100,45 @@ def problems(record: dict) -> list[str]:
         out.append(f"stamp_provenance carries no dated correction ({NOTE_DATE})")
     if not note.get("first_commit_with_these_bytes"):
         out.append("stamp_provenance names no commit that holds the bytes")
+    return out
+
+
+def _blocks(text: str) -> list[tuple[int, str]]:
+    """The text's paragraphs: a line number and the lines around it.
+
+    A blank line ends a block, so a table row and a paragraph are each judged on
+    their own.  A mention outside its reading's block is the drift this guards.
+    """
+    lines = text.splitlines()
+    out: list[tuple[int, str]] = []
+    start = 0
+    for i in range(len(lines) + 1):
+        if i == len(lines) or not lines[i].strip():
+            if i > start:
+                out.append((start + 1, "\n".join(lines[start:i])))
+            start = i + 1
+    return out
+
+
+def markdown_problems(root: Path) -> list[str]:
+    """A markdown mention of the pin's checkout must carry the reading.
+
+    A page that quotes `716da31` and stops there invites the reader to call that
+    commit the 0.16.0 build.  The reading -- that the measured bytes are the
+    0.16.0 file map first committed at `3e2412f` -- must be in the same
+    paragraph or table row, so it cannot drift away from the commit it explains.
+    """
+    out: list[str] = []
+    for path in sorted(Path(root).rglob("*.md")):
+        if SKIP_DIRS & set(path.parts):
+            continue
+        where = path.relative_to(root) if path.is_relative_to(root) else path
+        for line_no, block in _blocks(path.read_text(encoding="utf-8",
+                                                     errors="replace")):
+            if PIN_CHECKOUT in block and READING_COMMIT[:7] not in block:
+                out.append(
+                    f"{where}:{line_no}: {PIN_CHECKOUT} is quoted without the "
+                    f"reading ({READING_COMMIT[:7]}); the mention must say which "
+                    "commit holds the hashed bytes, or a reader takes the "
+                    "checkout for the 0.16.0 build")
     return out

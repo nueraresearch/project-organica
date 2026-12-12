@@ -40,7 +40,7 @@ Derived from the same files after the landing:
 | Package version | `0.16.0` |
 | Layer-1 cap | `112` |
 | Pin version | `0.16.0` |
-| Pin: files / head | `14` files / `716da31be3f304715c3ecbd4063dcac44abb54e1` |
+| Pin: files / head | `14` files / `716da31be3f304715c3ecbd4063dcac44abb54e1` (the pin's checkout; the hashed bytes are the 0.16.0 file map first committed at `3e2412f`) |
 | Canary engine version | `0.16.0` |
 | Canary engine sha256 | `25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236` |
 
