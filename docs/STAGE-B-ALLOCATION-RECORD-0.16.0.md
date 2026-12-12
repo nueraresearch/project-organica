@@ -84,6 +84,11 @@ build, run with `--no-cache` and one cell at a time: **0.054242–0.074053 s/cyc
 **0.063806**, which is **4.49× faster** than the 0.9.x rate below. The cells are consumed design
 seeds (`20261023`–`20261025`), not Stage B seeds; nothing was allocated and no confirmatory world
 ran. The measurement is stamped `engine_version 0.16.0`, `engine_commit 716da31`.
+That commit is the 0.16.0 pin's checkout, not the commit that holds the hashed bytes: the measured
+byte set is the 0.16.0 file map first committed at `3e2412f`, whose digest is `25843ded…`, and
+`docs/stage_b_cost_estimate_0.16.0.json` carries the dated `stamp_provenance` note that records it
+(2026-12-10). The note corrects the reading of the commit field; it changes no rate, hour or cell
+on this page.
 
 | total cycles | where it comes from | 0.9.x at 0.286542 s/cycle | 0.16.0 at 0.063806 s/cycle |
 | --- | --- | --- | --- |

@@ -214,11 +214,14 @@ def plan() -> dict:
             "engine": _build_block(),
             "note": "read from docs/stage_b_protocol.json, the same identity the "
                     "allocation record pins. Re-pinned to 0.16.1 on 2026-12-10 "
-                    "(from 0.16.0/716da31) with the allocation record's header: "
-                    "organica/ is byte-identical to the 0.16.0 build 3e2412f "
-                    "except the __version__ line, so the cells, offsets and "
-                    "decision rule are unchanged and the re-pin allocates no seed "
-                    "and runs no cell. A different build voids the plan",
+                    "(from 0.16.0, whose stamp records engine_commit 716da31: "
+                    "the pin's checkout, not the commit that holds those bytes; "
+                    "they are the 0.16.0 file map first committed at 3e2412f) "
+                    "with the allocation record's header: organica/ is "
+                    "byte-identical to the 0.16.0 build 3e2412f except the "
+                    "__version__ line, so the cells, offsets and decision rule "
+                    "are unchanged and the re-pin allocates no seed and runs no "
+                    "cell. A different build voids the plan",
         },
         "question": {
             "two_hypotheses": {
