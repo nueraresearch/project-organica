@@ -133,6 +133,21 @@ def test_the_quote_guard_can_fire():
                       f"A quote of {PIN_CHECKOUT}.\n\nThe bytes are the map at "
                       f"{short}.\n"), "a reading in another paragraph was accepted"
 
+        # A table has no blank line between its rows, so rows are the blocks: a
+        # reading in one row must not excuse a mention in the next.
+        header = "| artifact | engine_commit | note |\n| --- | --- | --- |\n"
+        assert judged(
+            "rows_split.md",
+            header + f"| a.json | {PIN_CHECKOUT} | see the row below |\n"
+                     f"| b.json | {short} | the reading |\n",
+        ), "a reading in one table row excused a mention in another"
+
+        assert judged(
+            "rows_ok.md",
+            header + f"| a.json | {PIN_CHECKOUT} | the pin's checkout; the bytes "
+                     f"are the map at {short} |\n",
+        ) == [], "a table row carrying its own reading was refused"
+
         # A note string is judged like a page: this is where the drift began.
         assert judged("note.py",
                       f'NOTE = "re-pinned from 0.16.0/{PIN_CHECKOUT}"\n'), (

@@ -120,20 +120,43 @@ def problems(record: dict) -> list[str]:
     return out
 
 
-def _blocks(text: str) -> list[tuple[int, str]]:
-    """The text's paragraphs: a line number and the lines around it.
+def _is_table_row(line: str) -> bool:
+    """A markdown table row, which the guard judges on its own."""
+    return line.lstrip().startswith("|")
 
-    A blank line ends a block, so a table row and a paragraph are each judged on
-    their own.  A mention outside its reading's block is the drift this guards.
+
+def _blocks(text: str) -> list[tuple[int, str]]:
+    """The text's paragraphs: a line number and the lines of the block.
+
+    A blank line ends a block, so a paragraph is judged whole.  A table has no
+    blank line between its rows, so a run of rows would otherwise be one block
+    and a reading in one row would excuse a mention in another; each row is
+    therefore a block of its own.  A mention outside its reading's block is the
+    drift this guards.
     """
-    lines = text.splitlines()
     out: list[tuple[int, str]] = []
-    start = 0
-    for i in range(len(lines) + 1):
-        if i == len(lines) or not lines[i].strip():
-            if i > start:
-                out.append((start + 1, "\n".join(lines[start:i])))
-            start = i + 1
+    current: list[str] = []
+    start = 1
+
+    def flush() -> None:
+        if current:
+            out.append((start, "\n".join(current)))
+            current.clear()
+
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        if not line.strip():
+            flush()
+            start = line_no + 1
+            continue
+        if _is_table_row(line):
+            flush()
+            out.append((line_no, line))
+            start = line_no + 1
+            continue
+        if not current:
+            start = line_no
+        current.append(line)
+    flush()
     return out
 
 
@@ -183,8 +206,8 @@ def prose_problems(root: Path) -> list[str]:
     and stops invites the reader to call that commit the 0.16.0 build, and a
     docstring, a note string or a comment does the same.  The reading -- that
     the measured bytes are the 0.16.0 file map first committed at `3e2412f` --
-    must be in the same paragraph or table row, so it cannot drift away from the
-    commit it explains.
+    must be in the same paragraph or in the same table row, and a table row is
+    one block, so the reading cannot drift away from the commit it explains.
     """
     out: list[str] = []
     for path in sorted(Path(root).rglob("*")):

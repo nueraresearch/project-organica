@@ -73,5 +73,13 @@ jobs:
           python -m benchmarks.g9_stage_ledger --check
           python -m benchmarks.g9_stage_ledger --self-test
 
+      # The count is recorded on Linux, so the gate runs on the Linux leg. A
+      # stale count is a published number with no source, and the suite itself
+      # cannot fail on it: the in-suite test compares the documents with the
+      # record, not the record with a fresh collection.
+      - name: Recorded test count
+        if: runner.os == 'Linux'
+        run: python -m benchmarks.test_count --check
+
       - name: Test suite
         run: python -m pytest -q
