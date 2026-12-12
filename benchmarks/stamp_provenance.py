@@ -15,29 +15,46 @@ Nothing here re-measures or re-stamps an artifact; the note reads a field that
 was already there.
 
 The same reading has to sit beside the commit in the prose, not only in the
-artifacts: `markdown_problems` reads every `.md` file and refuses a mention of
-`716da31` whose own paragraph or table row does not carry `3e2412f`.
+artifacts: `prose_problems` reads every `.md` file and the quoted text of every
+`.py` file, and refuses a mention of `716da31` whose own paragraph or table row
+does not carry `3e2412f`.  The first place that drifted was a `note` string in
+`benchmarks/stage_b_world_clock_arm.py`, so a rule that read only markdown
+would have missed it.
 
 Verified 2026-12-10: all 14 hashes in `docs/engine_pin.json` at `3e2412f`
 match that tree file by file, and the `716da31` tree digests differently.
 """
 from __future__ import annotations
 
+import io
+import tokenize
 from pathlib import Path
 
 #: The date the reading was taken and added to the artifacts.
 NOTE_DATE = "2026-12-10"
 
-#: The pin's checkout, as documents quote it: a seven-character prefix that
-#: also matches the full 40-character hash.
+#: provenance-guard: allow -- this is the literal the guard looks for, so it
+#: cannot carry the reading itself.
+#: The pin's checkout, as prose quotes it: a seven-character prefix that also
+#: matches the full 40-character hash.
 PIN_CHECKOUT = "716da31"
 
 #: The first commit that holds the 0.16.0 bytes; the mention above needs it.
 READING_COMMIT = "3e2412f98663dab4765c4660f6df38bdbb5acac3"
 
-#: Directories a document scan must not walk into.
+#: Directories a prose scan must not walk into.
 SKIP_DIRS = frozenset({".git", ".scratch", "node_modules", "__pycache__",
                        ".venv", "venv"})
+
+#: A string or comment may opt out of the quote rule with this marker, and only
+#: with a stated reason.  A fixture written to fail the guard needs it.
+GUARD_ALLOW = "provenance-guard: allow"
+
+#: provenance-guard: allow -- this comment quotes the drifted label to name it.
+#: The version glued to the checkout as one label.  The plan's note read
+#: "re-pinned ... (from 0.16.0/716da31)", which names the checkout as the build,
+#: and it is wrong even when `3e2412f` stands elsewhere in the same sentence.
+GLUED_LABEL = "0.16.0/" + PIN_CHECKOUT
 
 #: The canonical digest over the 0.16.0 module file map.
 BYTES_0160 = "25843ded68f50e90ad04bd80df4ade86f57d31eb7ed61ef77d6d7f4fedfe4236"
@@ -120,25 +137,75 @@ def _blocks(text: str) -> list[tuple[int, str]]:
     return out
 
 
-def markdown_problems(root: Path) -> list[str]:
-    """A markdown mention of the pin's checkout must carry the reading.
+def _py_groups(text: str) -> list[tuple[int, str]]:
+    """The quoted text of a Python file: runs of adjacent strings and comments.
 
-    A page that quotes `716da31` and stops there invites the reader to call that
-    commit the 0.16.0 build.  The reading -- that the measured bytes are the
-    0.16.0 file map first committed at `3e2412f` -- must be in the same
-    paragraph or table row, so it cannot drift away from the commit it explains.
+    Adjacent tokens are joined because a note is often written as implicit
+    concatenation, and one fragment alone would misreport where the reading is.
+    A file that cannot be tokenized gives a `ValueError`, never a silent pass.
+    """
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (tokenize.TokenError, SyntaxError, IndentationError) as exc:
+        raise ValueError(f"cannot tokenize: {exc}") from exc
+    out: list[list] = []
+    for tok in tokens:
+        if tok.type not in (tokenize.STRING, tokenize.COMMENT):
+            continue
+        if out and tok.start[0] <= out[-1][1] + 1:
+            out[-1][1] = tok.end[0]
+            out[-1][2].append(tok.string)
+        else:
+            out.append([tok.start[0], tok.end[0], [tok.string]])
+    return [(int(group[0]), "\n".join(group[2])) for group in out]
+
+
+def _judge(where: Path, line_no: int, block: str, out: list[str]) -> None:
+    if GUARD_ALLOW in block:
+        return
+    if PIN_CHECKOUT in block and READING_COMMIT[:7] not in block:
+        out.append(
+            f"{where}:{line_no}: {PIN_CHECKOUT} is quoted without the reading "
+            f"({READING_COMMIT[:7]}); the mention must say which commit holds "
+            "the hashed bytes, or a reader takes the checkout for the 0.16.0 "
+            "build")
+    elif GLUED_LABEL in block:
+        out.append(
+            f"{where}:{line_no}: {GLUED_LABEL} writes the version and the "
+            "checkout as one label; the checkout is the pin's head, not the "
+            f"commit that holds the 0.16.0 bytes ({READING_COMMIT[:7]})")
+
+
+def prose_problems(root: Path) -> list[str]:
+    """Every mention of the pin's checkout must carry the reading beside it.
+
+    Markdown, and the quoted text of Python files: a page that quotes `716da31`
+    and stops invites the reader to call that commit the 0.16.0 build, and a
+    docstring, a note string or a comment does the same.  The reading -- that
+    the measured bytes are the 0.16.0 file map first committed at `3e2412f` --
+    must be in the same paragraph or table row, so it cannot drift away from the
+    commit it explains.
     """
     out: list[str] = []
-    for path in sorted(Path(root).rglob("*.md")):
-        if SKIP_DIRS & set(path.parts):
+    for path in sorted(Path(root).rglob("*")):
+        if SKIP_DIRS & set(path.parts) or path.suffix not in (".md", ".py"):
+            continue
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if PIN_CHECKOUT not in text:
             continue
         where = path.relative_to(root) if path.is_relative_to(root) else path
-        for line_no, block in _blocks(path.read_text(encoding="utf-8",
-                                                     errors="replace")):
-            if PIN_CHECKOUT in block and READING_COMMIT[:7] not in block:
-                out.append(
-                    f"{where}:{line_no}: {PIN_CHECKOUT} is quoted without the "
-                    f"reading ({READING_COMMIT[:7]}); the mention must say which "
-                    "commit holds the hashed bytes, or a reader takes the "
-                    "checkout for the 0.16.0 build")
+        if path.suffix == ".py":
+            try:
+                groups = _py_groups(text)
+            except ValueError as exc:
+                out.append(f"{where}: {exc}; the quote rule cannot read this "
+                           "file, so it cannot pass it")
+                continue
+        else:
+            groups = _blocks(text)
+        for line_no, group in groups:
+            for offset, block in _blocks(group):
+                _judge(where, line_no + offset - 1, block, out)
     return out

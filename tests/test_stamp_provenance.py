@@ -23,7 +23,8 @@ import json
 from pathlib import Path
 
 from benchmarks.stamp_provenance import (
-    BYTES_0160, NOTE_DATE, STAMP_PROVENANCE_0160, markdown_problems, problems,
+    BYTES_0160, GUARD_ALLOW, NOTE_DATE, PIN_CHECKOUT, READING_COMMIT,
+    STAMP_PROVENANCE_0160, problems, prose_problems,
 )
 
 REPO = Path(__file__).resolve().parent.parent
@@ -91,36 +92,76 @@ def test_the_guard_can_fire():
     assert NOTE_DATE == STAMP_PROVENANCE_0160["dated"]
 
 
-def test_every_markdown_mention_carries_the_reading():
+def test_every_prose_mention_carries_the_reading():
     """The prose copies the reading too; a commit quoted alone is the drift."""
-    found = markdown_problems(REPO)
+    found = prose_problems(REPO)
     assert found == [], "\n".join(found)
 
 
-def test_the_markdown_guard_can_fire():
+def test_the_quote_guard_can_fire():
     import tempfile
 
+    long_hash = STAMP_PROVENANCE_0160["recorded"]
+    short = READING_COMMIT[:7]
+
     with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        bare = root / "bare.md"
-        bare.write_text("The record's stamp names engine_commit 716da31.\n",
-                        encoding="utf-8")
-        assert markdown_problems(root), "a bare commit mention was not caught"
+        base = Path(tmp)
+        counter = iter(range(100))
+
+        def judged(name: str, text: str) -> list[str]:
+            """One file in its own directory, so a case cannot see another."""
+            case = base / f"c{next(counter)}"
+            case.mkdir()
+            (case / name).write_text(text, encoding="utf-8")
+            return prose_problems(case)
+
+        assert judged("bare.md", f"The stamp names engine_commit {PIN_CHECKOUT}.\n"), (
+            "a bare markdown mention was not caught")
 
         # The same sentence with the reading beside it is what the guard wants.
-        bare.write_text(
-            "The record's stamp names engine_commit 716da31, the pin's checkout; "
-            "the hashed bytes are the map at 3e2412f.\n", encoding="utf-8")
-        assert markdown_problems(root) == []
+        assert judged(
+            "ok.md",
+            f"The stamp names engine_commit {PIN_CHECKOUT}, the pin's checkout; "
+            f"the hashed bytes are the map at {short}.\n") == []
 
         # The full 40-character hash is judged by the same rule.
-        full = root / "full.md"
-        full.write_text("head_at_pin is 716da31be3f304715c3ecbd4063dcac44abb54e1\n",
-                        encoding="utf-8")
-        assert markdown_problems(root), "the long hash form was not caught"
+        assert judged("full.md", f"head_at_pin is {long_hash}\n"), (
+            "the long hash form was not caught")
 
         # A mention whose reading sits in another block is still a failure.
-        split = root / "split.md"
-        split.write_text("A quote of 716da31.\n\nThe bytes are the map at 3e2412f.\n",
-                         encoding="utf-8")
-        assert markdown_problems(root), "a reading in another paragraph was accepted"
+        assert judged("split.md",
+                      f"A quote of {PIN_CHECKOUT}.\n\nThe bytes are the map at "
+                      f"{short}.\n"), "a reading in another paragraph was accepted"
+
+        # A note string is judged like a page: this is where the drift began.
+        assert judged("note.py",
+                      f'NOTE = "re-pinned from 0.16.0/{PIN_CHECKOUT}"\n'), (
+            "a bare Python note string was not caught")
+
+        assert judged(
+            "note_ok.py",
+            f'NOTE = ("re-pinned from 0.16.0, whose stamp records {PIN_CHECKOUT}"\n'
+            f'        ": the pin\'s checkout; the bytes are the map at {short}")\n',
+        ) == [], "a Python note with the reading was refused"
+
+        # The exact form that drifted: version glued to checkout as one label,
+        # with the reading further along the same sentence, so a presence test
+        # alone would pass it.
+        assert judged(
+            "glued.py",
+            f'NOTE = "re-pinned (from 0.16.0/{PIN_CHECKOUT}) onto {short}"\n',
+        ), "the glued version/checkout label was not caught"
+
+        # A comment is quoted text too.
+        assert judged("comment.py", f"# stamped {PIN_CHECKOUT}\nX = 1\n"), (
+            "a bare Python comment was not caught")
+
+        # A fixture written to fail needs the marker, and the marker must work.
+        assert judged("allowed.py",
+                      f"# {GUARD_ALLOW} -- fixture\nX = '{PIN_CHECKOUT}'\n") == [], (
+            "the marker did not exempt a group")
+
+        # A file the rule cannot read is a failure, not a pass.
+        broken = judged("broken.py", f'X = """stamp {PIN_CHECKOUT}\n')
+        assert broken and "cannot tokenize" in broken[0], (
+            "an unreadable Python file passed silently")
