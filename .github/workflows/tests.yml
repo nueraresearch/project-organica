@@ -73,6 +73,11 @@ jobs:
           python -m benchmarks.g9_stage_ledger --check
           python -m benchmarks.g9_stage_ledger --self-test
 
+      - name: Test count CI guard
+        run: |
+          python -m benchmarks.test_count_ci_guard --check
+          python -m benchmarks.test_count_ci_guard --self-test
+
       # The count is recorded on Linux, so the gate runs on the Linux leg. A
       # stale count is a published number with no source, and the suite itself
       # cannot fail on it: the in-suite test compares the documents with the
