@@ -28,6 +28,11 @@ The workflow's own triggers are checked too. Deleting ``on: push`` or
 ``on: pull_request`` stops every check in the file, including this guard, so a
 tamper that removes a trigger leaves nothing behind to notice the removal.
 
+The same holds for the two steps around the checks: ``Install`` and
+``Test suite``. A suite step that stops running pytest, or an install step
+that stops installing the package, leaves the count with nothing to compare
+against, and every guard above it still passes.
+
 The guard is intentionally standard-library only. It reads the workflow as text
 and matches the YAML step block without importing a YAML parser.
 """
@@ -41,10 +46,10 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "tests.yml"
 
 # The step whose removal would let the published count go stale.
-STEP_NAME = "Recorded test count"
-COMMANDS = ("python -m benchmarks.test_count --check",)
-#: The one condition either step may carry. The count step must carry it
-#: exactly; the guard step may omit it.
+COUNT_STEP_NAME = "Recorded test count"
+COUNT_COMMANDS = ("python -m benchmarks.test_count --check",)
+#: The one condition any step may carry. The count step must carry it
+#: exactly; the other steps may omit it.
 ALLOWED_IF = "runner.os == 'Linux'"
 
 # How strictly a step's ``if:`` line is judged.
@@ -60,6 +65,26 @@ GUARD_STEP_NAME = "Test count CI guard"
 GUARD_COMMANDS = (
     "python -m benchmarks.test_count_ci_guard --check",
     "python -m benchmarks.test_count_ci_guard --self-test",
+)
+
+# The steps that install the package and run the suite. Without them the count
+# has nothing to compare against.
+INSTALL_STEP_NAME = "Install"
+INSTALL_COMMANDS = (
+    "python -m pip install --upgrade pip",
+    'python -m pip install -e ".[dev]"',
+)
+SUITE_STEP_NAME = "Test suite"
+SUITE_COMMANDS = ("python -m pytest -q",)
+
+# Every step the workflow must keep, with the commands it must run and how
+# strictly its scope is judged. A step that goes, or that stops running its
+# command, means the count or the suite stops being checked.
+REQUIRED_STEPS = (
+    (COUNT_STEP_NAME, COUNT_COMMANDS, SCOPE_REQUIRED),
+    (GUARD_STEP_NAME, GUARD_COMMANDS, SCOPE_OPTIONAL),
+    (INSTALL_STEP_NAME, INSTALL_COMMANDS, SCOPE_OPTIONAL),
+    (SUITE_STEP_NAME, SUITE_COMMANDS, SCOPE_OPTIONAL),
 )
 
 STEP = re.compile(
@@ -124,8 +149,9 @@ def _step_problems(name: str, commands: tuple[str, ...],
     found: list[str] = []
     if not re.search(r"^\s+run:", body, re.MULTILINE):
         found.append("the %s step has no run" % name)
-    if re.search(r"^\s+if:\s*(?:false|\$\{\{\s*false\s*\}\})", body,
-                 re.MULTILINE | re.IGNORECASE):
+    disabled = re.search(r"^\s+if:\s*(?:false|\$\{\{\s*false\s*\}\})", body,
+                         re.MULTILINE | re.IGNORECASE)
+    if disabled:
         found.append("the %s step is disabled with if: false" % name)
     if re.search(r"^\s+continue-on-error:\s*(?:true|\$\{\{\s*true\s*\}\})\s*$",
                  body, re.MULTILINE | re.IGNORECASE):
@@ -135,44 +161,33 @@ def _step_problems(name: str, commands: tuple[str, ...],
         if command not in lines and "run: " + command not in lines:
             found.append("the %s step is missing the exact command %r"
                          % (name, command))
-    condition = re.search(r"^\s+if:\s*(?P<value>.*?)\s*$", body, re.MULTILINE)
-    if condition is None:
-        if scope == SCOPE_REQUIRED:
+    if not disabled:
+        condition = re.search(r"^\s+if:\s*(?P<value>.*?)\s*$", body, re.MULTILINE)
+        if condition is None:
+            if scope == SCOPE_REQUIRED:
+                found.append(
+                    "the %s step is missing its if: scope; the count is "
+                    "recorded on Linux, so the scope must be %r"
+                    % (name, ALLOWED_IF))
+        elif condition.group("value") != ALLOWED_IF:
             found.append(
-                "the %s step is missing its if: scope; the count is recorded "
-                "on Linux, so the scope must be %r" % (name, ALLOWED_IF))
-    elif condition.group("value") != ALLOWED_IF:
-        found.append(
-            "the %s step is scoped by %r; it must run on Linux, so the scope "
-            "must be %r or absent"
-            % (name, condition.group("value"), ALLOWED_IF))
+                "the %s step is scoped by %r; it must run on Linux, so the "
+                "scope must be %r or absent"
+                % (name, condition.group("value"), ALLOWED_IF))
     return found
 
 
 def count_problems(text: str) -> list[str]:
-    """Why the workflow does not contain one live, fail-closed count step."""
+    """Why the workflow does not keep every required step live and fail-closed."""
     found = event_problems(text)
-
-    # The count step itself.
-    count_matches = [body for n, body in steps(text) if n == STEP_NAME]
-    if not count_matches:
-        found.append("the recorded test count step is missing")
-        return found
-    if len(count_matches) > 1:
-        found.append("the recorded test count step appears more than once")
-    found.extend(_step_problems(STEP_NAME, COMMANDS, count_matches[0],
-                               SCOPE_REQUIRED))
-
-    # The guard step that runs this guard.
-    guard_matches = [body for n, body in steps(text) if n == GUARD_STEP_NAME]
-    if not guard_matches:
-        found.append("the test count CI guard step is missing")
-        return found
-    if len(guard_matches) > 1:
-        found.append("the test count CI guard step appears more than once")
-    found.extend(_step_problems(GUARD_STEP_NAME, GUARD_COMMANDS,
-                               guard_matches[0], SCOPE_OPTIONAL))
-
+    for name, commands, scope in REQUIRED_STEPS:
+        matches = [body for step_name, body in steps(text) if step_name == name]
+        if not matches:
+            found.append("the %s step is missing" % name)
+            continue
+        if len(matches) > 1:
+            found.append("the %s step appears more than once" % name)
+        found.extend(_step_problems(name, commands, matches[0], scope))
     return found
 
 
@@ -191,25 +206,21 @@ def self_test() -> list[str]:
             found.append("%s is not named as a problem; got %r"
                          % (label, problems))
 
-    count_step = (
-        "      - name: %s\n"
-        "        if: %s\n"
-        "        run: %s\n"
-    ) % (STEP_NAME, ALLOWED_IF, COMMANDS[0])
-    guard_step = (
-        "      - name: %s\n"
-        "        run: |\n"
-        "          %s\n"
-        "          %s\n"
-    ) % (GUARD_STEP_NAME, GUARD_COMMANDS[0], GUARD_COMMANDS[1])
-    guard_on_linux = (
-        "      - name: %s\n"
-        "        if: %s\n"
-        "        run: |\n"
-        "          %s\n"
-        "          %s\n"
-    ) % (GUARD_STEP_NAME, ALLOWED_IF, GUARD_COMMANDS[0], GUARD_COMMANDS[1])
-    other_step = "      - name: Other\n        run: echo other\n"
+    def block(name: str, commands: tuple[str, ...],
+              if_line: str | None = None) -> str:
+        """A workflow step with one inline command, or a run block for more."""
+        head = "      - name: %s\n" % name
+        if if_line:
+            head += "        if: %s\n" % if_line
+        if len(commands) == 1:
+            return head + "        run: %s\n" % commands[0]
+        return head + "        run: |\n" + "".join(
+            "          %s\n" % command for command in commands)
+
+    # The count step must carry its scope line; the others may leave it out.
+    steps = {name: block(name, commands,
+                         ALLOWED_IF if scope == SCOPE_REQUIRED else None)
+             for name, commands, scope in REQUIRED_STEPS}
     triggers = (
         "name: tests\n"
         "\n"
@@ -217,14 +228,20 @@ def self_test() -> list[str]:
         "  push:\n"
         "  pull_request:\n"
     )
-    both = triggers + other_step + count_step + guard_step
+    body = "      - name: Other\n        run: echo other\n" + "".join(steps.values())
+    both = triggers + body
 
-    # The controls that must pass: both steps present, complete and fail-closed.
+    def without(name: str) -> str:
+        """The committed shape with one required step removed."""
+        return both.replace(steps[name], "")
+
+    # The controls that must pass: every step present, complete and fail-closed.
     accepts("the committed shape", both)
-    accepts("the committed shape with the guard on the Linux leg",
-            triggers + other_step + count_step + guard_on_linux)
-    accepts("the workflow with its triggers written inline",
-            "on: [push, pull_request]\n" + other_step + count_step + guard_step)
+    accepts("the guard step on the Linux leg",
+            both.replace(steps[GUARD_STEP_NAME],
+                         block(GUARD_STEP_NAME, GUARD_COMMANDS, ALLOWED_IF)))
+    accepts("the triggers written inline",
+            "on: [push, pull_request]\n" + body)
 
     # The workflow must keep running on a push and on a pull request.
     catches("a workflow without on: push",
@@ -243,76 +260,77 @@ def self_test() -> list[str]:
             both.replace("  push:\n", "  push disabled\n"),
             "cannot read")
 
-    # Each step can go on its own, and removing the guard name line can leave
-    # the guard's body behind, so test both removal shapes.
-    catches("a removed count step", other_step + guard_step,
-            "the recorded test count step is missing")
-    catches("a removed guard step", other_step + count_step,
-            "the test count CI guard step is missing")
-    catches("a removed guard name line",
-            (other_step + count_step
-             + guard_step.replace("      - name: %s\n" % GUARD_STEP_NAME, "")),
-            "the test count CI guard step is missing")
+    # Every required step, when it goes, is renamed, is switched off or is
+    # allowed to fail.
+    for name in steps:
+        catches("a removed %s step" % name, without(name),
+                "the %s step is missing" % name)
+        catches("a renamed %s step" % name, both.replace(name, "Renamed"),
+                "the %s step is missing" % name)
+        # On the count step this leaves a second if: line; the guard reads a
+        # false condition before it reads a scope.
+        catches("a %s step disabled with if: false" % name,
+                both.replace("      - name: %s\n" % name,
+                             "      - name: %s\n        if: false\n" % name),
+                "if: false")
+        catches("a %s step with continue-on-error: true" % name,
+                both.replace("      - name: %s\n" % name,
+                             "      - name: %s\n"
+                             "        continue-on-error: true\n" % name),
+                "continue-on-error")
 
-    # Count step removals and weakenings.
-    catches("a renamed count step",
-            both.replace(STEP_NAME, "Count (renamed)"),
-            "the recorded test count step is missing")
+    # Weakenings that only the count step or the guard step can take.
     catches("a commented-out count command",
-            both.replace("        run: " + COMMANDS[0],
-                         "        run: |\n          # " + COMMANDS[0]),
+            both.replace("        run: " + COUNT_COMMANDS[0],
+                         "        run: |\n          # " + COUNT_COMMANDS[0]),
             "exact command")
-    catches("a count step disabled with if: false",
-            both.replace("      - name: %s\n" % STEP_NAME,
-                         "      - name: %s\n        if: false\n" % STEP_NAME),
-            "if: false")
-    catches("a count step with continue-on-error: true",
-            both.replace("      - name: %s\n" % STEP_NAME,
-                         "      - name: %s\n        continue-on-error: true\n" % STEP_NAME),
-            "continue-on-error")
-    catches("a count step without a run",
-            both.replace("        run: %s\n" % COMMANDS[0], ""),
-            "no run")
-    catches("a duplicated count step",
-            other_step + count_step + count_step + guard_step,
-            "the recorded test count step appears more than once")
-    catches("a count step moved off the Linux leg",
-            both.replace(ALLOWED_IF, "runner.os == 'Windows'"),
-            "scoped by")
+    catches("a count command that cannot fail",
+            both.replace(COUNT_COMMANDS[0], COUNT_COMMANDS[0] + " || true"),
+            "exact command")
     catches("a count step with no scope line",
             both.replace("        if: %s\n" % ALLOWED_IF, ""),
             "missing its if:")
-    catches("a count command that cannot fail",
-            both.replace(COMMANDS[0], COMMANDS[0] + " || true"),
-            "exact command")
+    catches("a count step moved off the Linux leg",
+            both.replace(ALLOWED_IF, "runner.os == 'Windows'"),
+            "scoped by")
+    catches("a count step without a run",
+            both.replace("        run: %s\n" % COUNT_COMMANDS[0], ""),
+            "no run")
+    catches("a duplicated count step",
+            both.replace(steps[COUNT_STEP_NAME], steps[COUNT_STEP_NAME] * 2),
+            "the %s step appears more than once" % COUNT_STEP_NAME)
 
-    # Guard step removals and weakenings.
-    catches("a renamed guard step",
-            both.replace(GUARD_STEP_NAME, "Guard (renamed)"),
-            "the test count CI guard step is missing")
     catches("a commented-out guard command",
             both.replace("          " + GUARD_COMMANDS[0],
                          "          # " + GUARD_COMMANDS[0]),
             "exact command")
-    catches("a guard step disabled with if: false",
-            both.replace("      - name: %s\n" % GUARD_STEP_NAME,
-                         "      - name: %s\n        if: false\n" % GUARD_STEP_NAME),
-            "if: false")
-    catches("a guard step with continue-on-error: true",
-            both.replace("      - name: %s\n" % GUARD_STEP_NAME,
-                         "      - name: %s\n        continue-on-error: true\n" % GUARD_STEP_NAME),
-            "continue-on-error")
     catches("a guard step without a run",
-            both.replace("        run: |\n          %s\n          %s\n"
-                         % (GUARD_COMMANDS[0], GUARD_COMMANDS[1]), ""),
+            both.replace(steps[GUARD_STEP_NAME],
+                         "      - name: %s\n        # no run\n" % GUARD_STEP_NAME),
             "no run")
     catches("a guard step moved off the Linux leg",
-            other_step + count_step
-            + guard_on_linux.replace(ALLOWED_IF, "runner.os == 'Windows'"),
+            both.replace(steps[GUARD_STEP_NAME],
+                         block(GUARD_STEP_NAME, GUARD_COMMANDS,
+                               "runner.os == 'Windows'")),
             "scoped by")
+    catches("a guard name line removed, leaving its body behind",
+            both.replace("      - name: %s\n" % GUARD_STEP_NAME, ""),
+            "the %s step is missing" % GUARD_STEP_NAME)
     catches("a duplicated guard step",
-            other_step + count_step + guard_step + guard_step,
-            "the test count CI guard step appears more than once")
+            both.replace(steps[GUARD_STEP_NAME], steps[GUARD_STEP_NAME] * 2),
+            "the %s step appears more than once" % GUARD_STEP_NAME)
+
+    # The install step and the suite step are what the count is a count of.
+    catches("an install step that no longer installs the package",
+            both.replace(INSTALL_COMMANDS[1], "python -m pip install ."),
+            "exact command")
+    catches("a suite step that no longer runs pytest",
+            both.replace(SUITE_COMMANDS[0],
+                         "python -m benchmarks.test_count --check"),
+            "exact command")
+    catches("a suite command that cannot fail",
+            both.replace(SUITE_COMMANDS[0], SUITE_COMMANDS[0] + " || true"),
+            "exact command")
 
     return found
 
@@ -340,7 +358,8 @@ def main(argv=None) -> int:
         for problem in found:
             print("FAIL:", problem)
         return 1
-    print("test count CI guard: pass; count step present and fail-closed")
+    print("test count CI guard: pass; every required step present and "
+          "fail-closed, triggers on push and pull_request")
     return 0
 
 
