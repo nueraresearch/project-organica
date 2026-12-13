@@ -24,6 +24,10 @@ carry no scope. It may not carry any other scope. A Windows-only guard never
 runs beside the count, so the guard would pass by being absent from the leg
 that needs it.
 
+The workflow's own triggers are checked too. Deleting ``on: push`` or
+``on: pull_request`` stops every check in the file, including this guard, so a
+tamper that removes a trigger leaves nothing behind to notice the removal.
+
 The guard is intentionally standard-library only. It reads the workflow as text
 and matches the YAML step block without importing a YAML parser.
 """
@@ -47,6 +51,9 @@ ALLOWED_IF = "runner.os == 'Linux'"
 SCOPE_REQUIRED = "required"  # the line must be present and exact
 SCOPE_OPTIONAL = "optional"  # absent is fine; any other value is not
 
+# The workflow must keep running on these events, or nothing runs at all.
+REQUIRED_EVENTS = ("push", "pull_request")
+
 # The step that runs this guard. If it goes, nothing checks the count step,
 # and it must run on the Linux leg, or it cannot check the count step there.
 GUARD_STEP_NAME = "Test count CI guard"
@@ -65,6 +72,51 @@ def steps(text: str) -> list[tuple[str, str]]:
     """Return ``(name, body)`` for every six-space-indented workflow step."""
     return [(match.group("name").strip(), match.group("body"))
             for match in STEP.finditer(text)]
+
+
+def event_problems(text: str) -> list[str]:
+    """Why the workflow would not run on every event the count needs."""
+    lines = text.splitlines()
+    header = next((index for index, line in enumerate(lines)
+                   if line.startswith("on:")), None)
+    if header is None:
+        return ["the workflow has no on: triggers"]
+
+    found: list[str] = []
+    names: set[str] = set()
+    inline = lines[header][len("on:"):].split("#", 1)[0].strip()
+    if inline:
+        # `on: push` and `on: [push, pull_request]` name their events on the
+        # header line, so there is no block to read.
+        names = {part.strip("'\"") for part in re.split(r"[\[\],\s]+", inline)
+                 if part.strip("'\"")}
+    else:
+        # The block names one event per entry. An entry indented deeper than
+        # the first one belongs to the entry above it.
+        entries = []
+        for line in lines[header + 1:]:
+            entry = line.strip()
+            if entry and not line.startswith(" "):
+                break
+            if entry and not entry.startswith("#"):
+                entries.append((len(line) - len(line.lstrip(" ")), entry))
+        level = min((width for width, _ in entries), default=0)
+        for width, entry in entries:
+            if width != level:
+                continue
+            match = re.match(r"^(?P<name>[A-Za-z_]+):(?:\s|$)", entry)
+            if match is None:
+                # An entry this guard cannot read is a failure, not a pass.
+                found.append("the on: block has an entry the guard cannot "
+                             "read: %r" % entry)
+                continue
+            names.add(match.group("name"))
+
+    for event in REQUIRED_EVENTS:
+        if event not in names:
+            found.append("the workflow does not run on %s; every check in it "
+                         "stops running" % event)
+    return found
 
 
 def _step_problems(name: str, commands: tuple[str, ...],
@@ -99,7 +151,7 @@ def _step_problems(name: str, commands: tuple[str, ...],
 
 def count_problems(text: str) -> list[str]:
     """Why the workflow does not contain one live, fail-closed count step."""
-    found: list[str] = []
+    found = event_problems(text)
 
     # The count step itself.
     count_matches = [body for n, body in steps(text) if n == STEP_NAME]
@@ -158,12 +210,38 @@ def self_test() -> list[str]:
         "          %s\n"
     ) % (GUARD_STEP_NAME, ALLOWED_IF, GUARD_COMMANDS[0], GUARD_COMMANDS[1])
     other_step = "      - name: Other\n        run: echo other\n"
-    both = other_step + count_step + guard_step
+    triggers = (
+        "name: tests\n"
+        "\n"
+        "on:\n"
+        "  push:\n"
+        "  pull_request:\n"
+    )
+    both = triggers + other_step + count_step + guard_step
 
     # The controls that must pass: both steps present, complete and fail-closed.
     accepts("the committed shape", both)
     accepts("the committed shape with the guard on the Linux leg",
-            other_step + count_step + guard_on_linux)
+            triggers + other_step + count_step + guard_on_linux)
+    accepts("the workflow with its triggers written inline",
+            "on: [push, pull_request]\n" + other_step + count_step + guard_step)
+
+    # The workflow must keep running on a push and on a pull request.
+    catches("a workflow without on: push",
+            both.replace("  push:\n", ""),
+            "does not run on push")
+    catches("a workflow without on: pull_request",
+            both.replace("  pull_request:\n", ""),
+            "does not run on pull_request")
+    catches("a workflow with no on: block",
+            both.replace("on:\n  push:\n  pull_request:\n", ""),
+            "no on: triggers")
+    catches("an on: entry written as a list item",
+            both.replace("  push:\n", "  - push\n"),
+            "cannot read")
+    catches("an on: entry the guard cannot read",
+            both.replace("  push:\n", "  push disabled\n"),
+            "cannot read")
 
     # Each step can go on its own, and removing the guard name line can leave
     # the guard's body behind, so test both removal shapes.
