@@ -19,6 +19,11 @@ recorded. The scope is declared here, so narrowing or widening it is an edit to
 this guard and not a quiet change to the workflow. The scope line must be
 present and exact; omitting it widens the step to every leg.
 
+The guard step is judged by the same rule, with one difference: it may also
+carry no scope. It may not carry any other scope. A Windows-only guard never
+runs beside the count, so the guard would pass by being absent from the leg
+that needs it.
+
 The guard is intentionally standard-library only. It reads the workflow as text
 and matches the YAML step block without importing a YAML parser.
 """
@@ -34,10 +39,16 @@ WORKFLOW = ROOT / ".github" / "workflows" / "tests.yml"
 # The step whose removal would let the published count go stale.
 STEP_NAME = "Recorded test count"
 COMMANDS = ("python -m benchmarks.test_count --check",)
-#: The one condition the step may carry. It must be present and exact.
+#: The one condition either step may carry. The count step must carry it
+#: exactly; the guard step may omit it.
 ALLOWED_IF = "runner.os == 'Linux'"
 
-# The step that runs this guard. If it goes, nothing checks the count step.
+# How strictly a step's ``if:`` line is judged.
+SCOPE_REQUIRED = "required"  # the line must be present and exact
+SCOPE_OPTIONAL = "optional"  # absent is fine; any other value is not
+
+# The step that runs this guard. If it goes, nothing checks the count step,
+# and it must run on the Linux leg, or it cannot check the count step there.
 GUARD_STEP_NAME = "Test count CI guard"
 GUARD_COMMANDS = (
     "python -m benchmarks.test_count_ci_guard --check",
@@ -57,7 +68,7 @@ def steps(text: str) -> list[tuple[str, str]]:
 
 
 def _step_problems(name: str, commands: tuple[str, ...],
-                   body: str, scope: bool) -> list[str]:
+                   body: str, scope: str) -> list[str]:
     found: list[str] = []
     if not re.search(r"^\s+run:", body, re.MULTILINE):
         found.append("the %s step has no run" % name)
@@ -72,17 +83,17 @@ def _step_problems(name: str, commands: tuple[str, ...],
         if command not in lines and "run: " + command not in lines:
             found.append("the %s step is missing the exact command %r"
                          % (name, command))
-    if scope:
-        condition = re.search(r"^\s+if:\s*(?P<value>.*?)\s*$", body, re.MULTILINE)
-        if condition is None:
+    condition = re.search(r"^\s+if:\s*(?P<value>.*?)\s*$", body, re.MULTILINE)
+    if condition is None:
+        if scope == SCOPE_REQUIRED:
             found.append(
-                "the %s step is missing its if: scope; the count is recorded on "
-                "Linux, so the scope must be %r" % (name, ALLOWED_IF))
-        elif condition.group("value") != ALLOWED_IF:
-            found.append(
-                "the %s step is scoped by %r; the count is recorded on Linux, "
-                "so the scope must be %r"
-                % (name, condition.group("value"), ALLOWED_IF))
+                "the %s step is missing its if: scope; the count is recorded "
+                "on Linux, so the scope must be %r" % (name, ALLOWED_IF))
+    elif condition.group("value") != ALLOWED_IF:
+        found.append(
+            "the %s step is scoped by %r; it must run on Linux, so the scope "
+            "must be %r or absent"
+            % (name, condition.group("value"), ALLOWED_IF))
     return found
 
 
@@ -97,7 +108,8 @@ def count_problems(text: str) -> list[str]:
         return found
     if len(count_matches) > 1:
         found.append("the recorded test count step appears more than once")
-    found.extend(_step_problems(STEP_NAME, COMMANDS, count_matches[0], True))
+    found.extend(_step_problems(STEP_NAME, COMMANDS, count_matches[0],
+                               SCOPE_REQUIRED))
 
     # The guard step that runs this guard.
     guard_matches = [body for n, body in steps(text) if n == GUARD_STEP_NAME]
@@ -107,7 +119,7 @@ def count_problems(text: str) -> list[str]:
     if len(guard_matches) > 1:
         found.append("the test count CI guard step appears more than once")
     found.extend(_step_problems(GUARD_STEP_NAME, GUARD_COMMANDS,
-                               guard_matches[0], False))
+                               guard_matches[0], SCOPE_OPTIONAL))
 
     return found
 
@@ -138,11 +150,20 @@ def self_test() -> list[str]:
         "          %s\n"
         "          %s\n"
     ) % (GUARD_STEP_NAME, GUARD_COMMANDS[0], GUARD_COMMANDS[1])
+    guard_on_linux = (
+        "      - name: %s\n"
+        "        if: %s\n"
+        "        run: |\n"
+        "          %s\n"
+        "          %s\n"
+    ) % (GUARD_STEP_NAME, ALLOWED_IF, GUARD_COMMANDS[0], GUARD_COMMANDS[1])
     other_step = "      - name: Other\n        run: echo other\n"
     both = other_step + count_step + guard_step
 
     # The controls that must pass: both steps present, complete and fail-closed.
     accepts("the committed shape", both)
+    accepts("the committed shape with the guard on the Linux leg",
+            other_step + count_step + guard_on_linux)
 
     # Each step can go on its own, and removing the guard name line can leave
     # the guard's body behind, so test both removal shapes.
@@ -207,6 +228,10 @@ def self_test() -> list[str]:
             both.replace("        run: |\n          %s\n          %s\n"
                          % (GUARD_COMMANDS[0], GUARD_COMMANDS[1]), ""),
             "no run")
+    catches("a guard step moved off the Linux leg",
+            other_step + count_step
+            + guard_on_linux.replace(ALLOWED_IF, "runner.os == 'Windows'"),
+            "scoped by")
     catches("a duplicated guard step",
             other_step + count_step + guard_step + guard_step,
             "the test count CI guard step appears more than once")
