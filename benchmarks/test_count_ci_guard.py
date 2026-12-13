@@ -8,12 +8,16 @@ step, comments it out, renames it, skips it with ``if: false``, lets it fail wit
 ``continue-on-error: true`` or scopes it away from Linux would leave the workflow
 green while the published number stopped being the suite's own.
 
+The guard also pins *itself*: the step that runs this guard must stay present
+and fail-closed too, or the protection above is one quiet edit from being gone.
+
     python -m benchmarks.test_count_ci_guard --check
     python -m benchmarks.test_count_ci_guard --self-test
 
-The step runs on the Linux leg, because that is where the count is recorded. The
-scope is declared here, so narrowing or widening it is an edit to this guard and
-not a quiet change to the workflow.
+The count step runs on the Linux leg, because that is where the count is
+recorded. The scope is declared here, so narrowing or widening it is an edit to
+this guard and not a quiet change to the workflow. The scope line must be
+present and exact; omitting it widens the step to every leg.
 
 The guard is intentionally standard-library only. It reads the workflow as text
 and matches the YAML step block without importing a YAML parser.
@@ -26,10 +30,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "tests.yml"
+
+# The step whose removal would let the published count go stale.
 STEP_NAME = "Recorded test count"
 COMMANDS = ("python -m benchmarks.test_count --check",)
-#: The one condition the step may carry. Absent is also allowed.
+#: The one condition the step may carry. It must be present and exact.
 ALLOWED_IF = "runner.os == 'Linux'"
+
+# The step that runs this guard. If it goes, nothing checks the count step.
+GUARD_STEP_NAME = "Test count CI guard"
+GUARD_COMMANDS = (
+    "python -m benchmarks.test_count_ci_guard --check",
+    "python -m benchmarks.test_count_ci_guard --self-test",
+)
+
 STEP = re.compile(
     r"^      - name: (?P<name>.+?)\n(?P<body>.*?)(?=^      - name: |\Z)",
     re.MULTILINE | re.DOTALL,
@@ -42,89 +56,161 @@ def steps(text: str) -> list[tuple[str, str]]:
             for match in STEP.finditer(text)]
 
 
+def _step_problems(name: str, commands: tuple[str, ...],
+                   body: str, scope: bool) -> list[str]:
+    found: list[str] = []
+    if not re.search(r"^\s+run:", body, re.MULTILINE):
+        found.append("the %s step has no run" % name)
+    if re.search(r"^\s+if:\s*(?:false|\$\{\{\s*false\s*\}\})", body,
+                 re.MULTILINE | re.IGNORECASE):
+        found.append("the %s step is disabled with if: false" % name)
+    if re.search(r"^\s+continue-on-error:\s*(?:true|\$\{\{\s*true\s*\}\})\s*$",
+                 body, re.MULTILINE | re.IGNORECASE):
+        found.append("the %s step permits failure with continue-on-error" % name)
+    lines = [line.strip() for line in body.splitlines()]
+    for command in commands:
+        if command not in lines and "run: " + command not in lines:
+            found.append("the %s step is missing the exact command %r"
+                         % (name, command))
+    if scope:
+        condition = re.search(r"^\s+if:\s*(?P<value>.*?)\s*$", body, re.MULTILINE)
+        if condition is None:
+            found.append(
+                "the %s step is missing its if: scope; the count is recorded on "
+                "Linux, so the scope must be %r" % (name, ALLOWED_IF))
+        elif condition.group("value") != ALLOWED_IF:
+            found.append(
+                "the %s step is scoped by %r; the count is recorded on Linux, "
+                "so the scope must be %r"
+                % (name, condition.group("value"), ALLOWED_IF))
+    return found
+
+
 def count_problems(text: str) -> list[str]:
     """Why the workflow does not contain one live, fail-closed count step."""
     found: list[str] = []
-    matches = [body for name, body in steps(text) if name == STEP_NAME]
-    if not matches:
-        return ["the recorded test count step is missing"]
-    if len(matches) > 1:
+
+    # The count step itself.
+    count_matches = [body for n, body in steps(text) if n == STEP_NAME]
+    if not count_matches:
+        found.append("the recorded test count step is missing")
+        return found
+    if len(count_matches) > 1:
         found.append("the recorded test count step appears more than once")
-    body = matches[0]
-    if not re.search(r"^\s+run:", body, re.MULTILINE):
-        found.append("the recorded test count step has no run")
-    if re.search(r"^\s+if:\s*(?:false|\$\{\{\s*false\s*\}\})", body,
-                 re.MULTILINE | re.IGNORECASE):
-        found.append("the recorded test count step is disabled with if: false")
-    else:
-        condition = re.search(r"^\s+if:\s*(?P<value>.*?)\s*$", body, re.MULTILINE)
-        if condition and condition.group("value") != ALLOWED_IF:
-            found.append(
-                "the recorded test count step is scoped by %r; the count is recorded on "
-                "Linux, so the scope must be %r or absent"
-                % (condition.group("value"), ALLOWED_IF)
-            )
-    if re.search(r"^\s+continue-on-error:\s*(?:true|\$\{\{\s*true\s*\}\})\s*$",
-                 body, re.MULTILINE | re.IGNORECASE):
-        found.append("the recorded test count step permits failure with continue-on-error")
-    # The command may stand on its own line in a run block, or follow ``run:``
-    # inline; both forms run it, and a chained command runs something else.
-    lines = [line.strip() for line in body.splitlines()]
-    for command in COMMANDS:
-        if command not in lines and "run: " + command not in lines:
-            found.append("the recorded test count step is missing the exact command %r"
-                         % command)
+    found.extend(_step_problems(STEP_NAME, COMMANDS, count_matches[0], True))
+
+    # The guard step that runs this guard.
+    guard_matches = [body for n, body in steps(text) if n == GUARD_STEP_NAME]
+    if not guard_matches:
+        found.append("the test count CI guard step is missing")
+        return found
+    if len(guard_matches) > 1:
+        found.append("the test count CI guard step appears more than once")
+    found.extend(_step_problems(GUARD_STEP_NAME, GUARD_COMMANDS,
+                               guard_matches[0], False))
+
     return found
 
 
 def self_test() -> list[str]:
     """Prove the guard rejects the silent-removal shapes it claims to catch."""
     found: list[str] = []
-    valid = (
-        "      - name: Other\n"
-        "        run: echo other\n"
+
+    def accepts(label: str, text: str) -> None:
+        problems = count_problems(text)
+        if problems:
+            found.append("%s is rejected: %r" % (label, problems))
+
+    def catches(label: str, text: str, needle: str) -> None:
+        problems = count_problems(text)
+        if not any(needle in problem for problem in problems):
+            found.append("%s is not named as a problem; got %r"
+                         % (label, problems))
+
+    count_step = (
         "      - name: %s\n"
         "        if: %s\n"
         "        run: %s\n"
     ) % (STEP_NAME, ALLOWED_IF, COMMANDS[0])
-    if count_problems(valid):
-        found.append("a valid count step is rejected: %r" % count_problems(valid))
-    if not count_problems(valid.replace("      - name: %s\n" % STEP_NAME, "")):
-        found.append("a removed count step is accepted")
-    renamed = valid.replace(STEP_NAME, "Count (renamed)")
-    if not count_problems(renamed):
-        found.append("a renamed count step is accepted")
-    commented = valid.replace(
-        "        run: " + COMMANDS[0],
-        "        run: |\n          # " + COMMANDS[0],
-    )
-    if not any("exact command" in problem for problem in count_problems(commented)):
-        found.append("a commented-out count command is accepted")
-    disabled = valid.replace(
-        "      - name: %s\n" % STEP_NAME,
-        "      - name: %s\n        if: false\n" % STEP_NAME,
-    )
-    if not any("if: false" in problem for problem in count_problems(disabled)):
-        found.append("a count step disabled with if: false is accepted")
-    tolerant = valid.replace(
-        "      - name: %s\n" % STEP_NAME,
-        "      - name: %s\n        continue-on-error: true\n" % STEP_NAME,
-    )
-    if not any("continue-on-error" in problem for problem in count_problems(tolerant)):
-        found.append("a count step with continue-on-error: true is accepted")
-    no_run = valid.replace("        run: %s\n" % COMMANDS[0], "")
-    if not any("no run" in problem for problem in count_problems(no_run)):
-        found.append("a count step without a run is accepted")
-    duplicated = valid + valid.split("      - name: Other\n", 1)[1]
-    if not any("more than once" in problem for problem in count_problems(duplicated)):
-        found.append("a duplicated count step is accepted")
-    rescoped = valid.replace(ALLOWED_IF, "runner.os == 'Windows'")
-    if not any("scoped by" in problem for problem in count_problems(rescoped)):
-        found.append("a count step moved off the Linux leg is accepted")
-    unconditional_pass = valid.replace(COMMANDS[0], COMMANDS[0] + " || true")
-    if not any("exact command" in problem
-               for problem in count_problems(unconditional_pass)):
-        found.append("a count command that cannot fail is accepted")
+    guard_step = (
+        "      - name: %s\n"
+        "        run: |\n"
+        "          %s\n"
+        "          %s\n"
+    ) % (GUARD_STEP_NAME, GUARD_COMMANDS[0], GUARD_COMMANDS[1])
+    other_step = "      - name: Other\n        run: echo other\n"
+    both = other_step + count_step + guard_step
+
+    # The controls that must pass: both steps present, complete and fail-closed.
+    accepts("the committed shape", both)
+
+    # Each step can go on its own, and removing the guard name line can leave
+    # the guard's body behind, so test both removal shapes.
+    catches("a removed count step", other_step + guard_step,
+            "the recorded test count step is missing")
+    catches("a removed guard step", other_step + count_step,
+            "the test count CI guard step is missing")
+    catches("a removed guard name line",
+            (other_step + count_step
+             + guard_step.replace("      - name: %s\n" % GUARD_STEP_NAME, "")),
+            "the test count CI guard step is missing")
+
+    # Count step removals and weakenings.
+    catches("a renamed count step",
+            both.replace(STEP_NAME, "Count (renamed)"),
+            "the recorded test count step is missing")
+    catches("a commented-out count command",
+            both.replace("        run: " + COMMANDS[0],
+                         "        run: |\n          # " + COMMANDS[0]),
+            "exact command")
+    catches("a count step disabled with if: false",
+            both.replace("      - name: %s\n" % STEP_NAME,
+                         "      - name: %s\n        if: false\n" % STEP_NAME),
+            "if: false")
+    catches("a count step with continue-on-error: true",
+            both.replace("      - name: %s\n" % STEP_NAME,
+                         "      - name: %s\n        continue-on-error: true\n" % STEP_NAME),
+            "continue-on-error")
+    catches("a count step without a run",
+            both.replace("        run: %s\n" % COMMANDS[0], ""),
+            "no run")
+    catches("a duplicated count step",
+            other_step + count_step + count_step + guard_step,
+            "the recorded test count step appears more than once")
+    catches("a count step moved off the Linux leg",
+            both.replace(ALLOWED_IF, "runner.os == 'Windows'"),
+            "scoped by")
+    catches("a count step with no scope line",
+            both.replace("        if: %s\n" % ALLOWED_IF, ""),
+            "missing its if:")
+    catches("a count command that cannot fail",
+            both.replace(COMMANDS[0], COMMANDS[0] + " || true"),
+            "exact command")
+
+    # Guard step removals and weakenings.
+    catches("a renamed guard step",
+            both.replace(GUARD_STEP_NAME, "Guard (renamed)"),
+            "the test count CI guard step is missing")
+    catches("a commented-out guard command",
+            both.replace("          " + GUARD_COMMANDS[0],
+                         "          # " + GUARD_COMMANDS[0]),
+            "exact command")
+    catches("a guard step disabled with if: false",
+            both.replace("      - name: %s\n" % GUARD_STEP_NAME,
+                         "      - name: %s\n        if: false\n" % GUARD_STEP_NAME),
+            "if: false")
+    catches("a guard step with continue-on-error: true",
+            both.replace("      - name: %s\n" % GUARD_STEP_NAME,
+                         "      - name: %s\n        continue-on-error: true\n" % GUARD_STEP_NAME),
+            "continue-on-error")
+    catches("a guard step without a run",
+            both.replace("        run: |\n          %s\n          %s\n"
+                         % (GUARD_COMMANDS[0], GUARD_COMMANDS[1]), ""),
+            "no run")
+    catches("a duplicated guard step",
+            other_step + count_step + guard_step + guard_step,
+            "the test count CI guard step appears more than once")
+
     return found
 
 
