@@ -86,5 +86,7 @@ jobs:
         if: runner.os == 'Linux'
         run: python -m benchmarks.test_count --check
 
+      # The same command the count recorder runs, so CI and the recorded count
+      # cover the same tests.
       - name: Test suite
-        run: python -m pytest -q
+        run: python -m pytest tests -q

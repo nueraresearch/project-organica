@@ -31,7 +31,8 @@ tamper that removes a trigger leaves nothing behind to notice the removal.
 The same holds for the two steps around the checks: ``Install`` and
 ``Test suite``. A suite step that stops running pytest, or an install step
 that stops installing the package, leaves the count with nothing to compare
-against, and every guard above it still passes.
+against, and every guard above it still passes. The suite step must run
+``python -m pytest tests -q``, the command the recorder runs.
 
 The guard is intentionally standard-library only. It reads the workflow as text
 and matches the YAML step block without importing a YAML parser.
@@ -75,7 +76,8 @@ INSTALL_COMMANDS = (
     'python -m pip install -e ".[dev]"',
 )
 SUITE_STEP_NAME = "Test suite"
-SUITE_COMMANDS = ("python -m pytest -q",)
+#: The command the count recorder runs, so CI and the record cover the same tests.
+SUITE_COMMANDS = ("python -m pytest tests -q",)
 
 # Every step the workflow must keep, with the commands it must run and how
 # strictly its scope is judged. A step that goes, or that stops running its
