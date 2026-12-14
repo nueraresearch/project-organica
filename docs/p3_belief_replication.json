@@ -1,0 +1,794 @@
+{
+ "question": "Does removing question generation move the belief count?",
+ "protocol": "docs/P3-QUESTION-GENERATION-PREREGISTRATION.md",
+ "protocol_section": "Addendum A, section A.4 (frozen 2026-12-14)",
+ "world": "lattice_L1",
+ "stimulus_design": "L1_hub1_t3_disjoint",
+ "arms": [
+  "FULL",
+  "NO_QUESTIONS"
+ ],
+ "rotations": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "cycles": 3000,
+ "engine_seed": 20261023,
+ "primary_measure": "distinct beliefs ever formed by cycle 3000",
+ "decision_level": 0.95,
+ "bootstrap_replicates": 10000,
+ "bootstrap_seed": 20261214,
+ "floor": {
+  "per_arm": {
+   "FULL": {
+    "first": 23,
+    "second": 23,
+    "difference": 0
+   },
+   "NO_QUESTIONS": {
+    "first": 25,
+    "second": 25,
+    "difference": 0
+   }
+  },
+  "largest_difference": 1,
+  "floor": 1,
+  "rule": "larger of one item and the maximum absolute replicate difference"
+ },
+ "gates": {
+  "G1_intervention": true,
+  "G2_rotation_live": true,
+  "G3_paired_completeness": true,
+  "G4_reference_alive": true,
+  "G5_floor_measurable": true,
+  "G6_endpoint_is_the_claim": true
+ },
+ "pairs": [
+  {
+   "rotation": 0,
+   "full": 23,
+   "no_questions": 25,
+   "delta": 2
+  },
+  {
+   "rotation": 1,
+   "full": 24,
+   "no_questions": 25,
+   "delta": 1
+  },
+  {
+   "rotation": 2,
+   "full": 23,
+   "no_questions": 25,
+   "delta": 2
+  },
+  {
+   "rotation": 3,
+   "full": 23,
+   "no_questions": 25,
+   "delta": 2
+  },
+  {
+   "rotation": 4,
+   "full": 24,
+   "no_questions": 25,
+   "delta": 1
+  },
+  {
+   "rotation": 5,
+   "full": 24,
+   "no_questions": 25,
+   "delta": 1
+  },
+  {
+   "rotation": 6,
+   "full": 24,
+   "no_questions": 25,
+   "delta": 1
+  },
+  {
+   "rotation": 7,
+   "full": 24,
+   "no_questions": 25,
+   "delta": 1
+  }
+ ],
+ "primary": {
+  "mean": 1.375,
+  "low": 1.125,
+  "high": 1.75,
+  "n": 8
+ },
+ "sign": {
+  "higher": 8,
+  "lower": 0,
+  "equal": 0
+ },
+ "decomposition": [
+  {
+   "category": "beliefs",
+   "full_mean": 23.625,
+   "no_questions_mean": 25.0,
+   "delta_mean": 1.375,
+   "counted_by_m5": true
+  },
+  {
+   "category": "questions",
+   "full_mean": 10.75,
+   "no_questions_mean": 0.0,
+   "delta_mean": -10.75,
+   "counted_by_m5": true
+  },
+  {
+   "category": "theories",
+   "full_mean": 14.75,
+   "no_questions_mean": 15.75,
+   "delta_mean": 1.0,
+   "counted_by_m5": false
+  },
+  {
+   "category": "dreams",
+   "full_mean": 22.5,
+   "no_questions_mean": 19.875,
+   "delta_mean": -2.625,
+   "counted_by_m5": true
+  },
+  {
+   "category": "investigations",
+   "full_mean": 18.375,
+   "no_questions_mean": 14.5,
+   "delta_mean": -3.875,
+   "counted_by_m5": false
+  },
+  {
+   "category": "experiments",
+   "full_mean": 18.375,
+   "no_questions_mean": 14.5,
+   "delta_mean": -3.875,
+   "counted_by_m5": true
+  }
+ ],
+ "label": "BELIEFS_RISE",
+ "cells": [
+  {
+   "arm": "FULL",
+   "rotation": 0,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 23,
+    "questions": 12,
+    "theories": 14,
+    "dreams": 18,
+    "investigations": 17,
+    "experiments": 17
+   },
+   "first_reach_cycle": {
+    "beliefs": 16,
+    "questions": 55,
+    "theories": 50,
+    "dreams": 14,
+    "investigations": 45,
+    "experiments": 45
+   },
+   "m5_total": 70,
+   "m5_rate_per_100_cycles": 2.333,
+   "question_cycles": 2990,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 251.8,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "FULL",
+   "rotation": 0,
+   "replicate": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 23,
+    "questions": 12,
+    "theories": 14,
+    "dreams": 18,
+    "investigations": 17,
+    "experiments": 17
+   },
+   "first_reach_cycle": {
+    "beliefs": 16,
+    "questions": 55,
+    "theories": 50,
+    "dreams": 14,
+    "investigations": 45,
+    "experiments": 45
+   },
+   "m5_total": 70,
+   "m5_rate_per_100_cycles": 2.333,
+   "question_cycles": 2990,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 239.4,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "FULL",
+   "rotation": 1,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 24,
+    "questions": 8,
+    "theories": 14,
+    "dreams": 22,
+    "investigations": 16,
+    "experiments": 16
+   },
+   "first_reach_cycle": {
+    "beliefs": 21,
+    "questions": 18,
+    "theories": 67,
+    "dreams": 54,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 70,
+   "m5_rate_per_100_cycles": 2.333,
+   "question_cycles": 2990,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 254.2,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "FULL",
+   "rotation": 2,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 23,
+    "questions": 9,
+    "theories": 16,
+    "dreams": 22,
+    "investigations": 17,
+    "experiments": 17
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": 22,
+    "theories": 67,
+    "dreams": 41,
+    "investigations": 41,
+    "experiments": 41
+   },
+   "m5_total": 71,
+   "m5_rate_per_100_cycles": 2.367,
+   "question_cycles": 2990,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 254.4,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "FULL",
+   "rotation": 3,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 23,
+    "questions": 10,
+    "theories": 12,
+    "dreams": 24,
+    "investigations": 21,
+    "experiments": 21
+   },
+   "first_reach_cycle": {
+    "beliefs": 17,
+    "questions": 41,
+    "theories": 40,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 78,
+   "m5_rate_per_100_cycles": 2.6,
+   "question_cycles": 2990,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 231.4,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "FULL",
+   "rotation": 4,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 24,
+    "questions": 14,
+    "theories": 16,
+    "dreams": 23,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": 53,
+    "theories": 53,
+    "dreams": 54,
+    "investigations": 16,
+    "experiments": 16
+   },
+   "m5_total": 79,
+   "m5_rate_per_100_cycles": 2.633,
+   "question_cycles": 2990,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 231.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "FULL",
+   "rotation": 5,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 24,
+    "questions": 11,
+    "theories": 15,
+    "dreams": 25,
+    "investigations": 20,
+    "experiments": 20
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": 38,
+    "theories": 52,
+    "dreams": 50,
+    "investigations": 50,
+    "experiments": 50
+   },
+   "m5_total": 80,
+   "m5_rate_per_100_cycles": 2.667,
+   "question_cycles": 2989,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 230.4,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "FULL",
+   "rotation": 6,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 24,
+    "questions": 10,
+    "theories": 17,
+    "dreams": 24,
+    "investigations": 20,
+    "experiments": 20
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": 18,
+    "theories": 65,
+    "dreams": 15,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "m5_total": 78,
+   "m5_rate_per_100_cycles": 2.6,
+   "question_cycles": 2989,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 210.9,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "FULL",
+   "rotation": 7,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 24,
+    "questions": 12,
+    "theories": 14,
+    "dreams": 22,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": 42,
+    "theories": 38,
+    "dreams": 18,
+    "investigations": 51,
+    "experiments": 51
+   },
+   "m5_total": 76,
+   "m5_rate_per_100_cycles": 2.533,
+   "question_cycles": 2989,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 5,
+   "seconds": 209.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 0,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 15,
+    "investigations": 13,
+    "experiments": 13
+   },
+   "first_reach_cycle": {
+    "beliefs": 16,
+    "questions": null,
+    "theories": 49,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 53,
+   "m5_rate_per_100_cycles": 1.767,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 205.3,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 0,
+   "replicate": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 15,
+    "investigations": 13,
+    "experiments": 13
+   },
+   "first_reach_cycle": {
+    "beliefs": 16,
+    "questions": null,
+    "theories": 49,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 53,
+   "m5_rate_per_100_cycles": 1.767,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 236.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 1,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 20,
+    "investigations": 12,
+    "experiments": 12
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 67,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 57,
+   "m5_rate_per_100_cycles": 1.9,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 227.5,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 2,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 16,
+    "dreams": 20,
+    "investigations": 12,
+    "experiments": 12
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 67,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 57,
+   "m5_rate_per_100_cycles": 1.9,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 223.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 3,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 14,
+    "dreams": 21,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 14,
+    "questions": null,
+    "theories": 40,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 64,
+   "m5_rate_per_100_cycles": 2.133,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 227.8,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 4,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 20,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 53,
+    "dreams": 48,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 59,
+   "m5_rate_per_100_cycles": 1.967,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 217.1,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 5,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 22,
+    "investigations": 16,
+    "experiments": 16
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 52,
+    "dreams": 50,
+    "investigations": 50,
+    "experiments": 50
+   },
+   "m5_total": 63,
+   "m5_rate_per_100_cycles": 2.1,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 217.3,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 6,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 21,
+    "investigations": 17,
+    "experiments": 17
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 65,
+    "dreams": 18,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "m5_total": 63,
+   "m5_rate_per_100_cycles": 2.1,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 221.1,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 7,
+   "replicate": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 20,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 38,
+    "dreams": 19,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "m5_total": 59,
+   "m5_rate_per_100_cycles": 1.967,
+   "question_cycles": 0,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "seconds": 237.8,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  }
+ ],
+ "engine_version": "0.16.1",
+ "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+ "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+ "runner": "__main__"
+}

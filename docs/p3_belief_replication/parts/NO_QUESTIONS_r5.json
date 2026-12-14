@@ -1,0 +1,35 @@
+{
+ "arm": "NO_QUESTIONS",
+ "rotation": 5,
+ "replicate": false,
+ "cycles": 3000,
+ "engine_seed": 20261023,
+ "stimulus": "lattice_L1",
+ "stimulus_design": "L1_hub1_t3_disjoint",
+ "counts": {
+  "beliefs": 25,
+  "questions": 0,
+  "theories": 15,
+  "dreams": 22,
+  "investigations": 16,
+  "experiments": 16
+ },
+ "first_reach_cycle": {
+  "beliefs": 15,
+  "questions": null,
+  "theories": 52,
+  "dreams": 50,
+  "investigations": 50,
+  "experiments": 50
+ },
+ "m5_total": 63,
+ "m5_rate_per_100_cycles": 2.1,
+ "question_cycles": 0,
+ "live_beliefs_tail_min": 22,
+ "live_theories_tail_min": 4,
+ "seconds": 217.3,
+ "engine_version": "0.16.1",
+ "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+ "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+ "runner": "__main__"
+}

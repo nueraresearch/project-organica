@@ -18,6 +18,7 @@ Project Organica is a research codebase for a *developmental* machine intelligen
 - `docs/FACTS-SHEET.md` — every claim with its provenance, separated from assumptions.
 - `docs/EMERGENCE-CRITERIA.md` — what counts as emergence here, and which levels the project can currently evidence.
 - `docs/PHASE-H-PREREGISTRATION.md`, `docs/REGIME-SHIFT-PREREGISTRATION.md`, `docs/PHASE-J-ADAPTATION-PREREGISTRATION.md`, `docs/PHASE-K-PREREGISTRATION.md`, `docs/PHASE-L-PLASTICITY-COHERENCE-PREREGISTRATION.md` — the external-validity campaigns, the comparative-advantage search, and the plasticity–coherence measurement. **The protocol is committed before the run; do not edit it to match a result, amend and disclose instead.**
+- `docs/P3-QUESTION-GENERATION-PREREGISTRATION.md` — the P3 multi-seed test: does the question-generation reversal replicate across worlds, and does it extend to a held-out task? Two co-primary scores (internal development and held-out F1) and a 2×2 decision table that separates the two readings of Paper 07. **The protocol is committed before the run; do not edit it to match a result, amend and disclose instead.** **Superseded before any run:** **Addendum A (2026-12-14)** records why the held-out score cannot separate the readings, restates what Phase K's K1 ablation already answers, and replaces the design with S1 (a zero-run re-reading of K1) and S2 (a belief-count replication on `lattice_L1`, `benchmarks/p3_belief_replication.py`). The frozen §0–§12 text is unchanged and was never executed.
 - `docs/V1-FREEZE.md` — the Organica 1 freeze: what is frozen, what is not, and why it is enforced rather than declared.
 
 ## Standing rule — keep the manual current
@@ -136,6 +137,8 @@ python benchmarks/phase_k_diagnose.py --scale 4 --seeds 5   # the K3 root cause
 python benchmarks/phase_l_campaign.py --self-test   # the Phase L instrument audits
 python benchmarks/phase_l_analyze.py --results docs/phase_l_results.json
 python benchmarks/audit_trace_probe.py --cycles 60  # the audit-trace reconstruction probe
+python -m benchmarks.p3_belief_replication --measure --workers 3   # S2, P3 Addendum A (~23 min)
+python -m benchmarks.p3_belief_replication --finish --render --check
 ```
 
 The study daemon may be running against `memory.db`. Prefer read-only inspection, or work on a copy, so you do not disturb a multi-week run.
