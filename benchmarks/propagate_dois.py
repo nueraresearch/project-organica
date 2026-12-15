@@ -35,8 +35,6 @@ import difflib
 import json
 import os
 import sys
-import urllib.parse
-import urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -44,11 +42,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "benchmarks"))
 
 import zenodo_deposit as zd  # noqa: E402
-
-try:
-    import sync_software_record as ssr  # noqa: E402
-except Exception:  # pragma: no cover
-    ssr = None
+import sync_software_record as ssr  # noqa: E402
 
 PAPERS = ("01", "02", "07")
 PAPER_NAMES = {
@@ -57,38 +51,9 @@ PAPER_NAMES = {
     "07": "Paper 07 — When the Architecture's Own Theory Fails",
 }
 
-TARGETS = [
-    REPO / "papers" / "README.md",
-    REPO / "CITATION.cff",
-    REPO / "CHANGELOG.md",
-    REPO / "docs" / "USER-MANUAL.md",
-]
-
-SOFTWARE_VERSION_DOI = "10.5281/zenodo.24815247"
-SOFTWARE_CONCEPT_DOI = "10.5281/zenodo.24815245"
-
 
 def _token(env_name: str) -> str | None:
     return os.environ.get(env_name)
-
-
-def fetch_concept_doi(version_doi: str, token: str | None) -> str:
-    if ssr is not None:
-        return ssr.concept_doi_for_version(version_doi, token=token)
-    rid = version_doi.rsplit(".", 1)[-1]
-    url = "https://zenodo.org/api/records/%s" % rid
-    if token:
-        url += "?access_token=" + urllib.parse.quote(token, safe="")
-    with urllib.request.urlopen(url, timeout=30) as r:
-        rec = json.loads(r.read().decode("utf-8"))
-    cd = rec.get("conceptdoi") or rec.get("conceptDOI")
-    if not cd:
-        crid = rec.get("conceptrecid")
-        if crid:
-            cd = "10.5281/zenodo.%s" % crid
-    if not cd:
-        raise RuntimeError("no concept DOI for %s" % version_doi)
-    return cd
 
 
 def load_latest() -> dict:
@@ -101,42 +66,9 @@ def load_latest() -> dict:
         return {}
 
 
-def _deposition_id(entry) -> int | None:
-    if isinstance(entry, bool):
-        return None
-    if isinstance(entry, int):
-        return entry
-    if isinstance(entry, str):
-        try:
-            return int(entry)
-        except ValueError:
-            return None
-    if isinstance(entry, dict):
-        for k in ("deposition_id", "deposition", "id", "dep_id",
-                  "draft_id", "version_deposition"):
-            if k in entry:
-                return _deposition_id(entry[k])
-    if isinstance(entry, (list, tuple)) and entry:
-        return _deposition_id(entry[0])
-    return None
-
-
-def _concept_doi_from_tracker(pid: str, latest: dict) -> str | None:
-    entry = latest.get(pid)
-    if isinstance(entry, dict):
-        for k in ("concept_doi", "conceptDOI", "concept", "conceptDoi"):
-            if entry.get(k):
-                return str(entry[k])
-    if isinstance(entry, (list, tuple)) and len(entry) > 1 and entry[1]:
-        return str(entry[1])
-    for key in ("concept_dois", "conceptDOI", "conceptDois", "concepts"):
-        sec = latest.get(key)
-        if isinstance(sec, dict) and sec.get(pid):
-            return str(sec[pid])
-    for k in ("%s_concept_doi" % pid, "concept_doi_%s" % pid):
-        if latest.get(k):
-            return str(latest[k])
-    return None
+# Reuse the canonical helpers from sync_software_record to avoid duplication.
+_deposition_id = ssr._deposition_id
+_concept_doi_from_tracker = ssr._concept_doi_from_tracker
 
 
 def compute_dois(token: str | None) -> dict[str, tuple[str, str, str]]:
@@ -153,7 +85,7 @@ def compute_dois(token: str | None) -> dict[str, tuple[str, str, str]]:
         vdoi = "10.5281/zenodo.%s" % dep_id
         cdoi = _concept_doi_from_tracker(pid, latest)
         if not cdoi:
-            cdoi = fetch_concept_doi(vdoi, token)
+            cdoi = ssr.concept_doi_for_version(vdoi, token=token)
         # Prefer the version recorded in the local metadata file; fall back to
         # the live record, then to "latest".
         label = "latest"
@@ -168,7 +100,7 @@ def compute_dois(token: str | None) -> dict[str, tuple[str, str, str]]:
         if label == "latest":
             try:
                 status, body = zd.fetch_deposition(
-                    "https://zenodo.org", token or "", latest[pid])
+                    "https://zenodo.org", token or "", dep_id)
                 if isinstance(body, dict):
                     label = body.get("metadata", {}).get("version") or label
             except Exception:
@@ -340,8 +272,7 @@ def main(argv: list[str] | None = None) -> int:
             print("  Paper %s: version %s  concept %s  (%s)" % (pid, vdoi, cdoi, label))
 
     any_change = False
-    for rel in ["papers/README.md", "CITATION.cff", "CHANGELOG.md",
-                "docs/USER-MANUAL.md"]:
+    for rel in TRANSFORMS:
         path = REPO / rel
         old = path.read_text(encoding="utf-8")
         fn = TRANSFORMS[rel]

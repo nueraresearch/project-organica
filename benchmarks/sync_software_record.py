@@ -88,13 +88,8 @@ def _token(env_name: str) -> str | None:
 
 
 def fetch_record(doi: str, token: str | None = None) -> dict:
-    rid = zd.record_id_from_doi(doi) if hasattr(zd, "record_id_from_doi") else doi.rsplit(".", 1)[-1]
-    # zenodo_resolve has record_id_from_doi; reuse if available
-    try:
-        import zenodo_resolve as zr
-        rid = zr.record_id_from_doi(doi)
-    except Exception:
-        rid = doi.rsplit(".", 1)[-1]
+    import zenodo_resolve as zr
+    rid = zr.record_id_from_doi(doi)
     url = "https://zenodo.org/api/records/%s" % rid
     if token:
         url += "?access_token=" + urllib.parse.quote(token, safe="")

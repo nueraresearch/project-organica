@@ -105,10 +105,6 @@ def _token(env_name: str) -> str | None:
     return os.environ.get(env_name)
 
 
-def _api_url(base: str, path: str) -> str:
-    return base + path
-
-
 def _request(method: str, url: str, data: bytes | None = None,
              headers: dict | None = None, timeout: int = 120) -> tuple[int, dict | str]:
     req = urllib.request.Request(url, data=data, method=method,
@@ -220,8 +216,8 @@ def new_version_deposition(base: str, token: str, prev_dep_id: int) -> tuple[int
     return _request("POST", url)
 
 
-def load_latest_depositions() -> dict[str, int]:
-    """Load the mapping of paper ID -> latest deposition ID."""
+def load_latest_depositions() -> dict:
+    """Load the latest_depositions tracker (deposition IDs + concept DOIs)."""
     if LATEST_DEPOSITIONS_FILE.exists():
         try:
             return json.loads(LATEST_DEPOSITIONS_FILE.read_text(encoding="utf-8"))
@@ -230,8 +226,8 @@ def load_latest_depositions() -> dict[str, int]:
     return {}
 
 
-def save_latest_depositions(data: dict[str, int]) -> None:
-    """Persist the mapping of paper ID -> latest deposition ID."""
+def save_latest_depositions(data: dict) -> None:
+    """Persist the latest_depositions tracker."""
     LATEST_DEPOSITIONS_FILE.parent.mkdir(parents=True, exist_ok=True)
     LATEST_DEPOSITIONS_FILE.write_text(
         json.dumps(data, indent=2), encoding="utf-8")
@@ -637,8 +633,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="after publishing papers, propagate the new paper "
                              "DOIs into papers/README.md, CITATION.cff, "
                              "CHANGELOG.md and docs/USER-MANUAL.md "
-                             "(preview; combine with --apply via the standalone "
-                             "module to write)")
+                             "(applies automatically; runs the standalone "
+                             "module with --apply)")
     parser.add_argument("--verify", action="store_true",
                         help="audit live Zenodo records: published DOIs, file "
                              "checksums, metadata, and software-record "
@@ -829,10 +825,17 @@ def main(argv: list[str] | None = None) -> int:
             sys.path.insert(0, str(REPO / "benchmarks"))
             import sync_software_record as ssr
             latest = load_latest_depositions()
+            # Prefer concept DOIs already stored in the tracker (offline);
+            # fall back to a live fetch for any paper missing one.
             concept_dois = []
-            for pid, dep_id in sorted(latest.items()):
-                cd = ssr.concept_doi_for_version(
-                    "10.5281/zenodo.%s" % dep_id, token=token)
+            tracker_cds = latest.get("concept_dois") or {}
+            paper_ids = [p for p in ("01", "02", "07") if p in latest]
+            for pid in paper_ids:
+                cd = tracker_cds.get(pid)
+                if not cd:
+                    dep_id = latest[pid]
+                    cd = ssr.concept_doi_for_version(
+                        "10.5281/zenodo.%s" % dep_id, token=token)
                 concept_dois.append(cd)
             res = ssr.sync(concept_dois, token, publish=args.publish)
             print(json.dumps(res, indent=2))
