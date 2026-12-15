@@ -194,7 +194,8 @@ def _seeds_outside_docs() -> tuple[int, dict[str, list[int]]]:
     makes the check only as wide as one directory. This pass measures that width instead
     of assuming it.
     """
-    skip = {".venv", ".scratch", ".git", "artifacts", "__pycache__", ".pytest_cache"}
+    skip = {".venv", ".scratch", ".git", "artifacts", "__pycache__", ".pytest_cache",
+            "zenodo-upload"}
     scanned, found = 0, {}
     for path in sorted(ROOT.rglob("*.json")):
         rel = path.relative_to(ROOT)
