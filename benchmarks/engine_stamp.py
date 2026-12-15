@@ -84,6 +84,7 @@ DERIVED = {
     "research_accountability.py",  # renders the findings and dashboard from the registry
     "research_registry.py",  # writes the question registry itself
     "test_count.py",  # records the suite's own counts
+    "zenodo_deposit.py",  # deployment tool: writes deployment/verification records, runs no engine
     "c1_c9_preflight.py",  # read-only audit of C1-C9; runs no engine
     "self_sourced_reference.py",  # derives the reference from three committed artifacts
     "a1_gate_readiness.py",  # read-only gate contract and readiness audit; runs no engine
