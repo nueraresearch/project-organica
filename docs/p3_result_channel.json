@@ -1,0 +1,1942 @@
+{
+ "question": "Does the belief rise pass through the experiment-result channel?",
+ "protocol": "docs/P3-RESULT-CHANNEL-PREREGISTRATION.md",
+ "protocol_frozen": "2026-12-14",
+ "prereg_sha256": "04b919a60695176b40ef1987187a803aa7d52496c651c02b81a2d4f76e73b58b",
+ "world": "lattice_L1",
+ "stimulus_design": "L1_hub1_t3_disjoint",
+ "arms": [
+  "NO_QUESTIONS",
+  "NO_QUESTIONS_EXECUTES",
+  "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+  "NO_QUESTIONS_EXECUTES_NO_PROMOTION"
+ ],
+ "reference": "NO_QUESTIONS",
+ "live": "NO_QUESTIONS_EXECUTES",
+ "rotations": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "cycles": 3000,
+ "engine_seed": 20261023,
+ "primary_measure": "distinct beliefs ever formed by cycle 3000",
+ "decision_level": 0.95,
+ "bootstrap_replicates": 10000,
+ "bootstrap_seed": 20261214,
+ "floor": {
+  "per_arm": {
+   "NO_QUESTIONS": {
+    "first": 25,
+    "second": 25,
+    "difference": 0
+   },
+   "NO_QUESTIONS_EXECUTES": {
+    "first": 33,
+    "second": 33,
+    "difference": 0
+   },
+   "NO_QUESTIONS_EXECUTES_NO_EVENTS": {
+    "first": 25,
+    "second": 25,
+    "difference": 0
+   },
+   "NO_QUESTIONS_EXECUTES_NO_PROMOTION": {
+    "first": 33,
+    "second": 33,
+    "difference": 0
+   }
+  },
+  "largest_difference": 1,
+  "floor": 1,
+  "rule": "larger of one item and the maximum absolute replicate difference"
+ },
+ "gates": {
+  "G1_intervention_live": true,
+  "G2_single_variable": true,
+  "G3_rotation_live": true,
+  "G4_reference_reproduced": true,
+  "G5_floor_measurable": true,
+  "G6_endpoint_is_the_claim": true
+ },
+ "reachability": {
+  "arm": "NO_QUESTIONS",
+  "experiments_executed": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "experiment_result_rows": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reached": false,
+  "why": "SleepService.run() selects experiments (sleep.py:347) and never calls execute_experiments(); the only caller is organica/environment.py:216, which the daemon does not use."
+ },
+ "contrasts": {
+  "dose": {
+   "route": "making the result channel live",
+   "base": "NO_QUESTIONS",
+   "treatment": "NO_QUESTIONS_EXECUTES",
+   "pairs": [
+    {
+     "rotation": 0,
+     "base": 25,
+     "treatment": 33,
+     "delta": 8
+    },
+    {
+     "rotation": 1,
+     "base": 25,
+     "treatment": 32,
+     "delta": 7
+    },
+    {
+     "rotation": 2,
+     "base": 25,
+     "treatment": 32,
+     "delta": 7
+    },
+    {
+     "rotation": 3,
+     "base": 25,
+     "treatment": 32,
+     "delta": 7
+    },
+    {
+     "rotation": 4,
+     "base": 25,
+     "treatment": 33,
+     "delta": 8
+    },
+    {
+     "rotation": 5,
+     "base": 25,
+     "treatment": 33,
+     "delta": 8
+    },
+    {
+     "rotation": 6,
+     "base": 25,
+     "treatment": 33,
+     "delta": 8
+    },
+    {
+     "rotation": 7,
+     "base": 25,
+     "treatment": 33,
+     "delta": 8
+    }
+   ],
+   "interval": {
+    "mean": 7.625,
+    "low": 7.25,
+    "high": 7.875,
+    "n": 8
+   },
+   "class": "COSTS",
+   "sign": {
+    "higher": 8,
+    "lower": 0,
+    "equal": 0
+   }
+  },
+  "store": {
+   "route": "the experiment_result event row",
+   "base": "NO_QUESTIONS_EXECUTES",
+   "treatment": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "pairs": [
+    {
+     "rotation": 0,
+     "base": 33,
+     "treatment": 25,
+     "delta": -8
+    },
+    {
+     "rotation": 1,
+     "base": 32,
+     "treatment": 25,
+     "delta": -7
+    },
+    {
+     "rotation": 2,
+     "base": 32,
+     "treatment": 25,
+     "delta": -7
+    },
+    {
+     "rotation": 3,
+     "base": 32,
+     "treatment": 25,
+     "delta": -7
+    },
+    {
+     "rotation": 4,
+     "base": 33,
+     "treatment": 25,
+     "delta": -8
+    },
+    {
+     "rotation": 5,
+     "base": 33,
+     "treatment": 25,
+     "delta": -8
+    },
+    {
+     "rotation": 6,
+     "base": 33,
+     "treatment": 25,
+     "delta": -8
+    },
+    {
+     "rotation": 7,
+     "base": 33,
+     "treatment": 25,
+     "delta": -8
+    }
+   ],
+   "interval": {
+    "mean": -7.625,
+    "low": -7.875,
+    "high": -7.25,
+    "n": 8
+   },
+   "class": "ADDS",
+   "sign": {
+    "higher": 0,
+    "lower": 8,
+    "equal": 0
+   }
+  },
+  "promotion": {
+   "route": "the result handler's candidate writes",
+   "base": "NO_QUESTIONS_EXECUTES",
+   "treatment": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "pairs": [
+    {
+     "rotation": 0,
+     "base": 33,
+     "treatment": 33,
+     "delta": 0
+    },
+    {
+     "rotation": 1,
+     "base": 32,
+     "treatment": 32,
+     "delta": 0
+    },
+    {
+     "rotation": 2,
+     "base": 32,
+     "treatment": 32,
+     "delta": 0
+    },
+    {
+     "rotation": 3,
+     "base": 32,
+     "treatment": 32,
+     "delta": 0
+    },
+    {
+     "rotation": 4,
+     "base": 33,
+     "treatment": 33,
+     "delta": 0
+    },
+    {
+     "rotation": 5,
+     "base": 33,
+     "treatment": 33,
+     "delta": 0
+    },
+    {
+     "rotation": 6,
+     "base": 33,
+     "treatment": 33,
+     "delta": 0
+    },
+    {
+     "rotation": 7,
+     "base": 33,
+     "treatment": 33,
+     "delta": 0
+    }
+   ],
+   "interval": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "n": 8
+   },
+   "class": "NONE",
+   "sign": {
+    "higher": 0,
+    "lower": 0,
+    "equal": 8
+   }
+  }
+ },
+ "s2_reproduction": {
+  "source": "docs/p3_belief_replication.json",
+  "rotation_beliefs": [
+   25,
+   25,
+   25,
+   25,
+   25,
+   25,
+   25,
+   25
+  ],
+  "s2_beliefs": [
+   25,
+   25,
+   25,
+   25,
+   25,
+   25,
+   25,
+   25
+  ],
+  "equal": true
+ },
+ "decomposition": [
+  {
+   "category": "beliefs",
+   "counted_by_m5": true,
+   "NO_QUESTIONS": 25.0,
+   "NO_QUESTIONS_EXECUTES": 32.625,
+   "NO_QUESTIONS_EXECUTES_NO_EVENTS": 25.0,
+   "NO_QUESTIONS_EXECUTES_NO_PROMOTION": 32.625
+  },
+  {
+   "category": "questions",
+   "counted_by_m5": true,
+   "NO_QUESTIONS": 0.0,
+   "NO_QUESTIONS_EXECUTES": 0.0,
+   "NO_QUESTIONS_EXECUTES_NO_EVENTS": 0.0,
+   "NO_QUESTIONS_EXECUTES_NO_PROMOTION": 0.0
+  },
+  {
+   "category": "theories",
+   "counted_by_m5": false,
+   "NO_QUESTIONS": 15.75,
+   "NO_QUESTIONS_EXECUTES": 12.625,
+   "NO_QUESTIONS_EXECUTES_NO_EVENTS": 15.75,
+   "NO_QUESTIONS_EXECUTES_NO_PROMOTION": 12.625
+  },
+  {
+   "category": "dreams",
+   "counted_by_m5": true,
+   "NO_QUESTIONS": 19.875,
+   "NO_QUESTIONS_EXECUTES": 22.875,
+   "NO_QUESTIONS_EXECUTES_NO_EVENTS": 19.875,
+   "NO_QUESTIONS_EXECUTES_NO_PROMOTION": 22.875
+  },
+  {
+   "category": "investigations",
+   "counted_by_m5": false,
+   "NO_QUESTIONS": 14.5,
+   "NO_QUESTIONS_EXECUTES": 18.0,
+   "NO_QUESTIONS_EXECUTES_NO_EVENTS": 14.5,
+   "NO_QUESTIONS_EXECUTES_NO_PROMOTION": 18.0
+  },
+  {
+   "category": "experiments",
+   "counted_by_m5": true,
+   "NO_QUESTIONS": 14.5,
+   "NO_QUESTIONS_EXECUTES": 18.0,
+   "NO_QUESTIONS_EXECUTES_NO_EVENTS": 14.5,
+   "NO_QUESTIONS_EXECUTES_NO_PROMOTION": 18.0
+  }
+ ],
+ "label": "CHANNEL_ADDS_BELIEFS",
+ "cells": [
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 0,
+   "replicate": false,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 15,
+    "investigations": 13,
+    "experiments": 13
+   },
+   "first_reach_cycle": {
+    "beliefs": 16,
+    "questions": null,
+    "theories": 49,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 53,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 415449
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 264.9,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 0,
+   "replicate": true,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 15,
+    "investigations": 13,
+    "experiments": 13
+   },
+   "first_reach_cycle": {
+    "beliefs": 16,
+    "questions": null,
+    "theories": 49,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 53,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 415449
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 277.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 1,
+   "replicate": false,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 20,
+    "investigations": 12,
+    "experiments": 12
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 67,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 57,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 424273
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 265.8,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 2,
+   "replicate": false,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 16,
+    "dreams": 20,
+    "investigations": 12,
+    "experiments": 12
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 67,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 57,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 415422
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 264.9,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 3,
+   "replicate": false,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 14,
+    "dreams": 21,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 14,
+    "questions": null,
+    "theories": 40,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 64,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 429464
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 272.1,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 4,
+   "replicate": false,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 20,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 53,
+    "dreams": 48,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 59,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 426762
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 274.9,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 5,
+   "replicate": false,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 22,
+    "investigations": 16,
+    "experiments": 16
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 52,
+    "dreams": 50,
+    "investigations": 50,
+    "experiments": 50
+   },
+   "m5_total": 63,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 437162
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 274.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 6,
+   "replicate": false,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 21,
+    "investigations": 17,
+    "experiments": 17
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 65,
+    "dreams": 18,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "m5_total": 63,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 428372
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 284.5,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS",
+   "rotation": 7,
+   "replicate": false,
+   "executes": false,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 20,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 38,
+    "dreams": 19,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "m5_total": 59,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 0,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 427338
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 281.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 0,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 20,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 23,
+    "dreams": 27,
+    "investigations": 27,
+    "experiments": 27
+   },
+   "m5_total": 71,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 615382
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 469.1,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 0,
+   "replicate": true,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 20,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 23,
+    "dreams": 27,
+    "investigations": 27,
+    "experiments": 27
+   },
+   "m5_total": 71,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 615382
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 527.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 1,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 32,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 25,
+    "investigations": 17,
+    "experiments": 17
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 21,
+    "dreams": 36,
+    "investigations": 36,
+    "experiments": 36
+   },
+   "m5_total": 74,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 631166
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 520.2,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 2,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 32,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 23,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 21,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 70,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 6,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 589778
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 509.8,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 3,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 32,
+    "questions": 0,
+    "theories": 14,
+    "dreams": 23,
+    "investigations": 20,
+    "experiments": 20
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 20,
+    "dreams": 30,
+    "investigations": 30,
+    "experiments": 30
+   },
+   "m5_total": 75,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 622200
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 611.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 4,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 23,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 19,
+    "dreams": 34,
+    "investigations": 34,
+    "experiments": 34
+   },
+   "m5_total": 74,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 6,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 621674
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 608.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 5,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 14,
+    "dreams": 23,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 23,
+    "questions": null,
+    "theories": 23,
+    "dreams": 28,
+    "investigations": 28,
+    "experiments": 28
+   },
+   "m5_total": 74,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 6,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 637793
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 613.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 6,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 23,
+    "investigations": 20,
+    "experiments": 20
+   },
+   "first_reach_cycle": {
+    "beliefs": 20,
+    "questions": null,
+    "theories": 20,
+    "dreams": 54,
+    "investigations": 43,
+    "experiments": 43
+   },
+   "m5_total": 76,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 6,
+   "question_cycles": 0,
+   "experiments_executed": 14985,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14985,
+    "sleep": 603143
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 585.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES",
+   "rotation": 7,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 13,
+    "dreams": 23,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 18,
+    "questions": null,
+    "theories": 22,
+    "dreams": 39,
+    "investigations": 39,
+    "experiments": 39
+   },
+   "m5_total": 74,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14985,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14985,
+    "sleep": 620763
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 0,
+   "seconds": 599.3,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 0,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 15,
+    "investigations": 13,
+    "experiments": 13
+   },
+   "first_reach_cycle": {
+    "beliefs": 16,
+    "questions": null,
+    "theories": 49,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 53,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 460322
+   },
+   "result_rows_attempted": 14986,
+   "result_rows_dropped": 14986,
+   "handler_writes_dropped": 0,
+   "seconds": 536.1,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 0,
+   "replicate": true,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 15,
+    "investigations": 13,
+    "experiments": 13
+   },
+   "first_reach_cycle": {
+    "beliefs": 16,
+    "questions": null,
+    "theories": 49,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 53,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 460322
+   },
+   "result_rows_attempted": 14986,
+   "result_rows_dropped": 14986,
+   "handler_writes_dropped": 0,
+   "seconds": 359.2,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 1,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 20,
+    "investigations": 12,
+    "experiments": 12
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 67,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 57,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 469156
+   },
+   "result_rows_attempted": 14986,
+   "result_rows_dropped": 14986,
+   "handler_writes_dropped": 0,
+   "seconds": 603.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 2,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 16,
+    "dreams": 20,
+    "investigations": 12,
+    "experiments": 12
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 67,
+    "dreams": 14,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 57,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 460293
+   },
+   "result_rows_attempted": 14986,
+   "result_rows_dropped": 14986,
+   "handler_writes_dropped": 0,
+   "seconds": 627.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 3,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 14,
+    "dreams": 21,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 14,
+    "questions": null,
+    "theories": 40,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 64,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 474339
+   },
+   "result_rows_attempted": 14986,
+   "result_rows_dropped": 14986,
+   "handler_writes_dropped": 0,
+   "seconds": 635.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 4,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 20,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 53,
+    "dreams": 48,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "m5_total": 59,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 471631
+   },
+   "result_rows_attempted": 14986,
+   "result_rows_dropped": 14986,
+   "handler_writes_dropped": 0,
+   "seconds": 560.1,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 5,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 22,
+    "investigations": 16,
+    "experiments": 16
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 52,
+    "dreams": 50,
+    "investigations": 50,
+    "experiments": 50
+   },
+   "m5_total": 63,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 482033
+   },
+   "result_rows_attempted": 14986,
+   "result_rows_dropped": 14986,
+   "handler_writes_dropped": 0,
+   "seconds": 418.3,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 6,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 17,
+    "dreams": 21,
+    "investigations": 17,
+    "experiments": 17
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 65,
+    "dreams": 18,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "m5_total": 63,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14985,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 473231
+   },
+   "result_rows_attempted": 14985,
+   "result_rows_dropped": 14985,
+   "handler_writes_dropped": 0,
+   "seconds": 420.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_EVENTS",
+   "rotation": 7,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 25,
+    "questions": 0,
+    "theories": 15,
+    "dreams": 20,
+    "investigations": 14,
+    "experiments": 14
+   },
+   "first_reach_cycle": {
+    "beliefs": 15,
+    "questions": null,
+    "theories": 38,
+    "dreams": 19,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "m5_total": 59,
+   "live_beliefs_tail_min": 22,
+   "live_theories_tail_min": 4,
+   "question_cycles": 0,
+   "experiments_executed": 14985,
+   "stored_rows": {
+    "event": 24216,
+    "sleep": 472197
+   },
+   "result_rows_attempted": 14985,
+   "result_rows_dropped": 14985,
+   "handler_writes_dropped": 0,
+   "seconds": 421.8,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 0,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 20,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 19,
+    "dreams": 27,
+    "investigations": 27,
+    "experiments": 27
+   },
+   "m5_total": 71,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 544935
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 70448,
+   "seconds": 394.1,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 0,
+   "replicate": true,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 20,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 19,
+    "dreams": 27,
+    "investigations": 27,
+    "experiments": 27
+   },
+   "m5_total": 71,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 544935
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 70448,
+   "seconds": 373.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 1,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 32,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 25,
+    "investigations": 17,
+    "experiments": 17
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 21,
+    "dreams": 36,
+    "investigations": 36,
+    "experiments": 36
+   },
+   "m5_total": 74,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 559737
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 71429,
+   "seconds": 397.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 2,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 32,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 23,
+    "investigations": 15,
+    "experiments": 15
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 21,
+    "dreams": 46,
+    "investigations": 46,
+    "experiments": 46
+   },
+   "m5_total": 70,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 6,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 518671
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 71105,
+   "seconds": 393.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 3,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 32,
+    "questions": 0,
+    "theories": 14,
+    "dreams": 23,
+    "investigations": 20,
+    "experiments": 20
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 20,
+    "dreams": 30,
+    "investigations": 30,
+    "experiments": 30
+   },
+   "m5_total": 75,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 551414
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 70786,
+   "seconds": 713.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 4,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 23,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 19,
+    "questions": null,
+    "theories": 19,
+    "dreams": 34,
+    "investigations": 34,
+    "experiments": 34
+   },
+   "m5_total": 74,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 557177
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 70445,
+   "seconds": 711.0,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 5,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 14,
+    "dreams": 23,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 23,
+    "questions": null,
+    "theories": 23,
+    "dreams": 28,
+    "investigations": 28,
+    "experiments": 28
+   },
+   "m5_total": 74,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 7,
+   "question_cycles": 0,
+   "experiments_executed": 14986,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14986,
+    "sleep": 572308
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 71425,
+   "seconds": 718.7,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 6,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 12,
+    "dreams": 23,
+    "investigations": 20,
+    "experiments": 20
+   },
+   "first_reach_cycle": {
+    "beliefs": 20,
+    "questions": null,
+    "theories": 20,
+    "dreams": 54,
+    "investigations": 43,
+    "experiments": 43
+   },
+   "m5_total": 76,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 6,
+   "question_cycles": 0,
+   "experiments_executed": 14985,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14985,
+    "sleep": 532051
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 71076,
+   "seconds": 562.3,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  },
+  {
+   "arm": "NO_QUESTIONS_EXECUTES_NO_PROMOTION",
+   "rotation": 7,
+   "replicate": false,
+   "executes": true,
+   "cycles": 3000,
+   "engine_seed": 20261023,
+   "stimulus": "lattice_L1",
+   "stimulus_design": "L1_hub1_t3_disjoint",
+   "counts": {
+    "beliefs": 33,
+    "questions": 0,
+    "theories": 13,
+    "dreams": 23,
+    "investigations": 18,
+    "experiments": 18
+   },
+   "first_reach_cycle": {
+    "beliefs": 18,
+    "questions": null,
+    "theories": 18,
+    "dreams": 39,
+    "investigations": 39,
+    "experiments": 39
+   },
+   "m5_total": 74,
+   "live_beliefs_tail_min": 25,
+   "live_theories_tail_min": 6,
+   "question_cycles": 0,
+   "experiments_executed": 14985,
+   "stored_rows": {
+    "event": 24216,
+    "experiment_result": 14985,
+    "sleep": 544034
+   },
+   "result_rows_attempted": 0,
+   "result_rows_dropped": 0,
+   "handler_writes_dropped": 70777,
+   "seconds": 557.8,
+   "engine_version": "0.16.1",
+   "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+   "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+   "runner": "__main__"
+  }
+ ],
+ "engine_version": "0.16.1",
+ "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+ "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+ "runner": "__main__"
+}
