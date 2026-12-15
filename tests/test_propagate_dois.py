@@ -7,6 +7,8 @@ documentation is never touched.  Network access is avoided by monkeypatching
 
 from __future__ import annotations
 
+LAYER = "static"  # benchmarks/test_layers.py: temp-dir copies only; runs no engine
+
 import sys
 from pathlib import Path
 
