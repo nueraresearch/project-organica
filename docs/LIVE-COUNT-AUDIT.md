@@ -2,6 +2,8 @@
 
 **Date:** 2026-11-15
 
+**Registry count refreshed:** 2026-12-15
+
 **Status:** `AUDIT — THREE STALE LIVE COUNTS CORRECTED, ONE ALREADY FIXED, ONE GUARD ADDED`
 
 **Scope:** prose figures in `CHANGELOG.md` and `docs/*.md` that quote a **live count** — a quantity that grows
@@ -27,16 +29,18 @@ question, decision, module, test or document; compare each number against its li
 surviving mismatch by **where the line sits** — inside a dated revision-log row (a snapshot of that date, and by
 this repo's convention left as written) or in undated prose that a reader takes as current.
 
-Live sources and their values on this date:
+Live sources and their values on this date (2026-11-15):
 
 | Source | Quantity | Value |
 | --- | --- | ---: |
 | `docs/decisions.json` | decisions (19 ADOPTED, 1 WITHDRAWN, 5 PENDING, after the 2026-11-15 disposition) | **25** |
-| `docs/research_question_registry.json` | questions (18 closed, 32 open, 2 retired, 6 future) | **58** |
+| `docs/research_question_registry.json` | questions (16 closed, 32 open, 2 retired, 6 future) | **56** |
 | `docs/stage_b_protocol.json` | `disjoint_proved_against` artifacts | **228** |
 | `docs/stage_b_protocol.json` | `consumed_total` seeds | **1,668** |
 | `tests/test_*.py` | test modules | **247** |
 | `docs/*.md` | documents | **385** |
+
+**Refreshed 2026-12-15:** `docs/research_question_registry.json` now holds **58** questions (18 closed, 32 open, 2 retired, 6 future). The other values above remain the 2026-11-15 snapshot.
 
 ## Findings
 
