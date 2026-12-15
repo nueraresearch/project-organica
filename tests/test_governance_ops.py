@@ -189,7 +189,7 @@ def test_an_overdue_portfolio_review_is_reported():
 
 def test_decision_classes_can_be_summarized():
     counts = go.class_counts(_ops())
-    assert sum(counts.values()) == 37
+    assert sum(counts.values()) == 39
     assert counts["governance"] >= 1
 
 
