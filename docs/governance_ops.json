@@ -136,7 +136,7 @@
       "decision:DECISION-0X-ENGINEERING-CHARTER": {
         "docs/0X-ENGINEERING-CHARTER.md": "a76d074b418450a48cc1aaafdde1f7ea0442846d7d175225fee456248104c73b",
         "ROADMAP.md": "4cfa17c36335db7f0c139654a0e38fc0fa2eeb439fa7eedcfcb58ae17e4971d6",
-        "CHANGELOG.md": "5fb31b58c000e87b37932002b50be255b32b44b12f24e69f59c7f7ccf1b21057"
+        "CHANGELOG.md": "4f637b33eee2a7c63f11ff61a9ccee3edd58e6dd105ef65f3da92a3e93d76303"
       },
       "decision:DECISION-A1-C1-CEILING": {
         "docs/A1-C1-CEILING-CONFLICT.md": "05be084f5606ef102e8c27259fd13555524fe6051274cc5ca5e55cbd18d168ac",
@@ -289,6 +289,21 @@
         "docs/tier1_preflight.json": "924cd68ac934f152b4a480d887708b19bfdeea36a1463ec956a450a73424a729",
         "docs/engine_pin.json": "2f9579bff6a943544a5ec1416264577bc2e714daa7da0dfb5797ee381efd4586"
       },
+      "decision:DECISION-GATE13-HORIZON": {
+        "docs/assertion_gap_split.json": "e2cc08cc996f3f366ba1daa620e057d577b3ee11a683a47b6cc0a66101cbcd2e",
+        "docs/ASSERTION-GAP-SPLIT.md": "126e2249766788e832ae654bd0b7f816aed570be578a38c058a70fe513c7ad38",
+        "docs/gate13_diagnostic_seeds.json": "dd1dee67c210f279cf4b4fcde73ab8cd26e693420d884026dc606dfa4d2a2356",
+        "docs/GATE13-REMEASURE.md": "d1f893038c5167692f2a8e8cef2a8756f8b0dff1a6ab58f5ceb0086dc05cbabb",
+        "docs/DECISION-GATE13-HORIZON.md": "9f48b1240d42adda9ddb679728fba3119313484810cef48d9f7feea3f4bf6186",
+        "docs/DECISION-GATE13-MEMORY.md": "a497ef2fa2676c90de00b384efe4d2674d8ec8c4a5ecaf21dc6eaec0a2c24cba"
+      },
+      "decision:DECISION-GATE13-MEMORY": {
+        "docs/assertion_gap_split.json": "e2cc08cc996f3f366ba1daa620e057d577b3ee11a683a47b6cc0a66101cbcd2e",
+        "docs/ASSERTION-GAP-SPLIT.md": "126e2249766788e832ae654bd0b7f816aed570be578a38c058a70fe513c7ad38",
+        "docs/gate13_diagnostic_seeds.json": "dd1dee67c210f279cf4b4fcde73ab8cd26e693420d884026dc606dfa4d2a2356",
+        "docs/GATE13-REMEASURE.md": "d1f893038c5167692f2a8e8cef2a8756f8b0dff1a6ab58f5ceb0086dc05cbabb",
+        "docs/DECISION-GATE13-MEMORY.md": "a497ef2fa2676c90de00b384efe4d2674d8ec8c4a5ecaf21dc6eaec0a2c24cba"
+      },
       "decision:DECISION-PERSISTENCE-INTERVENTION": {
         "docs/t1b_persistence_off_run.json": "ae218d40d6517bb244279c0108559651f1820a49ace8d847f1e72cc16d7d17ca",
         "docs/T1B-PERSISTENCE-OFF-RESULT.md": "59cd1873f6b1c24cfa6b640ac71b0564538496debb0e0a9ca7c4f1d8633c61a7",
@@ -398,7 +413,7 @@
         "docs/V2-FIRST-EXPERIMENT-PREREGISTRATION.md": "1be11d417845a69f96800548b38c4f4311b5da9937efd0390d15c737aa8b5369",
         "benchmarks/v2_first_cell_runner.py": "9d25251e66d4c31b5dd6664604664d7e5396fa19b93c68191f204afe74eb9179",
         "tests/test_v2_first_cell_runner.py": "81a76c01007f7178133c299da5b10d86bca08fce56fc78de367579a66f82701b",
-        "CHANGELOG.md": "5fb31b58c000e87b37932002b50be255b32b44b12f24e69f59c7f7ccf1b21057"
+        "CHANGELOG.md": "4f637b33eee2a7c63f11ff61a9ccee3edd58e6dd105ef65f3da92a3e93d76303"
       },
       "decision:DECISION-V2-SCOPE": {
         "docs/V2-CAPACITY-DESIGN-BRIEF.md": "75e7688fd4deabda467069d63f8b7aaa2072311af8ac287fffe3d38b604f6b50",
@@ -448,6 +463,9 @@
       },
       "prereg:V2-FIRST-EXPERIMENT-PREREGISTRATION.md": {
         "docs/V2-FIRST-EXPERIMENT-PREREGISTRATION.md": "1be11d417845a69f96800548b38c4f4311b5da9937efd0390d15c737aa8b5369"
+      },
+      "prereg:docs/ACQUISITION-EXPERIMENT-PREREGISTRATION.md": {
+        "docs/ACQUISITION-EXPERIMENT-PREREGISTRATION.md": "6ae8a9fd2d6eb232e4da5dfcbfed243aebeec195c83c3f160aee0970bdc5136b"
       },
       "prereg:docs/ADMISSION-TWO-ARM-PREREGISTRATION.md": {
         "docs/ADMISSION-TWO-ARM-PREREGISTRATION.md": "d73549a213da43024f4ff91f2eff0f9355b4b7545ffecf69336615e1f916fe82"
