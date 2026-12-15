@@ -18,11 +18,12 @@ rules at 0.16.1:
 
 The partition sums to the world-edge count.  Three readings are recorded:
 
-  * ``acquisition_horizon_shipped`` -- the pre-registered end of acquisition
-    (cycle 110) on the shipped ``MemoryService`` (temporal decay on).
-  * ``gate13_default_shipped``      -- cycle 120 on the shipped memory, which is
-    the horizon ``gate_acquisition_sufficiency`` runs to, and the rule adopted
-    in ``docs/DECISION-GATE13-MEMORY.md`` (2026-12-15).
+  * ``gate13_horizon_shipped``     -- Gate 13's adopted horizon, the pre-registered
+    end of acquisition (cycle 110), on the shipped ``MemoryService`` (temporal
+    decay on).  ``docs/DECISION-GATE13-MEMORY.md`` (2026-12-15) sets the memory
+    rule and ``docs/DECISION-GATE13-HORIZON.md`` (2026-12-15) sets the horizon.
+  * ``retired_120_horizon_shipped`` -- cycle 120 on the shipped memory, the
+    horizon Gate 13 used before ``DECISION-GATE13-HORIZON``; kept as a contrast.
   * ``observer_no_decay``           -- cycle 120 through the old gate memory
     class, ``_CountingMemoryService``.  That class inherits from
     ``ObservingMemoryService``, whose ``decay_temporal_edges`` is a no-op; it is
@@ -51,8 +52,9 @@ from benchmarks import engine_stamp                      # noqa: E402
 from benchmarks.acquisition_compositional import (       # noqa: E402
     EVENTS_PER_CYCLE, PHASE_ACQUISITION, generate_compositional_world)
 from benchmarks.acquisition_harness import (             # noqa: E402
-    SHORT_CYCLES, _CountingMemoryService, _world_compositional_edges,
-    asserted_fingerprint, gate_acquisition_sufficiency)
+    GATE13_CYCLES, SHORT_CYCLES, _CountingMemoryService,
+    _world_compositional_edges, asserted_fingerprint,
+    gate_acquisition_sufficiency)
 from benchmarks.acquisition_runner import structure_edges  # noqa: E402
 from organica.memory import MemoryService                # noqa: E402
 from organica.paths import temp_db                       # noqa: E402
@@ -95,7 +97,7 @@ def _replay_admitted(svc, precedes: dict, cooc: dict) -> set[tuple[str, str]]:
     return {(a, b) for a, b, _c in admitted[:svc.MAX_PREDICTIONS]}
 
 
-def run(seed: int = DEFAULT_SEED, cycles: int = SHORT_CYCLES,
+def run(seed: int = DEFAULT_SEED, cycles: int = GATE13_CYCLES,
         memory_cls=MemoryService) -> dict:
     world = generate_compositional_world(seed=seed, cycles=cycles)
     events_text = world["events"]
@@ -230,9 +232,9 @@ def run(seed: int = DEFAULT_SEED, cycles: int = SHORT_CYCLES,
 
 def readings(seed: int = DEFAULT_SEED) -> dict:
     out = {
-        "acquisition_horizon_shipped": run(
-            seed=seed, cycles=ACQUISITION_HORIZON, memory_cls=MemoryService),
-        "gate13_default_shipped": run(
+        "gate13_horizon_shipped": run(
+            seed=seed, cycles=GATE13_CYCLES, memory_cls=MemoryService),
+        "retired_120_horizon_shipped": run(
             seed=seed, cycles=SHORT_CYCLES, memory_cls=MemoryService),
         "observer_no_decay": run(
             seed=seed, cycles=SHORT_CYCLES, memory_cls=_CountingMemoryService),
@@ -240,8 +242,10 @@ def readings(seed: int = DEFAULT_SEED) -> dict:
     # Gate 13's own output must equal the shipped-memory reading at the gate
     # horizon, field for field on the quantities the gate reports.
     gate = gate_acquisition_sufficiency(seed=seed)
-    shipped = out["gate13_default_shipped"]
+    shipped = out["gate13_horizon_shipped"]
     out["gate_agreement"] = {
+        "gate_cycles": gate.get("cycles"),
+        "reading_cycles": shipped["cycles"],
         "gate_covered_asserted": gate["covered_asserted_edges"],
         "reading_covered_asserted": shipped["covered_asserted"],
         "gate_asserted_fingerprint": gate["asserted_fingerprint"],
@@ -250,15 +254,16 @@ def readings(seed: int = DEFAULT_SEED) -> dict:
         "gate_temporal_decay": gate.get("temporal_decay"),
         "equal": (gate["covered_asserted_edges"] == shipped["covered_asserted"]
                   and gate["asserted_fingerprint"] == shipped["asserted_fingerprint"]
-                  and gate.get("temporal_decay") is True),
+                  and gate.get("temporal_decay") is True
+                  and gate.get("cycles") == shipped["cycles"]),
     }
     return {
         "seed": seed,
         "readings": out,
         "sums_check": all(sum(r["categories"].values()) == r["world_edges"]
                           for name, r in out.items()
-                          if name in ("acquisition_horizon_shipped",
-                                      "gate13_default_shipped",
+                          if name in ("gate13_horizon_shipped",
+                                      "retired_120_horizon_shipped",
                                       "observer_no_decay")),
     }
 
@@ -271,7 +276,7 @@ def validate(artifact: dict) -> list[str]:
     if (artifact.get("readings") or {}).get("gate_agreement") != \
             recomputed["readings"]["gate_agreement"]:
         problems.append("gate_agreement does not match a fresh run")
-    for key in ("acquisition_horizon_shipped", "gate13_default_shipped",
+    for key in ("gate13_horizon_shipped", "retired_120_horizon_shipped",
                 "observer_no_decay"):
         old = (artifact.get("readings") or {}).get(key) or {}
         new = recomputed["readings"][key]

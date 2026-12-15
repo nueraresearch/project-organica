@@ -101,8 +101,13 @@ SUFFICIENCY_THRESHOLD: float = 0.50
 #: Default seed used for gate smoke-tests.
 DEFAULT_SEED: int = 20261100
 
-#: Cycles in a short diagnostic run (warmup + acquisition only).
-SHORT_CYCLES: int = 120   # covers warmup (0-19) + acquisition (20-109)
+#: Cycles in the short diagnostic run used by Gates 10-12 and the presence blocks.
+#: Its span is warmup (0-19) + acquisition (20-109) + 10 retention cycles (110-119).
+SHORT_CYCLES: int = 120
+
+#: Gate 13 reads at the pre-registered end of acquisition (cycle 110), not ten
+#: cycles into retention (docs/DECISION-GATE13-HORIZON.md, 2026-12-15).
+GATE13_CYCLES: int = PHASE_ACQUISITION[1]
 
 #: Minimum cycles for fast gate smoke-tests (warmup + a few acquisition cycles).
 FAST_CYCLES: int = 40    # warmup (0-19) + 20 acquisition cycles
@@ -540,7 +545,7 @@ def asserted_fingerprint(pairs) -> str:
 
 def gate_acquisition_sufficiency(
     seed: int = DEFAULT_SEED,
-    cycles: int = SHORT_CYCLES,
+    cycles: int = GATE13_CYCLES,
     threshold: float = SUFFICIENCY_THRESHOLD,
     max_predictions: int | None = None,
     service_cls: type | None = None,
@@ -575,7 +580,9 @@ def gate_acquisition_sufficiency(
     Since ``DECISION-GATE13-MEMORY`` (2026-12-15) the gate runs on the shipped
     ``MemoryService`` (temporal decay on), not on the observing subclass whose
     ``decay_temporal_edges`` is a no-op.  The reading is therefore the one the
-    organism itself produces.
+    organism itself produces.  Since ``DECISION-GATE13-HORIZON`` (2026-12-15)
+    the gate reads at the pre-registered end of acquisition (``GATE13_CYCLES``
+    = 110 cycles), not at the 120-cycle harness default used by Gates 10-12.
 
     If asserted coverage < threshold, the seed is flagged as
     ``acquisition_failed``.  A seed in this state MUST NOT subsequently be
@@ -666,6 +673,7 @@ def gate_acquisition_sufficiency(
 
     return {
         "passed": passed,
+        "cycles": cycles,
         "world_edges": n_world,
         "covered_asserted_edges": len(covered_asserted),
         "covered_temporal_edges": len(covered_temporal),
@@ -723,13 +731,15 @@ def gate_scratch_only(db_path: Path) -> dict:
 
 def run_all_gates(
     seed: int = DEFAULT_SEED,
-    cycles: int = SHORT_CYCLES,
+    cycles: int | None = None,
     threshold: float = SUFFICIENCY_THRESHOLD,
 ) -> dict:
     """Run all four gates in sequence; return an aggregate result.
 
     The individual gate functions each create and destroy their own scratch DB,
-    so running them in sequence is safe.
+    so running them in sequence is safe.  With ``cycles=None``, Gates 10-12 use
+    ``SHORT_CYCLES`` (120) and Gate 13 uses its adopted ``GATE13_CYCLES`` (110);
+    an explicit ``cycles`` overrides every gate.
 
     Returns
     -------
@@ -738,19 +748,21 @@ def run_all_gates(
         gates           dict[str, dict]   — per-gate result dicts
         summary         str               — human-readable one-liner
     """
+    gate_cycles = SHORT_CYCLES if cycles is None else cycles
+    gate13_cycles = GATE13_CYCLES if cycles is None else cycles
     results: dict[str, dict] = {}
 
     results["gate10_content_identity"] = gate_content_identity(
-        seed=seed, cycles=cycles
+        seed=seed, cycles=gate_cycles
     )
     results["gate11_intervention"] = gate_intervention_verification(
-        seed=seed, cycles=cycles
+        seed=seed, cycles=gate_cycles
     )
     results["gate12_removal"] = gate_removal_verification(
-        seed=seed, cycles=cycles
+        seed=seed, cycles=gate_cycles
     )
     results["gate13_sufficiency"] = gate_acquisition_sufficiency(
-        seed=seed, cycles=cycles, threshold=threshold
+        seed=seed, cycles=gate13_cycles, threshold=threshold
     )
 
     all_passed = all(r["passed"] for r in results.values())
@@ -783,8 +795,8 @@ if __name__ == "__main__":
         description="Run acquisition harness prerequisite gates."
     )
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
-    parser.add_argument("--cycles", type=int, default=SHORT_CYCLES,
-                        help="World cycles (default 120 = warmup + acquisition)")
+    parser.add_argument("--cycles", type=int, default=None,
+                        help="World cycles (default: gates 10-12 use 120, gate 13 uses 110)")
     parser.add_argument("--threshold", type=float, default=SUFFICIENCY_THRESHOLD,
                         help="Sufficiency threshold for gate 13 (default 0.50)")
     parser.add_argument("--gate", choices=["10", "11", "12", "13", "16", "all"],
@@ -801,17 +813,25 @@ if __name__ == "__main__":
             if gr.get("failure_reason"):
                 print(f"         reason: {gr['failure_reason']}")
     elif args.gate == "10":
-        r = gate_content_identity(seed=args.seed, cycles=args.cycles)
+        r = gate_content_identity(
+            seed=args.seed,
+            cycles=args.cycles if args.cycles is not None else SHORT_CYCLES)
         print(json.dumps(r, indent=2))
     elif args.gate == "11":
-        r = gate_intervention_verification(seed=args.seed, cycles=args.cycles)
+        r = gate_intervention_verification(
+            seed=args.seed,
+            cycles=args.cycles if args.cycles is not None else SHORT_CYCLES)
         print(json.dumps(r, indent=2))
     elif args.gate == "12":
-        r = gate_removal_verification(seed=args.seed, cycles=args.cycles)
+        r = gate_removal_verification(
+            seed=args.seed,
+            cycles=args.cycles if args.cycles is not None else SHORT_CYCLES)
         print(json.dumps(r, indent=2))
     elif args.gate == "13":
-        r = gate_acquisition_sufficiency(seed=args.seed, cycles=args.cycles,
-                                         threshold=args.threshold)
+        r = gate_acquisition_sufficiency(
+            seed=args.seed,
+            cycles=args.cycles if args.cycles is not None else GATE13_CYCLES,
+            threshold=args.threshold)
         print(json.dumps(r, indent=2))
     elif args.gate == "16":
         # Demonstrate the standalone gate-16 check

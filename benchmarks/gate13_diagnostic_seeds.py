@@ -1,20 +1,20 @@
-"""Gate 13 on the six diagnostic seeds under the adopted memory rule.
+"""Gate 13 on the six diagnostic seeds under the adopted memory and horizon rules.
 
-``docs/DECISION-GATE13-MEMORY.md`` (2026-12-15) fixes the rule: Gate 13 runs on
-the shipped ``MemoryService`` with temporal decay on.  This harness re-measures
-the six diagnostic preflight seeds ``20261100``-``20261105`` under that rule and
-also keeps the old observer reading (``_CountingMemoryService``, decay disabled)
-beside it, so the change is visible per seed.
+``docs/DECISION-GATE13-MEMORY.md`` (2026-12-15) fixes the memory rule: Gate 13
+runs on the shipped ``MemoryService`` with temporal decay on.
+``docs/DECISION-GATE13-HORIZON.md`` (2026-12-15) fixes the horizon: Gate 13
+reads at the pre-registered 110-cycle acquisition endpoint.  This harness
+re-measures the six diagnostic preflight seeds ``20261100``-``20261105`` under
+those rules and keeps two contrasts beside them, so the decisions are visible
+per seed:
 
-Per seed it records:
+  * the gate's own output at its adopted 110-cycle horizon (shipped memory);
+  * the shipped-memory reading at the retired 120-cycle horizon;
+  * the old observer reading (``_CountingMemoryService``, decay disabled) at
+    120 cycles, as a historical contrast.
 
-  * the gate's own output at its default 120-cycle horizon (shipped memory);
-  * the shipped-memory split at the 110-cycle acquisition horizon (from
-    ``benchmarks.assertion_gap_split``);
-  * the old observer reading as a historical contrast.
-
-The block decides nothing beyond the rule already recorded: it reports numbers,
-and ``--check`` verifies the artifact against a fresh run.
+The block decides nothing beyond the rules already recorded: it reports
+numbers, and ``--check`` verifies the artifact against a fresh run.
 
     python -m benchmarks.gate13_diagnostic_seeds --write
     python -m benchmarks.gate13_diagnostic_seeds --render
@@ -31,11 +31,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from benchmarks import engine_stamp                      # noqa: E402
-from benchmarks.assertion_gap_split import CATEGORIES, readings  # noqa: E402
+from benchmarks.acquisition_harness import (             # noqa: E402
+    GATE13_CYCLES, SHORT_CYCLES, SUFFICIENCY_THRESHOLD)
+from benchmarks.assertion_gap_split import readings      # noqa: E402
 
 ARTIFACT = ROOT / "docs" / "gate13_diagnostic_seeds.json"
 DOC = ROOT / "docs" / "GATE13-REMEASURE.md"
-DECISION = "docs/DECISION-GATE13-MEMORY.md"
+DECISION = "docs/DECISION-GATE13-HORIZON.md"
+MEMORY_DECISION = "docs/DECISION-GATE13-MEMORY.md"
 PARTS = ROOT / "docs" / "gate13_diagnostic_seeds_parts"
 SEEDS = tuple(20261100 + i for i in range(6))
 
@@ -53,8 +56,8 @@ def _row_cached(seed: int) -> dict:
 def _row(seed: int) -> dict:
     result = readings(seed)
     readings_ = result["readings"]
-    gate = readings_["gate13_default_shipped"]
-    acq = readings_["acquisition_horizon_shipped"]
+    gate = readings_["gate13_horizon_shipped"]
+    retired = readings_["retired_120_horizon_shipped"]
     observer = readings_["observer_no_decay"]
     agreement = readings_["gate_agreement"]
     return {
@@ -64,16 +67,17 @@ def _row(seed: int) -> dict:
         "gate_verdict": gate["gate13_verdict"],
         "gate_asserted_edges": gate["asserted_edges_total"],
         "gate_fingerprint": gate["asserted_fingerprint"],
-        "acquisition_asserted": acq["covered_asserted"],
-        "acquisition_coverage": acq["asserted_coverage"],
-        "acquisition_verdict": acq["gate13_verdict"],
+        "retired_asserted": retired["covered_asserted"],
+        "retired_coverage": retired["asserted_coverage"],
+        "retired_verdict": retired["gate13_verdict"],
         "observer_asserted": observer["covered_asserted"],
         "observer_coverage": observer["asserted_coverage"],
         "observer_verdict": observer["gate13_verdict"],
-        "split": acq["categories"],
-        "asserted_by_type": acq["asserted_world_edges_by_type"],
+        "split": gate["categories"],
+        "asserted_by_type": gate["asserted_world_edges_by_type"],
         "gate_agreement": agreement["equal"],
-        "replay_matches_report": acq["replay_matches_report"] and gate["replay_matches_report"],
+        "replay_matches_report": (gate["replay_matches_report"]
+                                  and retired["replay_matches_report"]),
     }
 
 
@@ -89,31 +93,36 @@ def build(workers: int = 1, fresh: bool = False) -> dict:
         rows = [_row_cached(seed) for seed in SEEDS]
     rules = {
         "gate13_memory": "_GateMemoryService (shipped MemoryService, temporal decay on)",
-        "gate13_threshold": 0.5,
-        "gate13_cycles": 120,
-        "acquisition_horizon_cycles": 110,
+        "gate13_threshold": SUFFICIENCY_THRESHOLD,
+        "gate13_cycles": GATE13_CYCLES,
+        "retired_gate13_cycles": SHORT_CYCLES,
         "observer_contrast_memory": "_CountingMemoryService (decay no-op)",
+        "observer_contrast_cycles": SHORT_CYCLES,
         "prediction_min_count": 5,
         "prediction_cooccurrence_floor": 35,
         "max_predictions": 112,
     }
     return {
-        "reading": "Gate 13 on the six diagnostic seeds under DECISION-GATE13-MEMORY",
+        "reading": "Gate 13 on the six diagnostic seeds under DECISION-GATE13-MEMORY and DECISION-GATE13-HORIZON",
         "decision": DECISION,
+        "memory_decision": MEMORY_DECISION,
         "seeds": list(SEEDS),
         "rules": rules,
         "rows": rows,
         "summary": {
             "n": len(rows),
             "world_edges": 112,
+            "gate_cycles": GATE13_CYCLES,
+            "retired_cycles": SHORT_CYCLES,
             "gate_pass_shipped": sum(1 for r in rows if r["gate_verdict"] == "PASS"),
-            "gate_pass_observer": sum(1 for r in rows if r["observer_verdict"] == "PASS"),
-            "acquisition_pass_shipped": sum(
-                1 for r in rows if r["acquisition_verdict"] == "PASS"),
+            "retired_pass_shipped": sum(
+                1 for r in rows if r["retired_verdict"] == "PASS"),
+            "gate_pass_observer": sum(
+                1 for r in rows if r["observer_verdict"] == "PASS"),
             "gate_mean_coverage": round(
                 sum(r["gate_coverage"] for r in rows) / len(rows), 6),
-            "acquisition_mean_coverage": round(
-                sum(r["acquisition_coverage"] for r in rows) / len(rows), 6),
+            "retired_mean_coverage": round(
+                sum(r["retired_coverage"] for r in rows) / len(rows), 6),
             "observer_mean_coverage": round(
                 sum(r["observer_coverage"] for r in rows) / len(rows), 6),
             "asserted_via_prediction_total": sum(
@@ -148,38 +157,54 @@ def render(artifact: dict) -> str:
         "Generated from `docs/gate13_diagnostic_seeds.json` by "
         "`python -m benchmarks.gate13_diagnostic_seeds --render`. Do not edit by hand.",
         "",
-        "Decision: `%s` (2026-12-15). Gate 13 runs on the shipped memory, temporal "
-        "decay on, at the frozen 0.50 threshold." % artifact["decision"],
+        "Decisions: `%s` (2026-12-15) sets Gate 13's horizon to the pre-registered "
+        "110-cycle acquisition endpoint; `%s` (2026-12-15) sets its memory to the "
+        "shipped `MemoryService`, temporal decay on. Threshold 0.50."
+        % (artifact["decision"], artifact["memory_decision"]),
         "",
-        "Build `0.16.1`; compositional acquisition world; world edges 112; gate horizon "
-        "120 cycles; acquisition horizon 110 cycles.",
+        "Build `0.16.1`; compositional acquisition world; world edges 112; adopted "
+        "gate horizon %d cycles (pre-registered acquisition endpoint); retired "
+        "contrast horizon %d cycles; observer contrast %d cycles."
+        % (summary["gate_cycles"], summary["retired_cycles"],
+           summary["retired_cycles"]),
         "",
-        "| Seed | Gate asserted (shipped, 120) | Gate verdict | Split asserted, 110 | Split lost: co-occurrence floor | Old observer asserted (120) | Old observer verdict |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| Seed | Gate asserted (shipped, 110) | Gate verdict | Lost: co-occurrence floor | Retired asserted (shipped, 120) | Retired verdict | Old observer asserted (120) | Old observer verdict |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for row in artifact["rows"]:
         lines.append(
-            "| %d | %d / 112 = %.1f %% | %s | %d | %d | %d / 112 = %.1f %% | %s |"
+            "| %d | %d / 112 = %.1f %% | %s | %d | %d / 112 = %.1f %% | %s | "
+            "%d / 112 = %.1f %% | %s |"
             % (row["seed"], row["gate_asserted"], 100 * row["gate_coverage"],
-               row["gate_verdict"], row["acquisition_asserted"],
-               row["split"]["lost_cooccurrence_floor"], row["observer_asserted"],
+               row["gate_verdict"], row["split"]["lost_cooccurrence_floor"],
+               row["retired_asserted"], 100 * row["retired_coverage"],
+               row["retired_verdict"], row["observer_asserted"],
                100 * row["observer_coverage"], row["observer_verdict"]))
     lines += [
         "",
         "## Summary",
         "",
-        "- Shipped-memory gate passes: **%d / %d** (mean coverage %.1f %%); at the "
-        "110-cycle acquisition horizon: **%d / %d** (mean %.1f %%)."
+        "- Shipped-memory gate at the adopted 110-cycle endpoint: **%d / %d** "
+        "(mean coverage %.1f %%)."
         % (summary["gate_pass_shipped"], summary["n"],
-           100 * summary["gate_mean_coverage"], summary["acquisition_pass_shipped"],
-           summary["n"], 100 * summary["acquisition_mean_coverage"]),
-        "- Old observer reading (decay no-op): passes **%d / %d**, mean coverage "
-        "%.1f %%." % (summary["gate_pass_observer"], summary["n"],
-                      100 * summary["observer_mean_coverage"]),
+           100 * summary["gate_mean_coverage"]),
+        "- Shipped-memory gate at the retired 120-cycle horizon: **%d / %d** "
+        "(mean coverage %.1f %%)."
+        % (summary["retired_pass_shipped"], summary["n"],
+           100 * summary["retired_mean_coverage"]),
+        "- Old observer reading (decay no-op, 120 cycles): passes **%d / %d**, "
+        "mean coverage %.1f %%."
+        % (summary["gate_pass_observer"], summary["n"],
+           100 * summary["observer_mean_coverage"]),
         "- World edges asserted through a Layer-1 prediction, all seeds: **%d**."
         % summary["asserted_via_prediction_total"],
         "",
         "## Reading the table",
+        "",
+        "The adopted horizon is the pre-registered end of acquisition (cycle 110). "
+        "The two horizons disagree on seeds `20261101` and `20261102` and pass "
+        "5 of 6 either way; `docs/DECISION-GATE13-HORIZON.md` fixes the horizon "
+        "at 110 because the pre-registration names it, not because of the pass count.",
         "",
         "Asserted coverage on the shipped memory comes from `loop_candidate` "
         "structures (and, on some seeds, `dream` structures); Layer-1 predictions "
@@ -189,9 +214,11 @@ def render(artifact: dict) -> str:
         "storage loss and no threshold loss occurs; the lost edges are lost to the "
         "co-occurrence floor.",
         "",
-        "The old observer column is the same seed measured through "
-        "`_CountingMemoryService`, whose `decay_temporal_edges` is a no-op. It is "
-        "kept for comparison; it is not Gate 13's reading after the decision.",
+        "The retired 120-cycle column is the same seed measured on the shipped "
+        "memory ten cycles into retention, before `DECISION-GATE13-HORIZON`. The "
+        "old observer column is the same seed measured through "
+        "`_CountingMemoryService`, whose `decay_temporal_edges` is a no-op. Both "
+        "are kept for comparison; neither is Gate 13's reading after the decisions.",
         "",
         "## Limits",
         "",
@@ -224,7 +251,12 @@ def main(argv=None) -> int:
         artifact = json.loads(ARTIFACT.read_text(encoding="utf-8"))
         problems = validate(artifact, workers=args.workers)
         if artifact.get("decision") != DECISION or not (ROOT / DECISION).exists():
-            problems.append("the decision record is missing or not the recorded one")
+            problems.append(
+                "the horizon decision record is missing or not the recorded one")
+        if (artifact.get("memory_decision") != MEMORY_DECISION
+                or not (ROOT / MEMORY_DECISION).exists()):
+            problems.append(
+                "the memory decision record is missing or not the recorded one")
         if problems:
             raise SystemExit("FAIL: " + "; ".join(problems))
         print("gate13 diagnostic seeds ok: %s" % artifact["summary"])

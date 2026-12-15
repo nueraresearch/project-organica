@@ -13,17 +13,17 @@ where the method is.
 
 | status | count | meaning |
 | --- | --- | --- |
-| closed | 17 | a result constrained the space; the answer is recorded with its scope |
+| closed | 18 | a result constrained the space; the answer is recorded with its scope |
 | open | 32 | evidence exists, no answer is settled |
 | retired | 2 | no longer worth resources; the reason is recorded |
 | future | 6 | valid only after a named prerequisite is met |
-| **total** | **57** | |
+| **total** | **58** | |
 
 ## 0. Reopened on 2026-11-08
 
 A closed or retired answer was reopened when **no artifact it rests on names the build pinned now** (`engine_version` 0.13.0, whose fourteen files `python -m benchmarks.engine_pin --check` verifies against the current tree). An answer without that attribution stands as the result on the engine that produced it; it cannot be carried into this build. It was kept closed only where its evidence names the pinned release, or where the closure was a governance or design decision rather than a measurement. A release-level stamp is weaker than the byte-level `engine_sha256` the stamp now writes, so the kept-closed answers are the first candidates for a byte-level re-verification.
 
-**Reopened: Q004, Q005, Q017, Q024, Q029, Q030, Q031, Q032, Q036, Q043, Q044, Q051.** **Kept closed: 19**, each with its reason below. The build the criterion names is `0.13.0` (`ed0851d119470d25`).
+**Reopened: Q004, Q005, Q017, Q024, Q029, Q030, Q031, Q032, Q036, Q043, Q044, Q051.** **Kept closed: 20**, each with its reason below. The build the criterion names is `0.13.0` (`ed0851d119470d25`).
 
 - **Q009** -- the answer is about the scope of the charter (what 'no V2' forbids), not about an engine measurement
 - **Q010** -- the answer is about the Stage B authorisation route, a protocol decision with no engine in it
@@ -44,6 +44,7 @@ A closed or retired answer was reopened when **no artifact it rests on names the
 - **Q055** -- Closed 2026-11-11 by T1b on the pinned 0.15.0 build; it was not part of the 2026-11-08 reopening sweep.
 - **Q058** -- opened and answered after the 2026-11-08 pass, by DECISION-A2-ESTIMAND; it was never in the pass's scope, so it is classified here as not reopened rather than reopened
 - **Q059** -- opened and answered after the 2026-11-08 pass, by DECISION-GATE13-MEMORY; its answer is a harness rule about Gate 13's memory class, not a measurement that a build reopening would re-open
+- **Q060** -- opened and answered after the 2026-11-08 pass, by DECISION-GATE13-HORIZON; its answer is a harness horizon rule about Gate 13, not a measurement that a build reopening would re-open
 
 ## How this stays current
 
@@ -273,11 +274,25 @@ which is not on disk. Registering a decision is therefore part of making one.
 
 **Outcome.** SUPPORTED
 
-**Answer.** Shipped memory with temporal decay on. Gate 13 reports a production quantity, so it runs on the organism the project ships. Measured difference: seed 20261100 reads 62 / 112 (PASS) on shipped memory and 18 / 112 (FAIL) on the observer's no-op memory; on the six diagnostic seeds the shipped memory passes 5 of 6 at the 120-cycle gate horizon and 5 of 6 at the 110-cycle acquisition horizon, the old observer memory passes 0 of 6, and Layer-1 predictions assert 0 of 112 on every seed because every world edge has co-occurrence count 0 below the floor of 35. The gate horizon (120 vs the pre-registered 110) is left open as a separate question.
+**Answer.** Shipped memory with temporal decay on. Gate 13 reports a production quantity, so it runs on the organism the project ships. Measured difference: seed 20261100 reads 62 / 112 (PASS) on shipped memory and 18 / 112 (FAIL) on the observer's no-op memory; on the six diagnostic seeds the shipped memory passes 5 of 6 at the 120-cycle gate horizon and 5 of 6 at the 110-cycle acquisition horizon, the old observer memory passes 0 of 6, and Layer-1 predictions assert 0 of 112 on every seed because every world edge has co-occurrence count 0 below the floor of 35. The gate horizon (120 vs the pre-registered 110) is answered separately by DECISION-GATE13-HORIZON (Q060): Gate 13 runs to the 110-cycle endpoint.
 
 **Evidence.** `docs/ASSERTION-GAP-SPLIT.md`, `docs/assertion_gap_split.json`, `docs/GATE13-REMEASURE.md`, `docs/gate13_diagnostic_seeds.json`, `docs/DECISION-GATE13-MEMORY.md`
 
 **Decision record.** `docs/DECISION-GATE13-MEMORY.md`
+
+### Q060 — Should Gate 13 run to the pre-registered 110-cycle acquisition endpoint or keep its 120-cycle horizon?
+
+*governance question.*
+
+**Outcome.** SUPPORTED
+
+**Answer.** The pre-registered 110-cycle acquisition endpoint. The pre-registration defines the acquisition phase as cycles 20-109 and asks for asserted coverage at the end of acquisition; cycle 120 reads ten cycles into the retention window (110-149). The harness defaulted to SHORT_CYCLES = 120 with a comment saying it covered warmup plus acquisition, a span of 110 cycles. On the six diagnostic seeds at 110 cycles: 63, 58, 53, 83, 57, 60 of 112, 5 of 6 PASS (mean 55.7 %); the retired 120-cycle reading gives 62, 51, 58, 67, 56, 67, 5 of 6 PASS (mean 53.7 %); the old observer memory gives 0 of 6. Seeds 20261101 and 20261102 flip verdict between the horizons; the pass count is the same, so the horizon is set by the pre-registration, not by the verdicts. The memory decision of DECISION-GATE13-MEMORY is unchanged.
+
+**Preregistered in.** `docs/ACQUISITION-EXPERIMENT-PREREGISTRATION.md`
+
+**Evidence.** `docs/ASSERTION-GAP-SPLIT.md`, `docs/assertion_gap_split.json`, `docs/GATE13-REMEASURE.md`, `docs/gate13_diagnostic_seeds.json`, `docs/DECISION-GATE13-HORIZON.md`, `docs/DECISION-GATE13-MEMORY.md`
+
+**Decision record.** `docs/DECISION-GATE13-HORIZON.md`
 
 ## 2. Open — evidence in hand, no settled answer
 

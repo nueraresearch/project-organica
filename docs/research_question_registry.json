@@ -1249,7 +1249,30 @@
       ],
       "preregistrations": [],
       "supersedes": [],
-      "answer": "Shipped memory with temporal decay on. Gate 13 reports a production quantity, so it runs on the organism the project ships. Measured difference: seed 20261100 reads 62 / 112 (PASS) on shipped memory and 18 / 112 (FAIL) on the observer's no-op memory; on the six diagnostic seeds the shipped memory passes 5 of 6 at the 120-cycle gate horizon and 5 of 6 at the 110-cycle acquisition horizon, the old observer memory passes 0 of 6, and Layer-1 predictions assert 0 of 112 on every seed because every world edge has co-occurrence count 0 below the floor of 35. The gate horizon (120 vs the pre-registered 110) is left open as a separate question.",
+      "answer": "Shipped memory with temporal decay on. Gate 13 reports a production quantity, so it runs on the organism the project ships. Measured difference: seed 20261100 reads 62 / 112 (PASS) on shipped memory and 18 / 112 (FAIL) on the observer's no-op memory; on the six diagnostic seeds the shipped memory passes 5 of 6 at the 120-cycle gate horizon and 5 of 6 at the 110-cycle acquisition horizon, the old observer memory passes 0 of 6, and Layer-1 predictions assert 0 of 112 on every seed because every world edge has co-occurrence count 0 below the floor of 35. The gate horizon (120 vs the pre-registered 110) is answered separately by DECISION-GATE13-HORIZON (Q060): Gate 13 runs to the 110-cycle endpoint.",
+      "outcome": "SUPPORTED"
+    },
+    {
+      "id": "Q060",
+      "kind": "governance",
+      "status": "closed",
+      "question": "Should Gate 13 run to the pre-registered 110-cycle acquisition endpoint or keep its 120-cycle horizon?",
+      "evidence": [
+        "docs/ASSERTION-GAP-SPLIT.md",
+        "docs/assertion_gap_split.json",
+        "docs/GATE13-REMEASURE.md",
+        "docs/gate13_diagnostic_seeds.json",
+        "docs/DECISION-GATE13-HORIZON.md",
+        "docs/DECISION-GATE13-MEMORY.md"
+      ],
+      "decisions": [
+        "DECISION-GATE13-HORIZON.md"
+      ],
+      "preregistrations": [
+        "docs/ACQUISITION-EXPERIMENT-PREREGISTRATION.md"
+      ],
+      "supersedes": [],
+      "answer": "The pre-registered 110-cycle acquisition endpoint. The pre-registration defines the acquisition phase as cycles 20-109 and asks for asserted coverage at the end of acquisition; cycle 120 reads ten cycles into the retention window (110-149). The harness defaulted to SHORT_CYCLES = 120 with a comment saying it covered warmup plus acquisition, a span of 110 cycles. On the six diagnostic seeds at 110 cycles: 63, 58, 53, 83, 57, 60 of 112, 5 of 6 PASS (mean 55.7 %); the retired 120-cycle reading gives 62, 51, 58, 67, 56, 67, 5 of 6 PASS (mean 53.7 %); the old observer memory gives 0 of 6. Seeds 20261101 and 20261102 flip verdict between the horizons; the pass count is the same, so the horizon is set by the pre-registration, not by the verdicts. The memory decision of DECISION-GATE13-MEMORY is unchanged.",
       "outcome": "SUPPORTED"
     }
   ],
@@ -1366,6 +1389,10 @@
       {
         "id": "Q059",
         "reason": "opened and answered after the 2026-11-08 pass, by DECISION-GATE13-MEMORY; its answer is a harness rule about Gate 13's memory class, not a measurement that a build reopening would re-open"
+      },
+      {
+        "id": "Q060",
+        "reason": "opened and answered after the 2026-11-08 pass, by DECISION-GATE13-HORIZON; its answer is a harness horizon rule about Gate 13, not a measurement that a build reopening would re-open"
       }
     ]
   }

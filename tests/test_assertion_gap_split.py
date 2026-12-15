@@ -39,7 +39,7 @@ class ArtifactTests(unittest.TestCase):
         self.readings = self.artifact["readings"]
 
     def test_the_categories_sum_to_the_world_edges(self):
-        for key in ("acquisition_horizon_shipped", "gate13_default_shipped",
+        for key in ("gate13_horizon_shipped", "retired_120_horizon_shipped",
                     "observer_no_decay"):
             row = self.readings[key]
             self.assertEqual(sum(row["categories"].values()), row["world_edges"], key)
@@ -48,7 +48,7 @@ class ArtifactTests(unittest.TestCase):
         self.assertTrue(self.artifact["sums_check"])
 
     def test_the_split_is_not_storage_and_not_the_threshold(self):
-        row = self.readings["acquisition_horizon_shipped"]
+        row = self.readings["gate13_horizon_shipped"]
         self.assertEqual(row["covered_raw_temporal"], 112)
         self.assertEqual(row["categories"]["lost_not_stored"], 0)
         self.assertEqual(row["categories"]["lost_thresholded"], 0)
@@ -59,7 +59,7 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(row["categories"]["asserted_via_prediction"], 0)
 
     def test_predictions_assert_no_world_edge(self):
-        for key in ("acquisition_horizon_shipped", "gate13_default_shipped",
+        for key in ("gate13_horizon_shipped", "retired_120_horizon_shipped",
                     "observer_no_decay"):
             row = self.readings[key]
             self.assertEqual(row["categories"]["asserted_via_prediction"], 0, key)
@@ -67,15 +67,26 @@ class ArtifactTests(unittest.TestCase):
                              ["prediction_candidate"], 0, key)
             self.assertTrue(row["replay_matches_report"], key)
 
-    def test_the_gate_reading_is_the_shipped_memory(self):
+    def test_the_gate_reading_is_the_shipped_memory_at_110_cycles(self):
         agreement = self.readings["gate_agreement"]
         self.assertTrue(agreement["equal"])
-        self.assertEqual(agreement["gate_covered_asserted"], 62)
+        self.assertEqual(agreement["gate_cycles"], 110)
+        self.assertEqual(agreement["reading_cycles"], 110)
+        self.assertEqual(agreement["gate_covered_asserted"], 63)
         self.assertEqual(agreement["gate_memory_class"], "_GateMemoryService")
         self.assertTrue(agreement["gate_temporal_decay"])
-        self.assertEqual(self.readings["gate13_default_shipped"]["covered_asserted"], 62)
-        self.assertEqual(self.readings["gate13_default_shipped"]["memory_class"],
-                         "MemoryService")
+        row = self.readings["gate13_horizon_shipped"]
+        self.assertEqual(row["cycles"], 110)
+        self.assertEqual(row["covered_asserted"], 63)
+        self.assertEqual(row["memory_class"], "MemoryService")
+        self.assertEqual(row["gate13_verdict"], "PASS")
+
+    def test_the_retired_120_cycle_reading_is_kept_as_contrast(self):
+        row = self.readings["retired_120_horizon_shipped"]
+        self.assertEqual(row["cycles"], 120)
+        self.assertEqual(row["covered_asserted"], 62)
+        self.assertEqual(row["gate13_verdict"], "PASS")
+        self.assertEqual(row["memory_class"], "MemoryService")
 
     def test_the_old_observer_reading_is_kept_as_contrast(self):
         observer = self.readings["observer_no_decay"]
@@ -84,15 +95,15 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(observer["memory_class"], "_CountingMemoryService")
 
     def test_shipped_memory_passes_the_same_threshold(self):
-        row = self.readings["acquisition_horizon_shipped"]
+        row = self.readings["gate13_horizon_shipped"]
         self.assertEqual(row["memory_class"], "MemoryService")
         self.assertEqual(row["gate13_verdict"], "PASS")
         self.assertGreater(row["asserted_coverage"], 0.5)
-        self.assertEqual(self.readings["gate13_default_shipped"]["memory_class"],
+        self.assertEqual(self.readings["retired_120_horizon_shipped"]["memory_class"],
                          "MemoryService")
 
     def test_the_rules_are_the_frozen_build_rules(self):
-        rules = self.readings["acquisition_horizon_shipped"]["rules"]
+        rules = self.readings["gate13_horizon_shipped"]["rules"]
         self.assertEqual(rules["prediction_min_count"], 5)
         self.assertEqual(rules["prediction_cooccurrence_floor"], 35)
         self.assertEqual(rules["max_predictions"], 112)
@@ -110,7 +121,7 @@ class ArtifactTests(unittest.TestCase):
 class CheckerTests(unittest.TestCase):
     def test_a_broken_partition_is_detected(self):
         artifact = _artifact()
-        row = artifact["readings"]["acquisition_horizon_shipped"]
+        row = artifact["readings"]["gate13_horizon_shipped"]
         row["categories"]["lost_cooccurrence_floor"] += 1
         totals = [sum(r["categories"].values())
                   for name, r in artifact["readings"].items()
@@ -127,6 +138,7 @@ class PageTests(unittest.TestCase):
             self.assertIn(token, self.page)
         self.assertIn("PREDICTION_COOCURRENCE_FLOOR", self.page)
         self.assertIn("decay_temporal_edges", self.page)
+        self.assertIn("DECISION-GATE13-HORIZON", self.page)
 
 
 if __name__ == "__main__":

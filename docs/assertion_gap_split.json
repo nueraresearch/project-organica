@@ -1,7 +1,7 @@
 {
  "seed": 20261100,
  "readings": {
-  "acquisition_horizon_shipped": {
+  "gate13_horizon_shipped": {
    "reading": "assertion-gap split (diagnostic, one seed, no gate decided here)",
    "seed": 20261100,
    "cycles": 110,
@@ -942,7 +942,7 @@
     }
    ]
   },
-  "gate13_default_shipped": {
+  "retired_120_horizon_shipped": {
    "reading": "assertion-gap split (diagnostic, one seed, no gate decided here)",
    "seed": 20261100,
    "cycles": 120,
@@ -2825,10 +2825,12 @@
    ]
   },
   "gate_agreement": {
-   "gate_covered_asserted": 62,
-   "reading_covered_asserted": 62,
-   "gate_asserted_fingerprint": "022a029120045938",
-   "reading_asserted_fingerprint": "022a029120045938",
+   "gate_cycles": 110,
+   "reading_cycles": 110,
+   "gate_covered_asserted": 63,
+   "reading_covered_asserted": 63,
+   "gate_asserted_fingerprint": "2065da6a19cd162f",
+   "reading_asserted_fingerprint": "2065da6a19cd162f",
    "gate_memory_class": "_GateMemoryService",
    "gate_temporal_decay": true,
    "equal": true

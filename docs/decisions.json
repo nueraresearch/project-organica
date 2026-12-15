@@ -1243,6 +1243,40 @@
         "docs/DECISION-GATE13-MEMORY.md"
       ],
       "superseded_by": null
+    },
+    {
+      "decision_id": "DECISION-GATE13-HORIZON",
+      "date": "2026-12-15",
+      "status": "ADOPTED",
+      "status_quote": "ADOPTED 2026-12-15 — Gate 13 runs to the pre-registered 110-cycle acquisition endpoint",
+      "chosen": [
+        "Gate 13 runs to the pre-registered 110-cycle acquisition endpoint.",
+        "The 120-cycle shipped reading and the old observer reading stay in the re-measurement as contrasts, and are not Gate 13's verdict.",
+        "The archived acquisition verdicts stay as recorded; the re-measurement is reported beside them, not substituted for them."
+      ],
+      "rejected": [
+        {
+          "alternative": "Keep the 120-cycle horizon",
+          "reason": "It reads ten cycles into the retention window, so the gate would report coverage after continued learning rather than at the end of acquisition; the pre-registration names cycle 110."
+        },
+        {
+          "alternative": "Pick the horizon by the verdicts it gives",
+          "reason": "The two horizons disagree on seeds `20261101` and `20261102` and agree on the pass count (5 / 6), so choosing between them after seeing the rows is a re-scoring of the protocol, not a measurement."
+        },
+        {
+          "alternative": "Re-score the archived acquisition verdicts at 110 cycles",
+          "reason": "The archived record was produced under its recorded instrument and a published record is not rewritten; the re-measurement is reported beside it."
+        }
+      ],
+      "evidence": [
+        "docs/assertion_gap_split.json",
+        "docs/ASSERTION-GAP-SPLIT.md",
+        "docs/gate13_diagnostic_seeds.json",
+        "docs/GATE13-REMEASURE.md",
+        "docs/DECISION-GATE13-HORIZON.md",
+        "docs/DECISION-GATE13-MEMORY.md"
+      ],
+      "superseded_by": null
     }
   ]
 }

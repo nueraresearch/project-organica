@@ -20,11 +20,13 @@ Design discipline (mirrors AGENTS.md):
 
 Speed note: tests that spin up a world use FAST_CYCLES (40) so they complete in
 
-~15s each.  Gate 13 needs SHORT_CYCLES (120) to reach a settled acquisition
+~15s each.  Gate 13 needs GATE13_CYCLES (110, the pre-registered acquisition
 
-state, so its two expensive runs are computed ONCE in module-scoped fixtures
+endpoint) to reach a settled acquisition state, so its two expensive runs are
 
-and shared by the assertions that read them.
+computed ONCE in module-scoped fixtures and shared by the assertions that read
+
+them.
 
 """
 
@@ -75,7 +77,7 @@ from benchmarks.acquisition_harness import (  # noqa: E402
 
     DEFAULT_SEED,
 
-    SHORT_CYCLES,
+    GATE13_CYCLES,
 
     FAST_CYCLES,
 
@@ -353,11 +355,11 @@ class TestGate12RemovalVerification:
 
 def gate13_frozen():
 
-    """Gate 13 on the FROZEN engine, computed once (a 120-cycle run is slow)."""
+    """Gate 13 on the FROZEN engine, computed once (a 110-cycle run is slow)."""
 
     return gate_acquisition_sufficiency(
 
-        seed=DEFAULT_SEED, cycles=SHORT_CYCLES, threshold=SUFFICIENCY_THRESHOLD)
+        seed=DEFAULT_SEED, cycles=GATE13_CYCLES, threshold=SUFFICIENCY_THRESHOLD)
 
 
 
@@ -371,7 +373,7 @@ def gate13_capped():
 
     return gate_acquisition_sufficiency(
 
-        seed=DEFAULT_SEED, cycles=SHORT_CYCLES, threshold=SUFFICIENCY_THRESHOLD,
+        seed=DEFAULT_SEED, cycles=GATE13_CYCLES, threshold=SUFFICIENCY_THRESHOLD,
 
         max_predictions=1000)
 
@@ -628,7 +630,9 @@ class TestRunAllGates:
 
     def test_all_gates_pass_normal_run(self):
 
-        # run_all_gates uses SHORT_CYCLES by default; we override to FAST_CYCLES
+        # run_all_gates uses SHORT_CYCLES for gates 10-12 and GATE13_CYCLES
+
+        # for gate 13 by default; we override to FAST_CYCLES
 
         # and pass threshold=0.0 so every gate's own mechanics are exercised
 

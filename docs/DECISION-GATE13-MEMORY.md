@@ -96,6 +96,9 @@ seed `20261101` (110 passes, 120 fails) and seed `20261102` (120 passes, 110 fai
 This decision fixes the memory only. Which horizon Gate 13 should use is a separate
 question for the owner.
 
+**Settled 2026-12-15 by `docs/DECISION-GATE13-HORIZON.md`:** Gate 13 runs to the
+pre-registered 110-cycle acquisition endpoint.
+
 ## 7. Consequences
 
 - `gate_acquisition_sufficiency` returns `memory_class` and `temporal_decay` fields so a

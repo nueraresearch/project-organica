@@ -14,11 +14,11 @@ whitespace-normalised text, so the index cannot paraphrase the record.
 
 | status | count | meaning |
 | --- | --- | --- |
-| ADOPTED | 32 | in force; the document records it as implemented or effective |
+| ADOPTED | 33 | in force; the document records it as implemented or effective |
 | WITHDRAWN | 1 | reversed by its own record; kept because a correction is part of the record |
 | PENDING | 4 | decided and not in force; the document says so |
 | CLOSED | 1 | closed without adjudication; the document says what closed and what did not |
-| **total** | **38** | |
+| **total** | **39** | |
 
 ## The decisions
 
@@ -864,6 +864,28 @@ uncomputable, and the cause that fired first is the one worth reporting.
 **Evidence.** `docs/assertion_gap_split.json`, `docs/ASSERTION-GAP-SPLIT.md`, `docs/gate13_diagnostic_seeds.json`, `docs/GATE13-REMEASURE.md`, `docs/DECISION-GATE13-MEMORY.md`
 
 **Record.** `docs/DECISION-GATE13-MEMORY.md`
+
+### DECISION-GATE13-HORIZON — Decision: Gate 13 runs to the pre-registered 110-cycle acquisition endpoint
+
+**Status.** ADOPTED — *"ADOPTED 2026-12-15 — Gate 13 runs to the pre-registered 110-cycle acquisition endpoint"*
+
+**Decided.**
+
+- Gate 13 runs to the pre-registered 110-cycle acquisition endpoint.
+- The 120-cycle shipped reading and the old observer reading stay in the re-measurement as contrasts, and are not Gate 13's verdict.
+- The archived acquisition verdicts stay as recorded; the re-measurement is reported beside them, not substituted for them.
+
+**Rejected.**
+
+- *Keep the 120-cycle horizon* — because *"It reads ten cycles into the retention window, so the gate would report coverage after continued learning rather than at the end of acquisition; the pre-registration names cycle 110."*
+- *Pick the horizon by the verdicts it gives* — because *"The two horizons disagree on seeds `20261101` and `20261102` and agree on the pass count (5 / 6), so choosing between them after seeing the rows is a re-scoring of the protocol, not a measurement."*
+- *Re-score the archived acquisition verdicts at 110 cycles* — because *"The archived record was produced under its recorded instrument and a published record is not rewritten; the re-measurement is reported beside it."*
+
+**Rests on.** Q060 (closed)
+
+**Evidence.** `docs/assertion_gap_split.json`, `docs/ASSERTION-GAP-SPLIT.md`, `docs/gate13_diagnostic_seeds.json`, `docs/GATE13-REMEASURE.md`, `docs/DECISION-GATE13-HORIZON.md`, `docs/DECISION-GATE13-MEMORY.md`
+
+**Record.** `docs/DECISION-GATE13-HORIZON.md`
 
 ## What this graph is not
 
