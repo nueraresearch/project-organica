@@ -6,7 +6,7 @@
   "description": "An auditability study of a developmental-structure engine: which of an agent's structural decisions can be reconstructed from its surviving state, and which cannot. The paper measures reconstruction fidelity for three probe arms against three forms of oracle \u2014 the engine's own record, a state snapshot, and a structural read \u2014 and reports the answer as partially yes: surviving state supports part of the reconstruction, and the rest does not follow. The negative results are the substance: the paper names the limits of the audit trail rather than the reach of the method.",
   "creators": [
     {
-      "name": "Beebe, Jeremy Blain Thompson",
+      "name": "Beebe, J.B.T.",
       "affiliation": "Nuera RDL",
       "orcid": "0009-0009-2394-9714"
     }

@@ -156,7 +156,7 @@ so a single `license` field cannot state it whole.
 | Title | **the manuscript's own title, exactly as the PDF carries it.** A longer descriptive variant belongs in `description`: a record title that appears nowhere in the document is the drift the title guard exists to prevent, and `tests/test_pdf_titles.py` now fails if a record and its document disagree. The records for both papers carried such variants until 2026-11-02 and were reconciled. |
 | Upload type | `software` for the engine; `publication` / `preprint` for the papers |
 | Access right | `open` |
-| Creators | Beebe, Jeremy Blain Thompson — Nuera RDL — ORCID `0009-0009-2394-9714` |
+| Creators | Beebe, J.B.T. — Nuera RDL — ORCID `0009-0009-2394-9714` |
 | Communities | Machine Learning — `a08bc0ac-2893-4afd-870a-a77bd348c84c` |
 | Keywords | record-specific; see each metadata file |
 | Related identifiers | the repository URL. **The software record is now published** from the `v0.16.0` GitHub release (version DOI `10.5281/zenodo.24815247`, concept DOI `10.5281/zenodo.24815245`); its `isDocumentedBy` links to the three papers are added at step 6 once their DOIs exist. Paper 07's record is a **third** paper record beside Papers 01 and 02, ordered last because it is the newest. |

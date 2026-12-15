@@ -6,7 +6,7 @@
   "description": "A preregistered ablation study of a developmental architecture's own theory of what drives development. Ablation Study 2 committed five directional predictions before the Tier-1 campaign ran, disabled each mechanism in its own colony on the same engine, stimulus and seed, and scored every verdict on the direction of the effect against a noise floor measured before the run. Two predictions held and three reversed: de-weighting contradiction raised the development measure, removing question generation raised it further, and selecting the lowest-expected-information-gain experiment developed more than selecting the highest. The paper reports the two readings of that result and the cheap experiments that separate them, and states plainly what a second seed, a broader stimulus and a held-out behavioral outcome would each have to show to change the conclusion. Negative results are reported as results.",
   "creators": [
     {
-      "name": "Beebe, Jeremy Blain Thompson",
+      "name": "Beebe, J.B.T.",
       "affiliation": "Nuera RDL",
       "orcid": "0009-0009-2394-9714"
     }
