@@ -39,9 +39,9 @@ partition of its own; it splits one group.
 | First answers | **26** | open and future questions in neither `reopened` nor `kept_closed` |
 | First answers runnable now | **20** | of the 26, status `open` |
 | First answers gated | **6** | of the 26, status `future` |
-| Kept closed, outside the campaign | **18** | `reopening.kept_closed` |
+| Kept closed, outside the campaign | **20** | `reopening.kept_closed` |
 | Campaign questions | **38** | 12 + 26 |
-| Registry questions | **56** | 38 + 18 |
+| Registry questions | **58** | 38 + 20 |
 
 The reopening was made against `engine_version` 0.13.0, whose bytes are
 `ed0851d119470d2561900471f79f3302ea44184a278c0c622f49ae80e487c4c2` in the same record. That

@@ -13,10 +13,10 @@ exists*. This page separates those, and changes no status.
 
 | population | count |
 | --- | --- |
-| questions in the registry | 56 |
+| questions in the registry | 58 |
 | open | 32 |
 | future | 6 |
-| closed | 16 |
+| closed | 18 |
 | retired | 2 |
 | **reviewed here (open + future)** | **38** |
 

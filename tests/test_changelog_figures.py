@@ -440,9 +440,9 @@ def _check(entries: str) -> list[dict]:
     add("fourteen files", "docs/engine_pin.json .files", len(_at(pin, "files")),
         len(_at(pin, "files")) == 14)
     kept = _at(registry, "reopening", "kept_closed")
-    add("18", "docs/research_question_registry.json .reopening.kept_closed",
-        len(kept), len(kept) == 18,
-        "Q002, Q006 and Q021 closed on 2026-11-09 after their 0.13.0 re-measurements, Q055 closed on 2026-11-11, and Q058 closed on 2026-11-15 with DECISION-A2-ESTIMAND, so the record now holds 18")
+    add("20", "docs/research_question_registry.json .reopening.kept_closed",
+        len(kept), len(kept) == 20,
+        "Q002, Q006 and Q021 closed on 2026-11-09 after their 0.13.0 re-measurements, Q055 closed on 2026-11-11, and Q058 closed on 2026-11-15 with DECISION-A2-ESTIMAND; Q059 and Q060 were classified kept closed after DECISION-GATE13-MEMORY and DECISION-GATE13-HORIZON, so the record now holds 20")
     named = sum(1 for e in kept if "records engine_version 0.13.0" in e["reason"])
     governance = sum(1 for e in kept
                      if "the answer is about" in e["reason"]
@@ -1064,8 +1064,9 @@ def _check(entries: str) -> list[dict]:
     papers_readme = (ROOT / "papers/README.md").read_text(encoding="utf-8")
     add("eight", "papers/README.md inventory", "eight manuscript files" in papers_readme,
         "eight manuscript files" in papers_readme)
-    add("zero published", "papers/README.md inventory",
-        "zero published" in papers_readme, "zero published" in papers_readme)
+    add("three published", "papers/README.md inventory",
+        "three published" in papers_readme,
+        "three published" in papers_readme and "three published" in entries)
     add("23", "docs/research_question_registry.json (2026-11-07 tally, superseded)", 23, None,
         "the registry now carries 51 questions; this entry records the 23-question state")
 
@@ -1229,12 +1230,12 @@ def _check(entries: str) -> list[dict]:
     kept = _at(reg, "reopening", "kept_closed")
     reopened = _at(reg, "reopening", "reopened")
     questions = _at(reg, "questions")
-    add("56", "docs/research_question_registry.json .questions", len(questions),
-        len(questions) == 56)
+    add("58", "docs/research_question_registry.json .questions", len(questions),
+        len(questions) == 58)
     add("12", "docs/research_question_registry.json .reopening.reopened",
         len(reopened), len(reopened) == 12)
-    add("18", "docs/research_question_registry.json .reopening.kept_closed",
-        len(kept), len(kept) == 18)
+    add("20", "docs/research_question_registry.json .reopening.kept_closed",
+        len(kept), len(kept) == 20)
     never = [q for q in questions
              if q["id"] not in set(reopened) and q["id"] not in {k["id"] for k in kept}]
     add("26", "docs/research_question_registry.json, questions in neither list",
@@ -1244,8 +1245,8 @@ def _check(entries: str) -> list[dict]:
         len(runnable), len(runnable) == 20)
     stage_b = _load("docs/stage_b_protocol.json")
     proved = _find_key(stage_b, "disjoint_proved_against")
-    add("**265** artifacts", "docs/stage_b_protocol.json disjoint_proved_against", proved,
-        proved == 265 and ("**%d** artifacts" % proved) in entries,
+    add("**270** artifacts", "docs/stage_b_protocol.json disjoint_proved_against", proved,
+        proved == 270 and ("**%d** artifacts" % proved) in entries,
         "the Stage B figure is quoted with its noun, so a drift in either is caught; "
         "the count moved 169 -> 173 when the three conversion blocks wrote their run "
         "artifacts, to 178 when the presence band arm was frozen, to 179 when the T1 run "
@@ -1274,7 +1275,9 @@ def _check(entries: str) -> list[dict]:
         "retirement, K1 registration and the K1S/0.16.0 records landed; a scan that "
         "counted docs/a1_seed_reservations.json as a consumed artifact made it 265 for "
         "one build, and that registry -- reserved blocks, not spent seeds -- is now "
-        "excluded from the scan")
+        "excluded from the scan; five later blocks (assertion_gap_split.json, "
+        "capability_sprint.json, gate13_diagnostic_seeds.json, p3_belief_replication.json "
+        "and p3_result_channel.json) moved it from 265 to 270")
     overlap = _find_key(stage_b, "overlap_with_consumed")
     add("0", "docs/stage_b_protocol.json overlap_with_consumed",
         overlap, overlap == [], "the candidate block does not intersect the consumed seeds")
@@ -1362,8 +1365,8 @@ def test_the_figure_check_fires_when_a_quoted_number_drifts():
 
     # The control must reach the rows added with the 2026-11-09 entries too,
     # or a new block could be inert and nothing would say so.
-    stage_b_drift = entries.replace("**265** artifacts", "**262** artifacts")
-    assert "**262** artifacts" in stage_b_drift, "the control's anchor moved"
+    stage_b_drift = entries.replace("**270** artifacts", "**267** artifacts")
+    assert "**267** artifacts" in stage_b_drift, "the control's anchor moved"
     stage_b_failures = _failures(stage_b_drift)
     assert stage_b_failures, "the control did not fire"
 

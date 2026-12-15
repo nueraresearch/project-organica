@@ -89,7 +89,7 @@ the finding: a result outside that scope is not established by it.
 
 **Evidence.** `docs/t1b_persistence_off_prereg.json`, `docs/t1b_persistence_off_run.json`, `docs/T1B-PERSISTENCE-OFF-RESULT.md`, `docs/t1_persistence_off_run.json`, `docs/T1-PERSISTENCE-OFF-RESULT.md`, `docs/persistence_zero_served_diagnostic.json`, `docs/PERSISTENCE-ZERO-SERVED-NOTE.md`, `docs/ceiling_diagnostic.json`, `docs/CEILING-DIAGNOSTIC.md`, `docs/within_cycle_distribution.json`, `docs/WITHIN-CYCLE-DISTRIBUTION.md`
 
-Closed governance questions are not findings and are not listed above: Q009, Q010, Q058. They are
+Closed governance questions are not findings and are not listed above: Q009, Q010, Q058, Q059, Q060. They are
 decisions, so they stay in the registry beside the decision records they close, and the
 dashboard counts them under questions rather than under findings.
 
