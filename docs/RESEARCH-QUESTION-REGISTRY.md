@@ -13,17 +13,17 @@ where the method is.
 
 | status | count | meaning |
 | --- | --- | --- |
-| closed | 16 | a result constrained the space; the answer is recorded with its scope |
+| closed | 17 | a result constrained the space; the answer is recorded with its scope |
 | open | 32 | evidence exists, no answer is settled |
 | retired | 2 | no longer worth resources; the reason is recorded |
 | future | 6 | valid only after a named prerequisite is met |
-| **total** | **56** | |
+| **total** | **57** | |
 
 ## 0. Reopened on 2026-11-08
 
 A closed or retired answer was reopened when **no artifact it rests on names the build pinned now** (`engine_version` 0.13.0, whose fourteen files `python -m benchmarks.engine_pin --check` verifies against the current tree). An answer without that attribution stands as the result on the engine that produced it; it cannot be carried into this build. It was kept closed only where its evidence names the pinned release, or where the closure was a governance or design decision rather than a measurement. A release-level stamp is weaker than the byte-level `engine_sha256` the stamp now writes, so the kept-closed answers are the first candidates for a byte-level re-verification.
 
-**Reopened: Q004, Q005, Q017, Q024, Q029, Q030, Q031, Q032, Q036, Q043, Q044, Q051.** **Kept closed: 18**, each with its reason below. The build the criterion names is `0.13.0` (`ed0851d119470d25`).
+**Reopened: Q004, Q005, Q017, Q024, Q029, Q030, Q031, Q032, Q036, Q043, Q044, Q051.** **Kept closed: 19**, each with its reason below. The build the criterion names is `0.13.0` (`ed0851d119470d25`).
 
 - **Q009** -- the answer is about the scope of the charter (what 'no V2' forbids), not about an engine measurement
 - **Q010** -- the answer is about the Stage B authorisation route, a protocol decision with no engine in it
@@ -43,6 +43,7 @@ A closed or retired answer was reopened when **no artifact it rests on names the
 - **Q006** -- Closed 2026-11-09 by the pinned 16-cell re-derivation; the historical negative answer survived, so it is outside the campaign.
 - **Q055** -- Closed 2026-11-11 by T1b on the pinned 0.15.0 build; it was not part of the 2026-11-08 reopening sweep.
 - **Q058** -- opened and answered after the 2026-11-08 pass, by DECISION-A2-ESTIMAND; it was never in the pass's scope, so it is classified here as not reopened rather than reopened
+- **Q059** -- opened and answered after the 2026-11-08 pass, by DECISION-GATE13-MEMORY; its answer is a harness rule about Gate 13's memory class, not a measurement that a build reopening would re-open
 
 ## How this stays current
 
@@ -265,6 +266,18 @@ which is not on disk. Registering a decision is therefore part of making one.
 **Evidence.** `docs/A2-SHAM-FEASIBILITY.md`, `docs/a2_sham_feasibility.json`, `docs/DECISION-A1-VOID-ACCEPTED.md`
 
 **Decision record.** `docs/DECISION-A2-ESTIMAND.md`
+
+### Q059 — Should Gate 13 measure the shipped memory with temporal decay on, or keep the observing harness's no-op decay?
+
+*governance question.*
+
+**Outcome.** SUPPORTED
+
+**Answer.** Shipped memory with temporal decay on. Gate 13 reports a production quantity, so it runs on the organism the project ships. Measured difference: seed 20261100 reads 62 / 112 (PASS) on shipped memory and 18 / 112 (FAIL) on the observer's no-op memory; on the six diagnostic seeds the shipped memory passes 5 of 6 at the 120-cycle gate horizon and 5 of 6 at the 110-cycle acquisition horizon, the old observer memory passes 0 of 6, and Layer-1 predictions assert 0 of 112 on every seed because every world edge has co-occurrence count 0 below the floor of 35. The gate horizon (120 vs the pre-registered 110) is left open as a separate question.
+
+**Evidence.** `docs/ASSERTION-GAP-SPLIT.md`, `docs/assertion_gap_split.json`, `docs/GATE13-REMEASURE.md`, `docs/gate13_diagnostic_seeds.json`, `docs/DECISION-GATE13-MEMORY.md`
+
+**Decision record.** `docs/DECISION-GATE13-MEMORY.md`
 
 ## 2. Open — evidence in hand, no settled answer
 

@@ -1,0 +1,2842 @@
+{
+ "seed": 20261100,
+ "readings": {
+  "acquisition_horizon_shipped": {
+   "reading": "assertion-gap split (diagnostic, one seed, no gate decided here)",
+   "seed": 20261100,
+   "cycles": 110,
+   "memory_class": "MemoryService",
+   "horizon": "state the final sleep cycle reads (cycle 110), before it runs",
+   "world": "compositional acquisition world",
+   "world_edges": 112,
+   "covered_asserted": 63,
+   "covered_raw_temporal": 112,
+   "asserted_coverage": 0.5625,
+   "raw_temporal_coverage": 1.0,
+   "gate13_verdict": "PASS",
+   "asserted_edges_total": 151,
+   "asserted_fingerprint": "2065da6a19cd162f",
+   "asserted_world_edges_by_type": {
+    "prediction_candidate": 0,
+    "process_candidate": 0,
+    "loop_candidate": 63,
+    "hypothesis": 0,
+    "workflow_concept": 0,
+    "dream": 0,
+    "concept_candidate": 0,
+    "phrase_candidate": 0
+   },
+   "predictions_in_final_cycle": 22,
+   "replay_matches_report": true,
+   "rules": {
+    "engine_version": "0.16.1",
+    "prediction_min_count": 5,
+    "prediction_cooccurrence_floor": 35,
+    "max_predictions": 112
+   },
+   "categories": {
+    "asserted_via_prediction": 0,
+    "asserted_via_other_structure": 63,
+    "lost_not_stored": 0,
+    "lost_thresholded": 0,
+    "lost_cooccurrence_floor": 49,
+    "lost_cap": 0,
+    "lost_other": 0
+   },
+   "category_rows": [
+    {
+     "source": "amber",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "willow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "willow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 13,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "indigo",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "slate",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "willow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "cedar",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "umber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "amber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 9,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "indigo",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "sable",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "slate",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "willow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "indigo",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "slate",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "willow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "ochre",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "umber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 7,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "amber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "indigo",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "slate",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "cedar",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "umber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "ochre",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    }
+   ]
+  },
+  "gate13_default_shipped": {
+   "reading": "assertion-gap split (diagnostic, one seed, no gate decided here)",
+   "seed": 20261100,
+   "cycles": 120,
+   "memory_class": "MemoryService",
+   "horizon": "state the final sleep cycle reads (cycle 120), before it runs",
+   "world": "compositional acquisition world",
+   "world_edges": 112,
+   "covered_asserted": 62,
+   "covered_raw_temporal": 112,
+   "asserted_coverage": 0.553571,
+   "raw_temporal_coverage": 1.0,
+   "gate13_verdict": "PASS",
+   "asserted_edges_total": 169,
+   "asserted_fingerprint": "022a029120045938",
+   "asserted_world_edges_by_type": {
+    "prediction_candidate": 0,
+    "process_candidate": 0,
+    "loop_candidate": 61,
+    "hypothesis": 0,
+    "workflow_concept": 0,
+    "dream": 2,
+    "concept_candidate": 0,
+    "phrase_candidate": 0
+   },
+   "predictions_in_final_cycle": 26,
+   "replay_matches_report": true,
+   "rules": {
+    "engine_version": "0.16.1",
+    "prediction_min_count": 5,
+    "prediction_cooccurrence_floor": 35,
+    "max_predictions": 112
+   },
+   "categories": {
+    "asserted_via_prediction": 0,
+    "asserted_via_other_structure": 62,
+    "lost_not_stored": 0,
+    "lost_thresholded": 0,
+    "lost_cooccurrence_floor": 50,
+    "lost_cap": 0,
+    "lost_other": 0
+   },
+   "category_rows": [
+    {
+     "source": "amber",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "willow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "willow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "indigo",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "slate",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "willow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "amber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "umber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "cedar",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "ochre",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "umber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "indigo",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "sable",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "slate",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "teal",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "indigo",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "slate",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "ochre",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 13,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 7,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "ochre",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "indigo",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "slate",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "maple",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "umber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "birch",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 10,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    }
+   ]
+  },
+  "observer_no_decay": {
+   "reading": "assertion-gap split (diagnostic, one seed, no gate decided here)",
+   "seed": 20261100,
+   "cycles": 120,
+   "memory_class": "_CountingMemoryService",
+   "horizon": "state the final sleep cycle reads (cycle 120), before it runs",
+   "world": "compositional acquisition world",
+   "world_edges": 112,
+   "covered_asserted": 18,
+   "covered_raw_temporal": 112,
+   "asserted_coverage": 0.160714,
+   "raw_temporal_coverage": 1.0,
+   "gate13_verdict": "FAIL",
+   "asserted_edges_total": 82,
+   "asserted_fingerprint": "ef9df9b71c376806",
+   "asserted_world_edges_by_type": {
+    "prediction_candidate": 0,
+    "process_candidate": 0,
+    "loop_candidate": 17,
+    "hypothesis": 0,
+    "workflow_concept": 0,
+    "dream": 1,
+    "concept_candidate": 0,
+    "phrase_candidate": 0
+   },
+   "predictions_in_final_cycle": 26,
+   "replay_matches_report": true,
+   "rules": {
+    "engine_version": "0.16.1",
+    "prediction_min_count": 5,
+    "prediction_cooccurrence_floor": 35,
+    "max_predictions": 112
+   },
+   "categories": {
+    "asserted_via_prediction": 0,
+    "asserted_via_other_structure": 18,
+    "lost_not_stored": 0,
+    "lost_thresholded": 0,
+    "lost_cooccurrence_floor": 94,
+    "lost_cap": 0,
+    "lost_other": 0
+   },
+   "category_rows": [
+    {
+     "source": "amber",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 35,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 29,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 34,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "amber",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 37,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 37,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 41,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "birch",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 35,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 41,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 37,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 39,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "cedar",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 27,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 24,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "indigo",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 22,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 36,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 23,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "slate",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 35,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 35,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "crimson",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 35,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 21,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 25,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 44,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 38,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "ochre",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 37,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "umber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 43,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "fern",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 22,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "amber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 18,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 19,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 16,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 14,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 15,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 15,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 12,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "indigo",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 23,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 36,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "indigo",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 19,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 24,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 21,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "slate",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 18,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 35,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "maple",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 31,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 43,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "indigo",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 15,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 33,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 23,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "slate",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 30,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 24,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 34,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "ochre",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 34,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 20,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 24,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 23,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 39,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 29,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 39,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "umber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 53,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "olive",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 27,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "amber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 30,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 18,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 11,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 16,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 16,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 13,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "sable",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 30,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 34,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "crimson",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 7,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 17,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 13,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 15,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "slate",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "amber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 26,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 31,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 26,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 16,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 20,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 14,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 18,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "teal",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 29,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "fern",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 33,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "indigo",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 26,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "olive",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 47,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "sable",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 29,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "slate",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 30,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "teal",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 29,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "verdant",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 38,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "umber",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 38,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 27,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 28,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 29,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 47,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 38,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 42,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 47,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "verdant",
+     "target": "yarrow",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 32,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "amber",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 18,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "birch",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 24,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "cedar",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 21,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "crimson",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 42,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "maple",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 29,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "ochre",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 46,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "umber",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 47,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "willow",
+     "target": "yarrow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 19,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "fern",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 35,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "olive",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 29,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "verdant",
+     "category": "asserted_via_other_structure",
+     "temporal_count_at_horizon": 42,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    },
+    {
+     "source": "yarrow",
+     "target": "willow",
+     "category": "lost_cooccurrence_floor",
+     "temporal_count_at_horizon": 30,
+     "cooccurrence_count": 0,
+     "admitted_at_horizon": false
+    }
+   ]
+  },
+  "gate_agreement": {
+   "gate_covered_asserted": 62,
+   "reading_covered_asserted": 62,
+   "gate_asserted_fingerprint": "022a029120045938",
+   "reading_asserted_fingerprint": "022a029120045938",
+   "gate_memory_class": "_GateMemoryService",
+   "gate_temporal_decay": true,
+   "equal": true
+  }
+ },
+ "sums_check": true,
+ "engine_version": "0.16.1",
+ "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+ "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+ "runner": "__main__"
+}

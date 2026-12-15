@@ -385,39 +385,46 @@ class TestGate13AcquisitionSufficiency:
 
 
 
-    On the frozen engine the gate FIRES.  The raw temporal log holds every
+    Since DECISION-GATE13-MEMORY (2026-12-15) the gate runs on the shipped
 
-    world edge while the organism's asserted structure holds almost none of
+    memory, temporal decay on.  The raw temporal log still holds every world
 
-    them, and that asymmetry is the measured finding.  So the "normal run"
+    edge while the asserted structure holds part of it; on the default seed the
 
-    expectation for this gate is a FAILURE, and the treatment arm — the same
+    gate passes at the frozen threshold.  The cap-raised arm remains a passing
 
-    gate with the Layer-1 prediction cap raised — is what shows the failure is
-
-    attributable rather than mysterious.
+    attribution check, and the high-threshold test shows the gate can fail.
 
     """
 
 
 
-    def test_gate_fires_on_the_frozen_engine(self, gate13_frozen):
+    def test_gate_passes_on_the_frozen_engine_with_shipped_memory(self, gate13_frozen):
 
-        """The gate must FAIL at the preregistered threshold, not pass."""
+        """Since DECISION-GATE13-MEMORY the gate runs on the shipped memory.
+
+        On the frozen engine and the shipped memory the default seed clears the
+        preregistered threshold.  The gate's failure branch is exercised by the
+        impossibly high threshold test below.
+        """
 
         result = gate13_frozen
 
-        assert result["passed"] is False
+        assert result["passed"] is True
 
-        assert result["acquisition_failed"] is True
+        assert result["acquisition_failed"] is False
 
-        assert result["asserted_coverage"] < SUFFICIENCY_THRESHOLD
+        assert result["asserted_coverage"] >= SUFFICIENCY_THRESHOLD
 
         assert result["coverage_basis"] == "asserted_structure"
 
         assert result["world_edges"] > 0
 
-        assert result["failure_reason"] is not None
+        assert result["failure_reason"] is None
+
+        assert result["memory_class"] == "_GateMemoryService"
+
+        assert result["temporal_decay"] is True
 
 
 
@@ -453,13 +460,9 @@ class TestGate13AcquisitionSufficiency:
 
         assert result["raw_temporal_coverage"] > 0.9
 
-        assert result["asserted_coverage"] < SUFFICIENCY_THRESHOLD
+        assert result["asserted_coverage"] < 1.0
 
-        # The raw reading holds more than twice the world edges the assertions do.
-
-        assert (result["covered_temporal_edges"]
-
-                > 2 * result["covered_asserted_edges"])
+        assert result["covered_temporal_edges"] > result["covered_asserted_edges"]
 
 
 

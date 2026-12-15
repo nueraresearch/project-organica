@@ -1231,6 +1231,26 @@
       "supersedes": [],
       "answer": "Neither. A2 is closed: the per-edge estimand cannot be tested with this intervention because the only matchable control differs per edge, and the carrier-level unit makes the locality criterion unfalsifiable and changes the estimand. A carrier study, if wanted, is a separate charter.",
       "outcome": "SUPPORTED"
+    },
+    {
+      "id": "Q059",
+      "kind": "governance",
+      "status": "closed",
+      "question": "Should Gate 13 measure the shipped memory with temporal decay on, or keep the observing harness's no-op decay?",
+      "evidence": [
+        "docs/ASSERTION-GAP-SPLIT.md",
+        "docs/assertion_gap_split.json",
+        "docs/GATE13-REMEASURE.md",
+        "docs/gate13_diagnostic_seeds.json",
+        "docs/DECISION-GATE13-MEMORY.md"
+      ],
+      "decisions": [
+        "DECISION-GATE13-MEMORY.md"
+      ],
+      "preregistrations": [],
+      "supersedes": [],
+      "answer": "Shipped memory with temporal decay on. Gate 13 reports a production quantity, so it runs on the organism the project ships. Measured difference: seed 20261100 reads 62 / 112 (PASS) on shipped memory and 18 / 112 (FAIL) on the observer's no-op memory; on the six diagnostic seeds the shipped memory passes 5 of 6 at the 120-cycle gate horizon and 5 of 6 at the 110-cycle acquisition horizon, the old observer memory passes 0 of 6, and Layer-1 predictions assert 0 of 112 on every seed because every world edge has co-occurrence count 0 below the floor of 35. The gate horizon (120 vs the pre-registered 110) is left open as a separate question.",
+      "outcome": "SUPPORTED"
     }
   ],
   "schema": {
@@ -1342,6 +1362,10 @@
       {
         "id": "Q058",
         "reason": "opened and answered after the 2026-11-08 pass, by DECISION-A2-ESTIMAND; it was never in the pass's scope, so it is classified here as not reopened rather than reopened"
+      },
+      {
+        "id": "Q059",
+        "reason": "opened and answered after the 2026-11-08 pass, by DECISION-GATE13-MEMORY; its answer is a harness rule about Gate 13's memory class, not a measurement that a build reopening would re-open"
       }
     ]
   }

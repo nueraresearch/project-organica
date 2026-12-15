@@ -1,0 +1,35 @@
+{
+ "seed": 20261102,
+ "gate_asserted": 58,
+ "gate_coverage": 0.517857,
+ "gate_verdict": "PASS",
+ "gate_asserted_edges": 165,
+ "gate_fingerprint": "52ee54e94149f0aa",
+ "acquisition_asserted": 53,
+ "acquisition_coverage": 0.473214,
+ "acquisition_verdict": "FAIL",
+ "observer_asserted": 19,
+ "observer_coverage": 0.169643,
+ "observer_verdict": "FAIL",
+ "split": {
+  "asserted_via_prediction": 0,
+  "asserted_via_other_structure": 53,
+  "lost_not_stored": 0,
+  "lost_thresholded": 0,
+  "lost_cooccurrence_floor": 59,
+  "lost_cap": 0,
+  "lost_other": 0
+ },
+ "asserted_by_type": {
+  "prediction_candidate": 0,
+  "process_candidate": 0,
+  "loop_candidate": 53,
+  "hypothesis": 0,
+  "workflow_concept": 0,
+  "dream": 2,
+  "concept_candidate": 0,
+  "phrase_candidate": 0
+ },
+ "gate_agreement": true,
+ "replay_matches_report": true
+}

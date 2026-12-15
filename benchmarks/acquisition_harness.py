@@ -166,6 +166,18 @@ class _CountingMemoryService(ObservingMemoryService):
         return event
 
 
+class _GateMemoryService(MemoryService):
+    """The memory Gate 13 measures: the shipped engine's own, decay included.
+
+    The gate reports a production quantity -- asserted coverage after
+    acquisition -- so it runs on the memory the organism runs: temporal edges
+    decay every sleep cycle.  ``_CountingMemoryService`` inherits
+    ``ObservingMemoryService.decay_temporal_edges``, a no-op kept for the A7
+    audit invariant, so using that class here measured a graph the shipped
+    engine does not have (docs/DECISION-GATE13-MEMORY.md, 2026-12-15).
+    """
+
+
 def gate_content_identity(
     seed: int = DEFAULT_SEED,
     cycles: int = SHORT_CYCLES,
@@ -560,6 +572,11 @@ def gate_acquisition_sufficiency(
     treatment arm of the paired capacity diagnostic, exposed here so that the
     gate's failure can be attributed rather than merely observed.
 
+    Since ``DECISION-GATE13-MEMORY`` (2026-12-15) the gate runs on the shipped
+    ``MemoryService`` (temporal decay on), not on the observing subclass whose
+    ``decay_temporal_edges`` is a no-op.  The reading is therefore the one the
+    organism itself produces.
+
     If asserted coverage < threshold, the seed is flagged as
     ``acquisition_failed``.  A seed in this state MUST NOT subsequently be
     labelled ``transfer_failure``.
@@ -581,7 +598,7 @@ def gate_acquisition_sufficiency(
         failure_reason           str | None
     """
     db_path = _make_scratch_db("gate13")
-    mem = _CountingMemoryService(str(db_path))
+    mem = _GateMemoryService(str(db_path))
 
     world = generate_compositional_world(seed=seed, cycles=cycles)
     events_text = world["events"]
@@ -661,6 +678,8 @@ def gate_acquisition_sufficiency(
         "acquisition_failed": acquisition_failed,
         "failure_reason": failure_reason,
         "arm": service_cls.__name__ if service_cls is not None else "SleepService",
+        "memory_class": type(mem).__name__,
+        "temporal_decay": True,
         "asserted_edges": len(asserted_pairs),
         "asserted_fingerprint": asserted_fingerprint(asserted_pairs),
     }

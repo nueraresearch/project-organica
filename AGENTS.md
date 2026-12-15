@@ -142,6 +142,11 @@ python -m benchmarks.p3_belief_replication --measure --workers 3   # S2, P3 Adde
 python -m benchmarks.p3_belief_replication --finish --render --check
 python -m benchmarks.p3_result_channel --measure --workers 3   # S3, P3 result channel (~1.5 h on 3 workers)
 python -m benchmarks.p3_result_channel --finish --render --check
+python -m benchmarks.assertion_gap_split --seed 20261100 --write   # Path 1 diagnostic (~15 s)
+python -m benchmarks.assertion_gap_split --check
+python -m benchmarks.gate13_diagnostic_seeds --write --workers 3   # Gate 13, six seeds (~2 min)
+python -m benchmarks.gate13_diagnostic_seeds --render
+python -m benchmarks.gate13_diagnostic_seeds --check --workers 3
 ```
 
 The study daemon may be running against `memory.db`. Prefer read-only inspection, or work on a copy, so you do not disturb a multi-week run.

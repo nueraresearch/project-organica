@@ -14,11 +14,11 @@ whitespace-normalised text, so the index cannot paraphrase the record.
 
 | status | count | meaning |
 | --- | --- | --- |
-| ADOPTED | 31 | in force; the document records it as implemented or effective |
+| ADOPTED | 32 | in force; the document records it as implemented or effective |
 | WITHDRAWN | 1 | reversed by its own record; kept because a correction is part of the record |
 | PENDING | 4 | decided and not in force; the document says so |
 | CLOSED | 1 | closed without adjudication; the document says what closed and what did not |
-| **total** | **37** | |
+| **total** | **38** | |
 
 ## The decisions
 
@@ -842,6 +842,28 @@ uncomputable, and the cause that fired first is the one worth reporting.
 **Evidence.** `docs/DECISION-V2-FIRST-CELL-INTERPRETATION.md`, `docs/V2-FIRST-EXPERIMENT-PREREGISTRATION.md`, `benchmarks/v2_first_cell_runner.py`, `tests/test_v2_first_cell_runner.py`, `docs/USER-MANUAL.md`, `CHANGELOG.md`
 
 **Record.** `docs/DECISION-V2-RUNTIME-FAILURE.md`
+
+### DECISION-GATE13-MEMORY — Decision: Gate 13 runs on the shipped memory, temporal decay on
+
+**Status.** ADOPTED — *"ADOPTED 2026-12-15 — Gate 13 runs on the shipped MemoryService, temporal decay on"*
+
+**Decided.**
+
+- Gate 13 runs on the shipped engine's memory, with temporal decay on.
+- The old gate memory's decay no-op is kept for the audit probe and other gates, and is no longer Gate 13's memory.
+- The archived acquisition verdicts stay as recorded; the re-measurement is reported beside them, not substituted for them.
+
+**Rejected.**
+
+- *Keep the observer's no-op decay in Gate 13* — because *"The no-op measures a temporal graph the shipped engine does not have, so the gate would pass or fail a counterfactual organism."*
+- *Change the 0.50 threshold or the asserted basis at the same time* — because *"The threshold and the readout are frozen in the acquisition preregistration and are not this decision's to change."*
+- *Re-score the archived acquisition verdicts under the new rule* — because *"The archived verdicts were produced under a recorded instrument and a published record is not rewritten; the re-measurement is reported beside them."*
+
+**Rests on.** Q059 (closed)
+
+**Evidence.** `docs/assertion_gap_split.json`, `docs/ASSERTION-GAP-SPLIT.md`, `docs/gate13_diagnostic_seeds.json`, `docs/GATE13-REMEASURE.md`, `docs/DECISION-GATE13-MEMORY.md`
+
+**Record.** `docs/DECISION-GATE13-MEMORY.md`
 
 ## What this graph is not
 

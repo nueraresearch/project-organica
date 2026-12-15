@@ -1210,6 +1210,39 @@
         "CHANGELOG.md"
       ],
       "superseded_by": null
+    },
+    {
+      "decision_id": "DECISION-GATE13-MEMORY",
+      "date": "2026-12-15",
+      "status": "ADOPTED",
+      "status_quote": "ADOPTED 2026-12-15 — Gate 13 runs on the shipped MemoryService, temporal decay on",
+      "chosen": [
+        "Gate 13 runs on the shipped engine's memory, with temporal decay on.",
+        "The old gate memory's decay no-op is kept for the audit probe and other gates, and is no longer Gate 13's memory.",
+        "The archived acquisition verdicts stay as recorded; the re-measurement is reported beside them, not substituted for them."
+      ],
+      "rejected": [
+        {
+          "alternative": "Keep the observer's no-op decay in Gate 13",
+          "reason": "The no-op measures a temporal graph the shipped engine does not have, so the gate would pass or fail a counterfactual organism."
+        },
+        {
+          "alternative": "Change the 0.50 threshold or the asserted basis at the same time",
+          "reason": "The threshold and the readout are frozen in the acquisition preregistration and are not this decision's to change."
+        },
+        {
+          "alternative": "Re-score the archived acquisition verdicts under the new rule",
+          "reason": "The archived verdicts were produced under a recorded instrument and a published record is not rewritten; the re-measurement is reported beside them."
+        }
+      ],
+      "evidence": [
+        "docs/assertion_gap_split.json",
+        "docs/ASSERTION-GAP-SPLIT.md",
+        "docs/gate13_diagnostic_seeds.json",
+        "docs/GATE13-REMEASURE.md",
+        "docs/DECISION-GATE13-MEMORY.md"
+      ],
+      "superseded_by": null
     }
   ]
 }
