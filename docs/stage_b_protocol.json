@@ -762,6 +762,9 @@
         20320107,
         20320108
       ],
+      "docs/assertion_gap_split.json": [
+        20261100
+      ],
       "docs/assertion_provenance_replication.json": [
         20613101,
         20613102,
@@ -817,6 +820,34 @@
       ],
       "docs/candidate_supersession_gate13_effect.json": [
         20261100
+      ],
+      "docs/capability_sprint.json": [
+        20261301,
+        20261302,
+        20261303,
+        20261304,
+        20261305,
+        20261306,
+        20261311,
+        20261312,
+        20261313,
+        20261314,
+        20261315,
+        20261316,
+        20261317,
+        20261318,
+        20261319,
+        20261320,
+        20261321,
+        20261322,
+        20261331,
+        20261332,
+        20261333,
+        20261334,
+        20261335,
+        20261336,
+        20261337,
+        20261338
       ],
       "docs/confidence_posterior.json": [
         700001001,
@@ -1592,6 +1623,14 @@
         20270900
       ],
       "docs/gate13_counterfactual_audit.json": [
+        20261101,
+        20261102,
+        20261103,
+        20261104,
+        20261105
+      ],
+      "docs/gate13_diagnostic_seeds.json": [
+        20261100,
         20261101,
         20261102,
         20261103,
@@ -2873,6 +2912,14 @@
         20302402,
         20302403
       ],
+      "docs/p3_belief_replication.json": [
+        20261023,
+        20261214
+      ],
+      "docs/p3_result_channel.json": [
+        20261023,
+        20261214
+      ],
       "docs/pair_resolver_stability.json": [
         20261101,
         20301801,
@@ -4069,7 +4116,7 @@
         20800101
       ]
     },
-    "consumed_total": 1760,
+    "consumed_total": 1780,
     "candidate_block": [
       700000001,
       700000724
@@ -4105,12 +4152,12 @@
     },
     "substitution_allowed": false,
     "overlap_with_consumed": [],
-    "disjoint_proved_against": 265,
+    "disjoint_proved_against": 270,
     "scan_scope": "every *.json directly under docs/, which is where every artifact lives; docs/ contains no subdirectory. A pre-run table marked not_a_result is skipped: it reserves its own block's design cells and has consumed no seed.",
     "self_artifact_excluded": "docs/stage_b_protocol.json, docs/stage_b_allocation.json, docs/stage_b_allocation_0.16.0.json and docs/stage_b_runner.json, because each records this block and would otherwise overlap it; plus docs/cross_context_reuse_benchmark_earned.json and docs/cross_context_reuse_priming_provenance.json, which re-measure the block already consumed by docs/cross_context_reuse_benchmark.json; plus docs/a1_seed_reservations.json, a registry of reserved-but-unspent blocks: an integer there is a reservation, not a consumed seed",
     "harvest_rule": "every integer under a key naming a seed, including integers held in lists; the earlier walker missed list-held seeds and undercounted the corpus",
     "scan_outside_docs": {
-      "files_scanned": 18,
+      "files_scanned": 19,
       "with_seed_keys": {},
       "overlap_with_block": [],
       "note": "The same rule run over the rest of the tree, so the width of the scan is measured rather than assumed. A file outside docs/ that names a seed in the block appears here instead of being missed silently."
