@@ -19,7 +19,7 @@ FIELDS = {
     "access_right": "open",
     "license": "CC-BY-4.0",
     "title": "A title",
-    "creators": [{"name": "Beebe, Jeremy Blain Thompson",
+    "creators": [{"name": "Beebe, J.B.T.",
                   "affiliation": "Nuera RDL",
                   "orcid": "0009-0009-2394-9714"}],
     "description": "x" * 40,

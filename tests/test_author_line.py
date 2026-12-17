@@ -23,6 +23,12 @@ def test_prepare_uses_the_sentinel_and_no_backslash_pair():
     assert title == "A Title"
 
 
+def test_plain_author_drops_the_affiliation_parenthetical():
+    _body, _title, _author, plain = rp.prepare(
+        "# A Title\n\n**Author:** Beebe, J.B.T. (Nuera RDL) \u2014 ORCID\n\nBody.\n")
+    assert plain == "Beebe, J.B.T."
+
+
 def test_the_sentinel_becomes_a_real_break(tmp_path):
     tex = tmp_path / "paper.tex"
     tex.write_text("\\author{A " + rp.AUTHOR_BREAK + " B}", encoding="utf-8")
