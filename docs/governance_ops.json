@@ -28,7 +28,17 @@
   "owners": {},
   "reviews": {
     "questions": {},
-    "constraints": {}
+    "constraints": {
+      "K3 - longitudinal integration reversed": {
+        "review_by": "2027-01-16"
+      },
+      "Attribution - mechanism not identifiable": {
+        "review_by": "2027-01-16"
+      },
+      "K1S - support-gated co-occurrence admission": {
+        "review_by": "2027-01-16"
+      }
+    }
   },
   "waivers": [],
   "events": [
