@@ -1,0 +1,540 @@
+{
+  "schema": "functional-utility-transfer-replication-v1",
+  "description": "Raw JSON outputs from the five per-seed runs of the corrected functional-utility transfer harness.",
+  "command": "PYTHONHASHSEED=0 python -m benchmarks.functional_utility_transfer_experiment --seed <SEED> --cycles 200 --json",
+  "cycles": 200,
+  "seeds": [
+    20261100,
+    20261101,
+    20261102,
+    20261103,
+    20261104
+  ],
+  "runs": [
+    {
+      "ok": true,
+      "seed": 20261100,
+      "cycles": 200,
+      "world_cycles": 200,
+      "formation_cycles": 110,
+      "database": "/tmp/organica_de4gri1t/functional_utility_1896.db",
+      "vocabulary_size": 16,
+      "baseline": {
+        "family": "bigram",
+        "config": {
+          "alpha": 0.1,
+          "half_life": null,
+          "window": 400
+        },
+        "tuning_log_loss": 0.306206
+      },
+      "success_threshold": 0.05,
+      "difficulty_headroom_gate": 0.05,
+      "withheld": {
+        "organica": {
+          "log_loss": 0.457319,
+          "brier": 0.118737,
+          "n": 123
+        },
+        "baseline": {
+          "log_loss": 0.961136,
+          "brier": 0.131114,
+          "n": 123
+        },
+        "ceiling": {
+          "log_loss": 0.237715,
+          "brier": 0.077812,
+          "n": 123
+        },
+        "margin_baseline_minus_organica": 0.503817,
+        "difficulty": {
+          "ceiling_log_loss": 0.237715,
+          "baseline_log_loss": 0.961136,
+          "headroom_log_loss": 0.723421,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 123,
+          "n_cells": 3936,
+          "n_positive": 492,
+          "n_negative": 3444,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 4,
+          "min_count": 0,
+          "max_count": 67,
+          "mean_count": 15.375
+        },
+        "available": true
+      },
+      "transfer": {
+        "organica": {
+          "log_loss": 0.405324,
+          "brier": 0.113384,
+          "n": 399
+        },
+        "baseline": {
+          "log_loss": 0.432079,
+          "brier": 0.106103,
+          "n": 399
+        },
+        "ceiling": {
+          "log_loss": 0.272383,
+          "brier": 0.0905,
+          "n": 399
+        },
+        "margin_baseline_minus_organica": 0.026755,
+        "difficulty": {
+          "ceiling_log_loss": 0.272383,
+          "baseline_log_loss": 0.432079,
+          "headroom_log_loss": 0.159696,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 399,
+          "n_cells": 12768,
+          "n_positive": 1596,
+          "n_negative": 11172,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 16,
+          "min_count": 41,
+          "max_count": 61,
+          "mean_count": 49.875
+        },
+        "available": true
+      },
+      "organica_better_on_withheld": true,
+      "organica_better_on_transfer": true,
+      "success": false
+    },
+    {
+      "ok": true,
+      "seed": 20261101,
+      "cycles": 200,
+      "world_cycles": 200,
+      "formation_cycles": 110,
+      "database": "/tmp/organica__w7bsnt_/functional_utility_1901.db",
+      "vocabulary_size": 16,
+      "baseline": {
+        "family": "bigram",
+        "config": {
+          "alpha": 0.1,
+          "half_life": null,
+          "window": 400
+        },
+        "tuning_log_loss": 0.321689
+      },
+      "success_threshold": 0.05,
+      "difficulty_headroom_gate": 0.05,
+      "withheld": {
+        "organica": {
+          "log_loss": 0.456069,
+          "brier": 0.11851,
+          "n": 124
+        },
+        "baseline": {
+          "log_loss": 0.971644,
+          "brier": 0.130763,
+          "n": 124
+        },
+        "ceiling": {
+          "log_loss": 0.237715,
+          "brier": 0.077812,
+          "n": 124
+        },
+        "margin_baseline_minus_organica": 0.515575,
+        "difficulty": {
+          "ceiling_log_loss": 0.237715,
+          "baseline_log_loss": 0.971644,
+          "headroom_log_loss": 0.733929,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 124,
+          "n_cells": 3968,
+          "n_positive": 496,
+          "n_negative": 3472,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 4,
+          "min_count": 0,
+          "max_count": 67,
+          "mean_count": 15.5
+        },
+        "available": true
+      },
+      "transfer": {
+        "organica": {
+          "log_loss": 0.403629,
+          "brier": 0.113169,
+          "n": 399
+        },
+        "baseline": {
+          "log_loss": 0.422562,
+          "brier": 0.105733,
+          "n": 399
+        },
+        "ceiling": {
+          "log_loss": 0.274437,
+          "brier": 0.091252,
+          "n": 399
+        },
+        "margin_baseline_minus_organica": 0.018933,
+        "difficulty": {
+          "ceiling_log_loss": 0.274437,
+          "baseline_log_loss": 0.422562,
+          "headroom_log_loss": 0.148125,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 399,
+          "n_cells": 12768,
+          "n_positive": 1596,
+          "n_negative": 11172,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 16,
+          "min_count": 43,
+          "max_count": 68,
+          "mean_count": 49.875
+        },
+        "available": true
+      },
+      "organica_better_on_withheld": true,
+      "organica_better_on_transfer": true,
+      "success": false
+    },
+    {
+      "ok": true,
+      "seed": 20261102,
+      "cycles": 200,
+      "world_cycles": 200,
+      "formation_cycles": 110,
+      "database": "/tmp/organica_3ka6ij9a/functional_utility_1906.db",
+      "vocabulary_size": 16,
+      "baseline": {
+        "family": "bigram",
+        "config": {
+          "alpha": 0.1,
+          "half_life": null,
+          "window": 400
+        },
+        "tuning_log_loss": 0.309972
+      },
+      "success_threshold": 0.05,
+      "difficulty_headroom_gate": 0.05,
+      "withheld": {
+        "organica": {
+          "log_loss": 0.465885,
+          "brier": 0.119396,
+          "n": 119
+        },
+        "baseline": {
+          "log_loss": 0.961066,
+          "brier": 0.130929,
+          "n": 119
+        },
+        "ceiling": {
+          "log_loss": 0.237715,
+          "brier": 0.077812,
+          "n": 119
+        },
+        "margin_baseline_minus_organica": 0.495181,
+        "difficulty": {
+          "ceiling_log_loss": 0.237715,
+          "baseline_log_loss": 0.961066,
+          "headroom_log_loss": 0.723351,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 119,
+          "n_cells": 3808,
+          "n_positive": 476,
+          "n_negative": 3332,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 4,
+          "min_count": 0,
+          "max_count": 65,
+          "mean_count": 14.875
+        },
+        "available": true
+      },
+      "transfer": {
+        "organica": {
+          "log_loss": 0.405267,
+          "brier": 0.113332,
+          "n": 399
+        },
+        "baseline": {
+          "log_loss": 0.425813,
+          "brier": 0.106227,
+          "n": 399
+        },
+        "ceiling": {
+          "log_loss": 0.27418,
+          "brier": 0.091158,
+          "n": 399
+        },
+        "margin_baseline_minus_organica": 0.020546,
+        "difficulty": {
+          "ceiling_log_loss": 0.27418,
+          "baseline_log_loss": 0.425813,
+          "headroom_log_loss": 0.151633,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 399,
+          "n_cells": 12768,
+          "n_positive": 1596,
+          "n_negative": 11172,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 16,
+          "min_count": 36,
+          "max_count": 60,
+          "mean_count": 49.875
+        },
+        "available": true
+      },
+      "organica_better_on_withheld": true,
+      "organica_better_on_transfer": true,
+      "success": false
+    },
+    {
+      "ok": true,
+      "seed": 20261103,
+      "cycles": 200,
+      "world_cycles": 200,
+      "formation_cycles": 110,
+      "database": "/tmp/organica_ytzr8alk/functional_utility_1911.db",
+      "vocabulary_size": 16,
+      "baseline": {
+        "family": "bigram",
+        "config": {
+          "alpha": 0.1,
+          "half_life": null,
+          "window": 400
+        },
+        "tuning_log_loss": 0.315389
+      },
+      "success_threshold": 0.05,
+      "difficulty_headroom_gate": 0.05,
+      "withheld": {
+        "organica": {
+          "log_loss": 0.448942,
+          "brier": 0.117992,
+          "n": 108
+        },
+        "baseline": {
+          "log_loss": 0.931866,
+          "brier": 0.130761,
+          "n": 108
+        },
+        "ceiling": {
+          "log_loss": 0.237715,
+          "brier": 0.077812,
+          "n": 108
+        },
+        "margin_baseline_minus_organica": 0.482924,
+        "difficulty": {
+          "ceiling_log_loss": 0.237715,
+          "baseline_log_loss": 0.931866,
+          "headroom_log_loss": 0.694151,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 108,
+          "n_cells": 3456,
+          "n_positive": 432,
+          "n_negative": 3024,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 4,
+          "min_count": 0,
+          "max_count": 57,
+          "mean_count": 13.5
+        },
+        "available": true
+      },
+      "transfer": {
+        "organica": {
+          "log_loss": 0.402123,
+          "brier": 0.113062,
+          "n": 399
+        },
+        "baseline": {
+          "log_loss": 0.411705,
+          "brier": 0.105169,
+          "n": 399
+        },
+        "ceiling": {
+          "log_loss": 0.268274,
+          "brier": 0.088997,
+          "n": 399
+        },
+        "margin_baseline_minus_organica": 0.009582,
+        "difficulty": {
+          "ceiling_log_loss": 0.268274,
+          "baseline_log_loss": 0.411705,
+          "headroom_log_loss": 0.143431,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 399,
+          "n_cells": 12768,
+          "n_positive": 1596,
+          "n_negative": 11172,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 16,
+          "min_count": 36,
+          "max_count": 55,
+          "mean_count": 49.875
+        },
+        "available": true
+      },
+      "organica_better_on_withheld": true,
+      "organica_better_on_transfer": true,
+      "success": false
+    },
+    {
+      "ok": true,
+      "seed": 20261104,
+      "cycles": 200,
+      "world_cycles": 200,
+      "formation_cycles": 110,
+      "database": "/tmp/organica_rdu5e4zb/functional_utility_1920.db",
+      "vocabulary_size": 16,
+      "baseline": {
+        "family": "bigram",
+        "config": {
+          "alpha": 0.1,
+          "half_life": null,
+          "window": 400
+        },
+        "tuning_log_loss": 0.312905
+      },
+      "success_threshold": 0.05,
+      "difficulty_headroom_gate": 0.05,
+      "withheld": {
+        "organica": {
+          "log_loss": 0.45168,
+          "brier": 0.118209,
+          "n": 122
+        },
+        "baseline": {
+          "log_loss": 0.966749,
+          "brier": 0.130859,
+          "n": 122
+        },
+        "ceiling": {
+          "log_loss": 0.237715,
+          "brier": 0.077812,
+          "n": 122
+        },
+        "margin_baseline_minus_organica": 0.515069,
+        "difficulty": {
+          "ceiling_log_loss": 0.237715,
+          "baseline_log_loss": 0.966749,
+          "headroom_log_loss": 0.729034,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 122,
+          "n_cells": 3904,
+          "n_positive": 488,
+          "n_negative": 3416,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 4,
+          "min_count": 0,
+          "max_count": 65,
+          "mean_count": 15.25
+        },
+        "available": true
+      },
+      "transfer": {
+        "organica": {
+          "log_loss": 0.401709,
+          "brier": 0.112998,
+          "n": 399
+        },
+        "baseline": {
+          "log_loss": 0.405825,
+          "brier": 0.104733,
+          "n": 399
+        },
+        "ceiling": {
+          "log_loss": 0.271356,
+          "brier": 0.090125,
+          "n": 399
+        },
+        "margin_baseline_minus_organica": 0.004116,
+        "difficulty": {
+          "ceiling_log_loss": 0.271356,
+          "baseline_log_loss": 0.405825,
+          "headroom_log_loss": 0.134469,
+          "gate": 0.05,
+          "discriminative": true
+        },
+        "label_balance": {
+          "n_pairs": 399,
+          "n_cells": 12768,
+          "n_positive": 1596,
+          "n_negative": 11172,
+          "positive_rate": 0.125,
+          "expected_positive_rate": 0.125
+        },
+        "tag_balance": {
+          "vocab_size": 16,
+          "distinct_tags_observed": 16,
+          "min_count": 39,
+          "max_count": 61,
+          "mean_count": 49.875
+        },
+        "available": true
+      },
+      "organica_better_on_withheld": true,
+      "organica_better_on_transfer": true,
+      "success": false
+    }
+  ]
+}
