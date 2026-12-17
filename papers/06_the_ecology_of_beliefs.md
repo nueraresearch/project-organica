@@ -1,6 +1,6 @@
 # Paper 6: The Ecology of Beliefs: Evolutionary Dynamics in Continual Cognitive Substrates
 
-**Authors**: Jeremy et al. (Nuera Research)  
+**Author:** Beebe, J.B.T. (Nuera Research)  
 **Date**: October 2026  
 **Draft status:** Historical manuscript; not submitted or published. Requires claim-by-claim evidence audit before circulation.
 **License:** CC-BY-4.0. Copyright 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See `papers/LICENSE`.
