@@ -65,8 +65,8 @@ PAPERS = [
 
 #: The deposited PDFs' own document properties.  Without these the file opens
 #: with an empty title bar and imports into a reference manager as an untitled,
-#: unattributed document, because hyperref only fills them from ``\title`` and
-#: ``\author`` when asked -- and this template's title is a ``\parbox``, so
+#: unattributed document, because hyperref only fills them from ``\\title`` and
+#: ``\\author`` when asked -- and this template's title is a ``\\parbox``, so
 #: ``pdfusetitle`` would copy the markup instead of the words.  The titles are
 #: the papers' own titles, not the project's "Paper 1/2" labels.
 PDF_INFO = {
@@ -123,7 +123,7 @@ def prepare(markdown: str) -> tuple[str, str, str, str]:
     author_match = AUTHOR_RE.search(markdown)
     title = title_match.group("title") if title_match else ""
     author = author_match.group("author") if author_match else ""
-    plain_author = author.split(" \u2014 ")[0].strip()
+    plain_author = re.sub(r"\s*\([^)]*\)\s*$", "", author.split(" \u2014 ")[0].strip())
     # The author line is a single hbox in a LaTeX title block, so a name, an
     # ORCID URL and an address on one line run 63 pt into the margin.  Split
     # it at the em dashes the manuscript already uses as separators.
@@ -504,8 +504,8 @@ def _em(text: str) -> float:
 def _cell_text(cell: str) -> str:
     """A cell's words, with pandoc's header wrappers removed.
 
-    Pandoc sets each header cell inside ``\begin{minipage}[b]{\linewidth}
-    \raggedright``; its scaffolding is not text, and leaving ``minipage[b]``
+    Pandoc sets each header cell inside ``\\begin{minipage}[b]{\\linewidth}
+    \\raggedright``; its scaffolding is not text, and leaving ``minipage[b]``
     in the measurement would reserve 5.5 em for every column and make the
     table look too wide to divide at all.
     """
