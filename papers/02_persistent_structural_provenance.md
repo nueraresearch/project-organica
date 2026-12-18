@@ -277,7 +277,7 @@ Elhage, N., Nanda, N., Olsson, C., Henighan, T., Joseph, N., Mann, B., Askell, A
 
 Moreau, L., & Missier, P. (Eds.). (2013). *PROV-DM: The PROV data model*. W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-dm/
 
-Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., & Gal, Y. (2024). AI models collapse when trained on recursively generated data. *Nature, 640*(8058), 755–759. https://doi.org/10.1038/s41586-024-07566-y
+Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., & Gal, Y. (2024). AI models collapse when trained on recursively generated data. *Nature, 631*(8022), 755–759. https://doi.org/10.1038/s41586-024-07566-y
 
 **Source notes.** All five sources were retrieved and read at the URLs above on 2026-10-29; the quoted phrases in §2 are verbatim from those sources, and the metadata (authors, venue, date, volume, pages) was checked against the arXiv record, the Transformer Circuits Thread page, the Crossref record, and the W3C Recommendation header respectively. Each source carries one specific distinction and is not cited for anything else: ACM Publications for reconstruction-versus-replication, Elhage et al. for the framing of external reconstruction and the bounding of its reach, Bau et al. for a worked instance of external rule localization and editing, Moreau & Missier for provenance as a standard external record, and Shumailov et al. for the literature parallel to Organica's measured self-sourced relations. An author correction to Shumailov et al. was published in *Nature, 640*(8058):E6 (2025); it corrects a notation error in that paper's theoretical-intuition section and does not alter the empirical result cited here. No claim in this paper depends on a source that has not been read.
 
