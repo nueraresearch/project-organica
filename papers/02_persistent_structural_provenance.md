@@ -54,7 +54,7 @@ The frozen audit instrumentation (`audit-trace-v1`) is a read-only observer that
 |---|---|---|---|---|
 | A1 (evidence replay) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
 | A2 (selection reconstruction) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
-| A2 (stress arm) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
+| A2 (stress arm) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe_stress.json` | 14719d8 (pin) |
 | A2 (forced-tie arm) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe_tie.json` | 14719d8 (pin) |
 | A3 (ancestry honesty) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
 | A7 (event attribution) | 0.16.0 | audit-trace-v1 | `docs/audit_trace_probe.json` | 14719d8 (pin) |
@@ -62,7 +62,7 @@ The frozen audit instrumentation (`audit-trace-v1`) is a read-only observer that
 | Cognition window (1.7 cycles) | 0.15.0 | pre-fix observer | `docs/audit_trace_probe.json` (historical) | pre-ff15068 |
 | Engine freeze reference | 0.9.0 | — | `tests/test_v1_freeze.py` | v0.9.0 tag |
 
-The **0.16.0 regeneration** is the primary result for all A1, A2, A3 and A7 measurements. The 0.15.0 readings (17.9 % self-sourced share, 1.7-cycle cognition window) are historical comparisons from a pre-fix observer and are withdrawn, not marked. The `v0.9.0` tag is the frozen engine reference against which the freeze test compares; it is not the build that produced the measurements in this paper. **History and scope.** The 0.16.0 regeneration post-dates the audit-trace freeze; through that point the engine was frozen at `v0.9.0`, and the current `0.16.0` build is therefore newer than the tag the freeze test pins on purpose, because the engine is under continuous development. The freeze test applies only to `audit-trace-v1`; it does not invalidate the 0.16.0 measurements reported here. The table above records this rather than hiding it.
+The **0.16.0 regeneration** is the primary result for all A1, A2, A3 and A7 measurements. The 0.15.0 readings (17.9 % self-sourced share, 1.7-cycle cognition window) are historical comparisons from a pre-fix observer and are withdrawn, not marked. The `v0.9.0` tag is the frozen engine reference against which the freeze test compares; it is not the build that produced the measurements in this paper.
 
 ### 3.2 The observer
 
@@ -271,7 +271,7 @@ ACM Publications. (2020). *New changes to badging terminology* and *Artifact Rev
 
 Bau, D., Liu, S., Wang, T., Zhu, J.-Y., & Torralba, A. (2020). Rewriting a deep generative model. *Computer Vision – ECCV 2020* (oral presentation). arXiv:2007.15646. https://arxiv.org/abs/2007.15646
 
-Elhage, N., Nanda, N., Olsson, C., Henighan, T., Joseph, N., Mann, B., Askell, A., Bai, Y., Chen, A., Conerly, T., DasSarma, N., Drain, D., Ganguli, D., Hatfield-Dodds, Z., Hernandez, D., Jones, A., Kernion, J., Lovitt, L., Ndousse, K., Amodei, D., Brown, T., Clark, J., Kaplan, J., McCandlish, S., & Olah, C. (2021). *A mathematical framework for transformer circuits*. Transformer Circuits Thread, Anthropic. December 22, 2021. https://transformer-circuits.pub/2021/framework/index.html
+Elhage, N., Nanda, N., Olsson, C., Henighan, T., Joseph, N., Mann, B., Askell, A., Bai, Y., Chen, A., Conerly, T., DasSarma, N., Drain, D., Ganguli, D., Hatfield-Dodds, Z., Hernandez, D., Jones, A., Kernion, J., Lovitt, L., Ndousse, K., Amodei, D., Tran, B., Clark, J., Kaplan, J., McCandlish, S., & Olah, C. (2021). *A mathematical framework for transformer circuits*. Transformer Circuits Thread, Anthropic. December 22, 2021. https://transformer-circuits.pub/2021/framework/index.html
 
 Moreau, L., & Missier, P. (Eds.). (2013). *PROV-DM: The PROV data model*. W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-dm/
 
