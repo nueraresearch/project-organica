@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a citation or author metadata surface does not use Beebe, J.B.T."""
+"""Fail when a citation or author metadata surface does not use Beebe, J.B.T. as Independent Researcher."""
 import json
 import re
 import sys
@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUTHOR = "Beebe, J.B.T."
+AFFILIATION = "Independent Researcher"
 PROBLEMS = []
 
 
@@ -38,6 +39,10 @@ def check_zenodo(relative):
     names = [item.get("name") if isinstance(item, dict) else None for item in creators]
     if names != [AUTHOR]:
         report(f"{relative} creators", f"expected {[AUTHOR]!r}, found {names!r}")
+    affiliations = [item.get("affiliation") if isinstance(item, dict) else None for item in creators]
+    if affiliations != [AFFILIATION]:
+        report(f"{relative} creators affiliation",
+               f"expected {[AFFILIATION]!r}, found {affiliations!r}")
 
 
 def check_zenodo_files():
@@ -93,21 +98,38 @@ def check_citation_cff():
     if pairs != [("Beebe", "J.B.T.")]:
         report(f"{relative} authors (family-names, given-names)",
                f"expected [('Beebe', 'J.B.T.')], found {pairs!r}")
+    affiliations = [entry.get("affiliation") for entry in entries]
+    if affiliations != [AFFILIATION]:
+        report(f"{relative} authors affiliation",
+               f"expected {[AFFILIATION]!r}, found {affiliations!r}")
 
 
 def check_papers():
     for path in sorted((ROOT / "papers").glob("0*.md")):
         relative = f"papers/{path.name}"
         found = []
+        found_affiliations = []
         for line in path.read_text(encoding="utf-8-sig").splitlines():
             match = re.match(r"^\*\*Authors?:\*\*\s*(.+?)\s*$", line)
             if not match:
                 continue
-            name = match.group(1).split(" — ")[0].strip()
-            name = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+            parts = match.group(1).split(" — ")
+            first = parts[0].strip()
+            affiliation_match = re.search(r"\(([^)]*)\)\s*$", first)
+            if affiliation_match:
+                affiliation = affiliation_match.group(1).strip()
+            elif len(parts) > 1 and "@" not in parts[1] and "://" not in parts[1]:
+                affiliation = parts[1].strip()
+            else:
+                affiliation = None
+            name = re.sub(r"\s*\([^)]*\)\s*$", "", first).strip()
             found.append(name)
+            found_affiliations.append(affiliation)
         if found != [AUTHOR]:
             report(f"{relative} author line", f"expected {[AUTHOR]!r}, found {found!r}")
+        if found_affiliations != [AFFILIATION]:
+            report(f"{relative} author affiliation",
+                   f"expected {[AFFILIATION]!r}, found {found_affiliations!r}")
 
 
 def main():
@@ -117,9 +139,9 @@ def main():
     if PROBLEMS:
         for problem in PROBLEMS:
             print(f"AUTHOR DRIFT  {problem}", file=sys.stderr)
-        print(f"check-author: {len(PROBLEMS)} surface(s) do not use {AUTHOR}", file=sys.stderr)
+        print(f"check-author: {len(PROBLEMS)} surface(s) do not use {AUTHOR} as {AFFILIATION}", file=sys.stderr)
         return 1
-    print(f"check-author: every citation and author metadata surface uses {AUTHOR}")
+    print(f"check-author: every citation and author metadata surface uses {AUTHOR} as {AFFILIATION}")
     return 0
 
 
