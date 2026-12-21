@@ -7,7 +7,7 @@
 **Proposal:** [`CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md`](CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md).
 
 - **SHA-256 before audit:** `046664a1b15182d3d13cc9d9df63d610d20db80d725c8fa7bb2399fd674c6827`
-- **SHA-256 after audit corrections:** `ff186742f29ec6790615a83da5acb83b8995b01e19e3feb2130b544b316084c9`
+- **SHA-256 after audit corrections:** `f5c500c4798e710559c5612c42c1c77b02af00be2791c750d8dd218a51187aff`
 
 The digest changed because the proposal is a draft. No grant or frozen record names the draft digest. This audit does not approve or freeze it.
 
@@ -76,7 +76,7 @@ No `v0.18.0` tag exists. The proposal now says the build is unreleased. The froz
 
 Verification ran after all edits and ran no cell.
 
-- **Proposal state:** the status line is still **PROPOSAL — NOT APPROVED, NOT FROZEN, NOT RUN**. Its SHA-256 is `ff186742f29ec6790615a83da5acb83b8995b01e19e3feb2130b544b316084c9`, matching the value above.
+- **Proposal state:** the status line is still **PROPOSAL — NOT APPROVED, NOT FROZEN, NOT RUN**. Its SHA-256 is `f5c500c4798e710559c5612c42c1c77b02af00be2791c750d8dd218a51187aff`, matching the value above.
 - **No dose run material:** `benchmarks/causal_sufficiency_regeneration_dose.py` is absent. No regeneration-dose artifact, part, grant or freeze record is present. The dose seeds occur only in the proposal, this audit record and the manual.
 - **Frozen hashes unchanged:**
   - regeneration-source pre-registration: `e4abe043bdb1f9f8572e90c19cb589fccc314a10808484e08d3b21836d5d3d75`
@@ -85,7 +85,7 @@ Verification ran after all edits and ran no cell.
   - regeneration harness: `b3f385db818119245070f5df5c14d8d2bc3f394bea17a0ca53a0eb8fc621769e`
   - `docs/engine_pin.json`: `f0f76f60242a0b7e7d3db10c16542de1f84424a416a8272c70ca1eb63410d284`
   - `docs/governance_ops.json`: `86c790a9ba460a6453bdb2f3d362e597256414a92d975d6a8b9e6e48d5e25321`
-  - source and regeneration authorisation files: `0881ed2cc3bb0ea6242b8a39799928403d4821b4b995df5826e8c182e1cbf0de` and `f38ec11cc9fd0fc2a6a932eb9b1fcba40390e34305828b642682729a6a420c01`
+  - source and regeneration authorization files: `0881ed2cc3bb0ea6242b8a39799928403d4821b4b995df5826e8c182e1cbf0de` and `f38ec11cc9fd0fc2a6a932eb9b1fcba40390e34305828b642682729a6a420c01`
 - **Focused tests:** `python -m pytest tests/test_doc_placeholders.py tests/test_causal_sufficiency_regeneration_source.py tests/test_causal_sufficiency_regeneration.py tests/test_engine_pin.py -q` returned `45 passed`; `tests/test_versioning.py -q` returned `12 passed`.
 - **Frozen block checks:** `python -m benchmarks.causal_sufficiency_regeneration_source --check` and `python -m benchmarks.causal_sufficiency_regeneration --check` both returned `ok`.
 - **Build and stamp checks:** `python -m benchmarks.engine_pin --check` returned `14 files at version 0.18.0`; `python -m benchmarks.engine_stamp --check` returned `241 artifact writer(s) checked, 17 historical artifact(s) grandfathered`.

@@ -163,9 +163,9 @@ No capability, transfer, retention or general engine claim follows from any labe
 
 **Approval required.** This is a proposal. No harness, seed, arm, cell, artifact, part or page is created by this document. Before any harness build or cell execution, the user must record a dated approval that names this file and its SHA-256. The design audit record approves, freezes and runs nothing.
 
-**If approved, this grant authorises only:** (a) building and testing `benchmarks/causal_sufficiency_regeneration_dose.py`; (b) the six-arm block on the five primary seeds `20520001`–`20520005` plus the second-process replicate of `20520001`; and (c) the endpoints, gates, floor, bootstrap and decision mapping fixed in §§6–9.
+**If approved, this grant authorizes only:** (a) building and testing `benchmarks/causal_sufficiency_regeneration_dose.py`; (b) the six-arm block on the five primary seeds `20520001`–`20520005` plus the second-process replicate of `20520001`; and (c) the endpoints, gates, floor, bootstrap and decision mapping fixed in §§6–9.
 
-**This grant does not authorise:**
+**This grant does not authorize:**
 
 - any engine change, version bump, pin change, tag or promotion;
 - any change to the V1 or V2 frozen pre-registration, grant, artifact, parts, page or blocker, or any V1 or V2 re-run, re-score or reuse of cells;
