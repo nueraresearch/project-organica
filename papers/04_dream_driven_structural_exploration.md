@@ -1,6 +1,6 @@
 # Paper 4: Dream Candidates as Unvalidated Structural Proposals in Organica
 
-**Authors:** Jeremy et al. (Nuera Research)  
+**Author:** Beebe, J.B.T. (Independent Researcher)  
 **Draft status:** Descriptive framework revision, 2026-10-27; revised 2026-11-06 to record the matched no-dream arm reported in Paper 07. Not submitted or published.  
 **License:** CC-BY-4.0. Copyright 2026 J.B.T. Beebe, Nuera Research and Developmental Laboratories. See `papers/LICENSE`.
 **Scope:** Dream-generation representation and validation boundaries. The layer is now shown to be load-bearing for internal inventory; efficacy on an external outcome is unestablished.
