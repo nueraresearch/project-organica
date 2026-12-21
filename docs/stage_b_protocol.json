@@ -849,6 +849,34 @@
         20261337,
         20261338
       ],
+      "docs/causal_sufficiency_subject_side.json": [
+        1476,
+        1477,
+        1478,
+        1481,
+        1492,
+        29661,
+        30799,
+        31081,
+        31496,
+        31661,
+        31768,
+        32408,
+        34007,
+        34625,
+        34645,
+        35325,
+        36706,
+        37045,
+        37805,
+        41290,
+        20261100,
+        20261101,
+        20261102,
+        20261103,
+        20261104,
+        20261217
+      ],
       "docs/confidence_posterior.json": [
         700001001,
         700001002,
@@ -1351,6 +1379,13 @@
         20270203,
         20270204,
         20270205
+      ],
+      "docs/functional_utility_transfer_replication.json": [
+        20261100,
+        20261101,
+        20261102,
+        20261103,
+        20261104
       ],
       "docs/g13d_diagnostic.json": [
         3997,
@@ -4116,7 +4151,7 @@
         20800101
       ]
     },
-    "consumed_total": 1780,
+    "consumed_total": 1798,
     "candidate_block": [
       700000001,
       700000724
@@ -4152,7 +4187,7 @@
     },
     "substitution_allowed": false,
     "overlap_with_consumed": [],
-    "disjoint_proved_against": 270,
+    "disjoint_proved_against": 272,
     "scan_scope": "every *.json directly under docs/, which is where every artifact lives; docs/ contains no subdirectory. A pre-run table marked not_a_result is skipped: it reserves its own block's design cells and has consumed no seed.",
     "self_artifact_excluded": "docs/stage_b_protocol.json, docs/stage_b_allocation.json, docs/stage_b_allocation_0.16.0.json and docs/stage_b_runner.json, because each records this block and would otherwise overlap it; plus docs/cross_context_reuse_benchmark_earned.json and docs/cross_context_reuse_priming_provenance.json, which re-measure the block already consumed by docs/cross_context_reuse_benchmark.json; plus docs/a1_seed_reservations.json, a registry of reserved-but-unspent blocks: an integer there is a reservation, not a consumed seed",
     "harvest_rule": "every integer under a key naming a seed, including integers held in lists; the earlier walker missed list-held seeds and undercounted the corpus",

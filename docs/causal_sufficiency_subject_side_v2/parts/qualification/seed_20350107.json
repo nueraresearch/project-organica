@@ -1,0 +1,21 @@
+{
+  "bootstrap_store": true,
+  "cycles": 200,
+  "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+  "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+  "engine_version": "0.16.1",
+  "events_per_cycle": 8,
+  "kind": "causal_sufficiency_subject_side_v2_qualification",
+  "live_beliefs_cycle_110": 22,
+  "live_beliefs_cycle_200": 22,
+  "live_theories_cycle_110": 4,
+  "live_theories_cycle_200": 4,
+  "ok": true,
+  "pass": true,
+  "prereg_sha256": "1541017a5389d79b1df4caf0bbcee156f82c9b763af3af582ab48d0a9a39779d",
+  "rotation": 1,
+  "runner": "__main__",
+  "seed": 20350107,
+  "stimulus_design": "L1_hub1_t3_disjoint",
+  "stimulus_events": 216
+}

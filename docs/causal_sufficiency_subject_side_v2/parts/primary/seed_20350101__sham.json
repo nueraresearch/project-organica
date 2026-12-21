@@ -1,0 +1,76 @@
+{
+  "arm": "sham",
+  "arm_result": {
+    "database": "/tmp/organica_v7h4v82u/causal_subject_v2_547.db",
+    "edge_counts": {
+      "sham": {
+        "before": 15,
+        "final": 15,
+        "post_removal": 0
+      },
+      "target": {
+        "before": 15,
+        "final": 15,
+        "post_removal": 15
+      }
+    },
+    "edges_removed": 15,
+    "endpoint": "transfer_split_log_loss_cycle_110",
+    "last_cycle": 200,
+    "live_beliefs_cycle_110": 11,
+    "live_beliefs_cycle_200": 15,
+    "live_theories_cycle_110": 0,
+    "live_theories_cycle_200": 0,
+    "ok": true,
+    "primary_cycle": 110,
+    "primary_transfer": {
+      "baseline": {
+        "brier": 0.104669,
+        "log_loss": 0.349148,
+        "n": 399
+      },
+      "margin_baseline_minus_organica": -0.055564,
+      "organica": {
+        "brier": 0.113244,
+        "log_loss": 0.404712,
+        "n": 399
+      }
+    },
+    "remove_tag": "amber",
+    "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+    "rows": {
+      "events_total": 31871,
+      "observe_env": 1502
+    },
+    "transfer": {
+      "baseline": {
+        "brier": 0.104669,
+        "log_loss": 0.349148,
+        "n": 399
+      },
+      "margin_baseline_minus_organica": -0.054371,
+      "organica": {
+        "brier": 0.113201,
+        "log_loss": 0.403519,
+        "n": 399
+      }
+    }
+  },
+  "cycles": 200,
+  "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+  "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+  "engine_version": "0.16.1",
+  "held_cell": "p1q0",
+  "kind": "causal_sufficiency_subject_side_v2_primary_cell",
+  "opposite_cell": "p0q1",
+  "prereg_sha256": "1541017a5389d79b1df4caf0bbcee156f82c9b763af3af582ab48d0a9a39779d",
+  "qualification_digest": "5a0b20676d0466b17fb0d4bfc3b2d4d07766cbe4dcb3b91c77ede95bc71e7b2c",
+  "qualification_passed": true,
+  "replicate": false,
+  "runner": "__main__",
+  "seed": 20350101,
+  "sham_cell": "p0q1",
+  "sham_tag": "amber",
+  "target_cell": "p1q0",
+  "target_tag": "cedar"
+}

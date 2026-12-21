@@ -1,0 +1,1599 @@
+{
+  "ambiguities": [
+    "G2: 'same number of world observation rows' is read as the world observation rows ingested (event_type='observe', source='env'); total event rows include sleep-stored candidate payloads and are recorded descriptively, not gated.",
+    "G5: '1 item' is read as one unit in the reported sixth decimal of log loss (1e-6 nats); the floor is max(1e-6, largest absolute replicate difference across primary-arm cycle-110 log losses and derived primary causal/sham deltas and contrast C).  The second-process requirement is a run-procedure rule; part fields record the replicate flag, not the process id.",
+    "Time course: the early and late causal deltas used for the class are the means over the 5 primary seeds; per-seed values are recorded.  The primary contrast and block label use the cycle-110 endpoint only.",
+    "Qualification: the cycle-110 measurement is taken after the sleep report for the 110th cycle and the final measurement after the 200th cycle.  The qualification cell mirrors benchmarks/p3_belief_replication.py: the stream is pre-stored as event rows and eight events are ingested per cycle."
+  ],
+  "arms": [
+    "control",
+    "intervention",
+    "sham"
+  ],
+  "block_label": "SUBJECT_SIDE_SUFFICIENT",
+  "contrast_c": {
+    "hi": 0.001112,
+    "lo": 0.000311,
+    "mean": 0.000724,
+    "n_values": 5,
+    "replicates": 10000,
+    "seed": 20261217,
+    "values": [
+      0.00088,
+      0.000552,
+      -3.8e-05,
+      0.001391,
+      0.000834
+    ]
+  },
+  "contrast_class": "CAUSALLY_SUFFICIENT",
+  "cycles": 200,
+  "endpoint": "transfer_split_log_loss_cycle_110",
+  "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+  "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+  "engine_version": "0.16.1",
+  "floor": 1e-06,
+  "gates": {
+    "G0_qualification_theory_layer_live": {
+      "details": [
+        {
+          "live_beliefs_cycle_110": 22,
+          "live_beliefs_cycle_200": 22,
+          "live_theories_cycle_110": 4,
+          "live_theories_cycle_200": 4,
+          "pass": true,
+          "present": true,
+          "rotation": 0,
+          "seed": 20350106
+        },
+        {
+          "live_beliefs_cycle_110": 22,
+          "live_beliefs_cycle_200": 22,
+          "live_theories_cycle_110": 4,
+          "live_theories_cycle_200": 4,
+          "pass": true,
+          "present": true,
+          "rotation": 1,
+          "seed": 20350107
+        },
+        {
+          "live_beliefs_cycle_110": 22,
+          "live_beliefs_cycle_200": 22,
+          "live_theories_cycle_110": 4,
+          "live_theories_cycle_200": 4,
+          "pass": true,
+          "present": true,
+          "rotation": 2,
+          "seed": 20350108
+        },
+        {
+          "live_beliefs_cycle_110": 22,
+          "live_beliefs_cycle_200": 22,
+          "live_theories_cycle_110": 4,
+          "live_theories_cycle_200": 4,
+          "pass": true,
+          "present": true,
+          "rotation": 3,
+          "seed": 20350109
+        },
+        {
+          "live_beliefs_cycle_110": 22,
+          "live_beliefs_cycle_200": 22,
+          "live_theories_cycle_110": 4,
+          "live_theories_cycle_200": 4,
+          "pass": true,
+          "present": true,
+          "rotation": 4,
+          "seed": 20350110
+        }
+      ],
+      "pass": true,
+      "qualification_passed": true
+    },
+    "G1_intervention_fired": {
+      "details": [
+        {
+          "control_target_before": 15,
+          "control_target_post": 15,
+          "intervention_sham_before": 15,
+          "intervention_sham_post": 15,
+          "intervention_target_before": 15,
+          "intervention_target_post": 0,
+          "pass": true,
+          "seed": 20350101,
+          "sham_sham_before": 15,
+          "sham_sham_post": 0,
+          "sham_target_before": 15,
+          "sham_target_post": 15
+        },
+        {
+          "control_target_before": 15,
+          "control_target_post": 15,
+          "intervention_sham_before": 15,
+          "intervention_sham_post": 15,
+          "intervention_target_before": 15,
+          "intervention_target_post": 0,
+          "pass": true,
+          "seed": 20350102,
+          "sham_sham_before": 15,
+          "sham_sham_post": 0,
+          "sham_target_before": 15,
+          "sham_target_post": 15
+        },
+        {
+          "control_target_before": 15,
+          "control_target_post": 15,
+          "intervention_sham_before": 15,
+          "intervention_sham_post": 15,
+          "intervention_target_before": 15,
+          "intervention_target_post": 0,
+          "pass": true,
+          "seed": 20350103,
+          "sham_sham_before": 15,
+          "sham_sham_post": 0,
+          "sham_target_before": 15,
+          "sham_target_post": 15
+        },
+        {
+          "control_target_before": 15,
+          "control_target_post": 15,
+          "intervention_sham_before": 15,
+          "intervention_sham_post": 15,
+          "intervention_target_before": 15,
+          "intervention_target_post": 0,
+          "pass": true,
+          "seed": 20350104,
+          "sham_sham_before": 15,
+          "sham_sham_post": 0,
+          "sham_target_before": 15,
+          "sham_target_post": 15
+        },
+        {
+          "control_target_before": 15,
+          "control_target_post": 15,
+          "intervention_sham_before": 15,
+          "intervention_sham_post": 15,
+          "intervention_target_before": 15,
+          "intervention_target_post": 0,
+          "pass": true,
+          "seed": 20350105,
+          "sham_sham_before": 15,
+          "sham_sham_post": 0,
+          "sham_target_before": 15,
+          "sham_target_post": 15
+        }
+      ],
+      "pass": true
+    },
+    "G2_single_variable": {
+      "details": [
+        {
+          "events_total": {
+            "control": 33764,
+            "intervention": 30990,
+            "sham": 31871
+          },
+          "observe_env": {
+            "control": 1502,
+            "intervention": 1502,
+            "sham": 1502
+          },
+          "pass": true,
+          "same_stimulus_metadata": true,
+          "seed": 20350101
+        },
+        {
+          "events_total": {
+            "control": 36197,
+            "intervention": 30491,
+            "sham": 32260
+          },
+          "observe_env": {
+            "control": 1496,
+            "intervention": 1496,
+            "sham": 1496
+          },
+          "pass": true,
+          "same_stimulus_metadata": true,
+          "seed": 20350102
+        },
+        {
+          "events_total": {
+            "control": 36873,
+            "intervention": 34295,
+            "sham": 32936
+          },
+          "observe_env": {
+            "control": 1490,
+            "intervention": 1490,
+            "sham": 1490
+          },
+          "pass": true,
+          "same_stimulus_metadata": true,
+          "seed": 20350103
+        },
+        {
+          "events_total": {
+            "control": 36275,
+            "intervention": 32804,
+            "sham": 33002
+          },
+          "observe_env": {
+            "control": 1496,
+            "intervention": 1496,
+            "sham": 1496
+          },
+          "pass": true,
+          "same_stimulus_metadata": true,
+          "seed": 20350104
+        },
+        {
+          "events_total": {
+            "control": 34779,
+            "intervention": 30321,
+            "sham": 29936
+          },
+          "observe_env": {
+            "control": 1482,
+            "intervention": 1482,
+            "sham": 1482
+          },
+          "pass": true,
+          "same_stimulus_metadata": true,
+          "seed": 20350105
+        }
+      ],
+      "pass": true
+    },
+    "G3_target_sham_distinct": {
+      "details": [
+        {
+          "pass": true,
+          "seed": 20350101,
+          "sham_cell": "p0q1",
+          "sham_tag": "amber",
+          "target_cell": "p1q0",
+          "target_tag": "cedar"
+        },
+        {
+          "pass": true,
+          "seed": 20350102,
+          "sham_cell": "p0q1",
+          "sham_tag": "sable",
+          "target_cell": "p1q0",
+          "target_tag": "birch"
+        },
+        {
+          "pass": true,
+          "seed": 20350103,
+          "sham_cell": "p1q0",
+          "sham_tag": "crimson",
+          "target_cell": "p0q1",
+          "target_tag": "indigo"
+        },
+        {
+          "pass": true,
+          "seed": 20350104,
+          "sham_cell": "p0q0",
+          "sham_tag": "crimson",
+          "target_cell": "p1q1",
+          "target_tag": "fern"
+        },
+        {
+          "pass": true,
+          "seed": 20350105,
+          "sham_cell": "p1q1",
+          "sham_tag": "amber",
+          "target_cell": "p0q0",
+          "target_tag": "birch"
+        }
+      ],
+      "pass": true
+    },
+    "G4a_seeds_vary": {
+      "causal_deltas": [
+        0.001647,
+        0.001146,
+        0.000603,
+        0.001814,
+        0.001366
+      ],
+      "complete_causal": true,
+      "pass": true,
+      "varies": true
+    },
+    "G4b_beliefs_live": {
+      "live_beliefs_min": 11,
+      "live_ok": true,
+      "pass": true
+    },
+    "G4c_theory_layer_reachable": {
+      "note": "Primary-arm theory counts are descriptive; the primary compositional world is not theory-bearing.  Reachability is established by G0 on the qualification stimulus.",
+      "pass": true,
+      "primary_live_theories_min_cycle_110": 0,
+      "primary_live_theories_min_cycle_200": 0,
+      "qualification_passed": true
+    },
+    "G5_floor_measurable": {
+      "floor": 1e-06,
+      "floor_resolution": 1e-06,
+      "largest_abs_replicate_diff": 0.0,
+      "pass": true,
+      "replicate_seed": 20350101,
+      "replicates": [
+        {
+          "abs_diff": 0.0,
+          "arm": "control",
+          "present": true,
+          "primary_log_loss": 0.403945,
+          "replicate_log_loss": 0.403945
+        },
+        {
+          "abs_diff": 0.0,
+          "arm": "intervention",
+          "present": true,
+          "primary_log_loss": 0.405592,
+          "replicate_log_loss": 0.405592
+        },
+        {
+          "abs_diff": 0.0,
+          "arm": "sham",
+          "present": true,
+          "primary_log_loss": 0.404712,
+          "replicate_log_loss": 0.404712
+        }
+      ]
+    },
+    "G6_endpoint_is_the_claim": {
+      "endpoint": "transfer_split_log_loss_cycle_110",
+      "pass": true,
+      "primary_cycle": 110
+    },
+    "G7_residual_state_named": {
+      "pass": true,
+      "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained"
+    }
+  },
+  "grant": "docs/AUTHORISATION-CAUSAL-SUFFICIENCY-SUBJECT-SIDE-V2.md",
+  "kind": "causal_sufficiency_subject_side_v2",
+  "prereg": "docs/CAUSAL-SUFFICIENCY-SUBJECT-SIDE-PREREGISTRATION-V2.md",
+  "prereg_sha256": "1541017a5389d79b1df4caf0bbcee156f82c9b763af3af582ab48d0a9a39779d",
+  "primary_cycle": 110,
+  "qualification": {
+    "cycle_110": 110,
+    "final_cycle": 200,
+    "missing_seeds": [],
+    "passed": true,
+    "rows": [
+      {
+        "live_beliefs_cycle_110": 22,
+        "live_beliefs_cycle_200": 22,
+        "live_theories_cycle_110": 4,
+        "live_theories_cycle_200": 4,
+        "pass": true,
+        "present": true,
+        "rotation": 0,
+        "seed": 20350106
+      },
+      {
+        "live_beliefs_cycle_110": 22,
+        "live_beliefs_cycle_200": 22,
+        "live_theories_cycle_110": 4,
+        "live_theories_cycle_200": 4,
+        "pass": true,
+        "present": true,
+        "rotation": 1,
+        "seed": 20350107
+      },
+      {
+        "live_beliefs_cycle_110": 22,
+        "live_beliefs_cycle_200": 22,
+        "live_theories_cycle_110": 4,
+        "live_theories_cycle_200": 4,
+        "pass": true,
+        "present": true,
+        "rotation": 2,
+        "seed": 20350108
+      },
+      {
+        "live_beliefs_cycle_110": 22,
+        "live_beliefs_cycle_200": 22,
+        "live_theories_cycle_110": 4,
+        "live_theories_cycle_200": 4,
+        "pass": true,
+        "present": true,
+        "rotation": 3,
+        "seed": 20350109
+      },
+      {
+        "live_beliefs_cycle_110": 22,
+        "live_beliefs_cycle_200": 22,
+        "live_theories_cycle_110": 4,
+        "live_theories_cycle_200": 4,
+        "pass": true,
+        "present": true,
+        "rotation": 4,
+        "seed": 20350110
+      }
+    ],
+    "rule": "every qualification seed has at least one live belief and at least one live theory at both cycle 110 and cycle 200",
+    "seeds": [
+      20350106,
+      20350107,
+      20350108,
+      20350109,
+      20350110
+    ],
+    "stimulus_design": "L1_hub1_t3_disjoint",
+    "stimulus_events": 216
+  },
+  "qualification_digest": "5a0b20676d0466b17fb0d4bfc3b2d4d07766cbe4dcb3b91c77ede95bc71e7b2c",
+  "qualification_seeds": [
+    20350106,
+    20350107,
+    20350108,
+    20350109,
+    20350110
+  ],
+  "removal_cycle": 110,
+  "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+  "runner": "__main__",
+  "seed_rows": [
+    {
+      "arms": {
+        "control": {
+          "database": "/tmp/organica_3otwovlm/causal_subject_v2_547.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 0,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 11,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.104669,
+              "log_loss": 0.349148,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.054797,
+            "organica": {
+              "brier": 0.113199,
+              "log_loss": 0.403945,
+              "n": 399
+            }
+          },
+          "remove_tag": null,
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 33764,
+            "observe_env": 1502
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.104669,
+              "log_loss": 0.349148,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.054371,
+            "organica": {
+              "brier": 0.113201,
+              "log_loss": 0.403519,
+              "n": 399
+            }
+          }
+        },
+        "intervention": {
+          "database": "/tmp/organica_u_g7tv1c/causal_subject_v2_547.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 11,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.104669,
+              "log_loss": 0.349148,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.056444,
+            "organica": {
+              "brier": 0.113311,
+              "log_loss": 0.405592,
+              "n": 399
+            }
+          },
+          "remove_tag": "cedar",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 30990,
+            "observe_env": 1502
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.104669,
+              "log_loss": 0.349148,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.054371,
+            "organica": {
+              "brier": 0.113201,
+              "log_loss": 0.403519,
+              "n": 399
+            }
+          }
+        },
+        "sham": {
+          "database": "/tmp/organica_v7h4v82u/causal_subject_v2_547.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 11,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.104669,
+              "log_loss": 0.349148,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.055564,
+            "organica": {
+              "brier": 0.113244,
+              "log_loss": 0.404712,
+              "n": 399
+            }
+          },
+          "remove_tag": "amber",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 31871,
+            "observe_env": 1502
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.104669,
+              "log_loss": 0.349148,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.054371,
+            "organica": {
+              "brier": 0.113201,
+              "log_loss": 0.403519,
+              "n": 399
+            }
+          }
+        }
+      },
+      "causal_delta": 0.001647,
+      "contrast_c": 0.00088,
+      "edges_removed": 15,
+      "held_cell": "p1q0",
+      "late_causal_delta": 0.0,
+      "late_log_loss_control": 0.403519,
+      "late_log_loss_intervention": 0.403519,
+      "late_log_loss_sham": 0.403519,
+      "late_sham_delta": 0.0,
+      "live_beliefs": {
+        "control": {
+          "cycle_110": 11,
+          "cycle_200": 15
+        },
+        "intervention": {
+          "cycle_110": 11,
+          "cycle_200": 15
+        },
+        "sham": {
+          "cycle_110": 11,
+          "cycle_200": 15
+        }
+      },
+      "live_theories": {
+        "control": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "intervention": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "sham": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        }
+      },
+      "log_loss_control": 0.403945,
+      "log_loss_intervention": 0.405592,
+      "log_loss_sham": 0.404712,
+      "opposite_cell": "p0q1",
+      "seed": 20350101,
+      "sham_cell": "p0q1",
+      "sham_delta": 0.000767,
+      "sham_tag": "amber",
+      "target_cell": "p1q0",
+      "target_tag": "cedar"
+    },
+    {
+      "arms": {
+        "control": {
+          "database": "/tmp/organica_8wxoaqa2/causal_subject_v2_613.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 0,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.105997,
+              "log_loss": 0.42286,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.019252,
+            "organica": {
+              "brier": 0.113209,
+              "log_loss": 0.403608,
+              "n": 399
+            }
+          },
+          "remove_tag": null,
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 36197,
+            "observe_env": 1496
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.105997,
+              "log_loss": 0.42286,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.020567,
+            "organica": {
+              "brier": 0.113083,
+              "log_loss": 0.402293,
+              "n": 399
+            }
+          }
+        },
+        "intervention": {
+          "database": "/tmp/organica_ysihzztg/causal_subject_v2_613.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.105997,
+              "log_loss": 0.42286,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.018106,
+            "organica": {
+              "brier": 0.113293,
+              "log_loss": 0.404754,
+              "n": 399
+            }
+          },
+          "remove_tag": "birch",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 30491,
+            "observe_env": 1496
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.105997,
+              "log_loss": 0.42286,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.020567,
+            "organica": {
+              "brier": 0.113083,
+              "log_loss": 0.402293,
+              "n": 399
+            }
+          }
+        },
+        "sham": {
+          "database": "/tmp/organica_uv90qov4/causal_subject_v2_613.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.105997,
+              "log_loss": 0.42286,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.018658,
+            "organica": {
+              "brier": 0.113244,
+              "log_loss": 0.404202,
+              "n": 399
+            }
+          },
+          "remove_tag": "sable",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 32260,
+            "observe_env": 1496
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.105997,
+              "log_loss": 0.42286,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.020567,
+            "organica": {
+              "brier": 0.113083,
+              "log_loss": 0.402293,
+              "n": 399
+            }
+          }
+        }
+      },
+      "causal_delta": 0.001146,
+      "contrast_c": 0.000552,
+      "edges_removed": 15,
+      "held_cell": "p1q0",
+      "late_causal_delta": 0.0,
+      "late_log_loss_control": 0.402293,
+      "late_log_loss_intervention": 0.402293,
+      "late_log_loss_sham": 0.402293,
+      "late_sham_delta": 0.0,
+      "live_beliefs": {
+        "control": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        },
+        "intervention": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        },
+        "sham": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        }
+      },
+      "live_theories": {
+        "control": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "intervention": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "sham": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        }
+      },
+      "log_loss_control": 0.403608,
+      "log_loss_intervention": 0.404754,
+      "log_loss_sham": 0.404202,
+      "opposite_cell": "p0q1",
+      "seed": 20350102,
+      "sham_cell": "p0q1",
+      "sham_delta": 0.000594,
+      "sham_tag": "sable",
+      "target_cell": "p1q0",
+      "target_tag": "birch"
+    },
+    {
+      "arms": {
+        "control": {
+          "database": "/tmp/organica_px9jn06o/causal_subject_v2_680.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 0,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.104276,
+              "log_loss": 0.396225,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.005518,
+            "organica": {
+              "brier": 0.112997,
+              "log_loss": 0.401743,
+              "n": 399
+            }
+          },
+          "remove_tag": null,
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 36873,
+            "observe_env": 1490
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.104276,
+              "log_loss": 0.396225,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.004337,
+            "organica": {
+              "brier": 0.112909,
+              "log_loss": 0.400562,
+              "n": 399
+            }
+          }
+        },
+        "intervention": {
+          "database": "/tmp/organica_lt8qumiq/causal_subject_v2_680.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.104276,
+              "log_loss": 0.396225,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.006121,
+            "organica": {
+              "brier": 0.113042,
+              "log_loss": 0.402346,
+              "n": 399
+            }
+          },
+          "remove_tag": "indigo",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 34295,
+            "observe_env": 1490
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.104276,
+              "log_loss": 0.396225,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.004337,
+            "organica": {
+              "brier": 0.112909,
+              "log_loss": 0.400562,
+              "n": 399
+            }
+          }
+        },
+        "sham": {
+          "database": "/tmp/organica_krnthufz/causal_subject_v2_680.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.104276,
+              "log_loss": 0.396225,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.006159,
+            "organica": {
+              "brier": 0.113043,
+              "log_loss": 0.402384,
+              "n": 399
+            }
+          },
+          "remove_tag": "crimson",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 32936,
+            "observe_env": 1490
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.104276,
+              "log_loss": 0.396225,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.004337,
+            "organica": {
+              "brier": 0.112909,
+              "log_loss": 0.400562,
+              "n": 399
+            }
+          }
+        }
+      },
+      "causal_delta": 0.000603,
+      "contrast_c": -3.8e-05,
+      "edges_removed": 15,
+      "held_cell": "p0q1",
+      "late_causal_delta": 0.0,
+      "late_log_loss_control": 0.400562,
+      "late_log_loss_intervention": 0.400562,
+      "late_log_loss_sham": 0.400562,
+      "late_sham_delta": 0.0,
+      "live_beliefs": {
+        "control": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        },
+        "intervention": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        },
+        "sham": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        }
+      },
+      "live_theories": {
+        "control": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "intervention": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "sham": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        }
+      },
+      "log_loss_control": 0.401743,
+      "log_loss_intervention": 0.402346,
+      "log_loss_sham": 0.402384,
+      "opposite_cell": "p1q0",
+      "seed": 20350103,
+      "sham_cell": "p1q0",
+      "sham_delta": 0.000641,
+      "sham_tag": "crimson",
+      "target_cell": "p0q1",
+      "target_tag": "indigo"
+    },
+    {
+      "arms": {
+        "control": {
+          "database": "/tmp/organica_w3ninl06/causal_subject_v2_679.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 0,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.106156,
+              "log_loss": 0.419944,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.016415,
+            "organica": {
+              "brier": 0.113186,
+              "log_loss": 0.403529,
+              "n": 399
+            }
+          },
+          "remove_tag": null,
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 36275,
+            "observe_env": 1496
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.106156,
+              "log_loss": 0.419944,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.017565,
+            "organica": {
+              "brier": 0.11309,
+              "log_loss": 0.402379,
+              "n": 399
+            }
+          }
+        },
+        "intervention": {
+          "database": "/tmp/organica_eihwk2yl/causal_subject_v2_679.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.106156,
+              "log_loss": 0.419944,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.014601,
+            "organica": {
+              "brier": 0.113315,
+              "log_loss": 0.405343,
+              "n": 399
+            }
+          },
+          "remove_tag": "fern",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 32804,
+            "observe_env": 1496
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.106156,
+              "log_loss": 0.419944,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.017565,
+            "organica": {
+              "brier": 0.11309,
+              "log_loss": 0.402379,
+              "n": 399
+            }
+          }
+        },
+        "sham": {
+          "database": "/tmp/organica_qfa4qm61/causal_subject_v2_679.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 12,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.106156,
+              "log_loss": 0.419944,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.015992,
+            "organica": {
+              "brier": 0.113203,
+              "log_loss": 0.403952,
+              "n": 399
+            }
+          },
+          "remove_tag": "crimson",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 33002,
+            "observe_env": 1496
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.106156,
+              "log_loss": 0.419944,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": 0.017565,
+            "organica": {
+              "brier": 0.11309,
+              "log_loss": 0.402379,
+              "n": 399
+            }
+          }
+        }
+      },
+      "causal_delta": 0.001814,
+      "contrast_c": 0.001391,
+      "edges_removed": 15,
+      "held_cell": "p1q1",
+      "late_causal_delta": 0.0,
+      "late_log_loss_control": 0.402379,
+      "late_log_loss_intervention": 0.402379,
+      "late_log_loss_sham": 0.402379,
+      "late_sham_delta": 0.0,
+      "live_beliefs": {
+        "control": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        },
+        "intervention": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        },
+        "sham": {
+          "cycle_110": 12,
+          "cycle_200": 15
+        }
+      },
+      "live_theories": {
+        "control": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "intervention": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "sham": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        }
+      },
+      "log_loss_control": 0.403529,
+      "log_loss_intervention": 0.405343,
+      "log_loss_sham": 0.403952,
+      "opposite_cell": "p0q0",
+      "seed": 20350104,
+      "sham_cell": "p0q0",
+      "sham_delta": 0.000423,
+      "sham_tag": "crimson",
+      "target_cell": "p1q1",
+      "target_tag": "fern"
+    },
+    {
+      "arms": {
+        "control": {
+          "database": "/tmp/organica_6psjhmrv/causal_subject_v2_773.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 0,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 11,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.102552,
+              "log_loss": 0.333259,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.067758,
+            "organica": {
+              "brier": 0.112934,
+              "log_loss": 0.401017,
+              "n": 399
+            }
+          },
+          "remove_tag": null,
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 34779,
+            "observe_env": 1482
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.102552,
+              "log_loss": 0.333259,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.066971,
+            "organica": {
+              "brier": 0.112879,
+              "log_loss": 0.40023,
+              "n": 399
+            }
+          }
+        },
+        "intervention": {
+          "database": "/tmp/organica_bmf62kg7/causal_subject_v2_773.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 11,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.102552,
+              "log_loss": 0.333259,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.069124,
+            "organica": {
+              "brier": 0.113036,
+              "log_loss": 0.402383,
+              "n": 399
+            }
+          },
+          "remove_tag": "birch",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 30321,
+            "observe_env": 1482
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.102552,
+              "log_loss": 0.333259,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.066971,
+            "organica": {
+              "brier": 0.112879,
+              "log_loss": 0.40023,
+              "n": 399
+            }
+          }
+        },
+        "sham": {
+          "database": "/tmp/organica_82pg1o0j/causal_subject_v2_773.db",
+          "edge_counts": {
+            "sham": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 0
+            },
+            "target": {
+              "before": 15,
+              "final": 15,
+              "post_removal": 15
+            }
+          },
+          "edges_removed": 15,
+          "endpoint": "transfer_split_log_loss_cycle_110",
+          "last_cycle": 200,
+          "live_beliefs_cycle_110": 11,
+          "live_beliefs_cycle_200": 15,
+          "live_theories_cycle_110": 0,
+          "live_theories_cycle_200": 0,
+          "ok": true,
+          "primary_cycle": 110,
+          "primary_transfer": {
+            "baseline": {
+              "brier": 0.102552,
+              "log_loss": 0.333259,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.06829,
+            "organica": {
+              "brier": 0.112975,
+              "log_loss": 0.401549,
+              "n": 399
+            }
+          },
+          "remove_tag": "amber",
+          "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+          "rows": {
+            "events_total": 29936,
+            "observe_env": 1482
+          },
+          "transfer": {
+            "baseline": {
+              "brier": 0.102552,
+              "log_loss": 0.333259,
+              "n": 399
+            },
+            "margin_baseline_minus_organica": -0.066971,
+            "organica": {
+              "brier": 0.112879,
+              "log_loss": 0.40023,
+              "n": 399
+            }
+          }
+        }
+      },
+      "causal_delta": 0.001366,
+      "contrast_c": 0.000834,
+      "edges_removed": 15,
+      "held_cell": "p0q0",
+      "late_causal_delta": 0.0,
+      "late_log_loss_control": 0.40023,
+      "late_log_loss_intervention": 0.40023,
+      "late_log_loss_sham": 0.40023,
+      "late_sham_delta": 0.0,
+      "live_beliefs": {
+        "control": {
+          "cycle_110": 11,
+          "cycle_200": 15
+        },
+        "intervention": {
+          "cycle_110": 11,
+          "cycle_200": 15
+        },
+        "sham": {
+          "cycle_110": 11,
+          "cycle_200": 15
+        }
+      },
+      "live_theories": {
+        "control": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "intervention": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        },
+        "sham": {
+          "cycle_110": 0,
+          "cycle_200": 0
+        }
+      },
+      "log_loss_control": 0.401017,
+      "log_loss_intervention": 0.402383,
+      "log_loss_sham": 0.401549,
+      "opposite_cell": "p1q1",
+      "seed": 20350105,
+      "sham_cell": "p1q1",
+      "sham_delta": 0.000532,
+      "sham_tag": "amber",
+      "target_cell": "p0q0",
+      "target_tag": "birch"
+    }
+  ],
+  "seeds": [
+    20350101,
+    20350102,
+    20350103,
+    20350104,
+    20350105
+  ],
+  "status": "RUN",
+  "time_course": {
+    "class": "REGENERATED",
+    "early_mean_causal_delta": 0.001315,
+    "late_mean_causal_delta": 0.0,
+    "per_seed_early_causal_delta": [
+      {
+        "early_causal_delta": 0.001647,
+        "seed": 20350101
+      },
+      {
+        "early_causal_delta": 0.001146,
+        "seed": 20350102
+      },
+      {
+        "early_causal_delta": 0.000603,
+        "seed": 20350103
+      },
+      {
+        "early_causal_delta": 0.001814,
+        "seed": 20350104
+      },
+      {
+        "early_causal_delta": 0.001366,
+        "seed": 20350105
+      }
+    ],
+    "per_seed_late_causal_delta": [
+      {
+        "late_causal_delta": 0.0,
+        "seed": 20350101
+      },
+      {
+        "late_causal_delta": 0.0,
+        "seed": 20350102
+      },
+      {
+        "late_causal_delta": 0.0,
+        "seed": 20350103
+      },
+      {
+        "late_causal_delta": 0.0,
+        "seed": 20350104
+      },
+      {
+        "late_causal_delta": 0.0,
+        "seed": 20350105
+      }
+    ]
+  },
+  "transfer_split": [
+    150,
+    200
+  ]
+}

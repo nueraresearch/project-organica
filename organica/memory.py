@@ -130,6 +130,13 @@ class MemoryService:
                 PRIMARY KEY (tag_from, tag_to)
             )
         """)
+        self._conn.execute("""
+            CREATE TABLE IF NOT EXISTS temporal_tombstones (
+                tag_from    TEXT NOT NULL,
+                tag_to      TEXT NOT NULL,
+                PRIMARY KEY (tag_from, tag_to)
+            )
+        """)
         self._conn.execute("CREATE INDEX IF NOT EXISTS idx_time ON events(time)")
         self._conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_events_time_desc ON events(time DESC)"
@@ -361,6 +368,15 @@ class MemoryService:
                     if tag_from != tag_to:
                         edges[(tag_from, tag_to)] += 1
         if edges:
+            tombstoned = set(self._conn.execute(
+                "SELECT tag_from, tag_to FROM temporal_tombstones"
+            ).fetchall())
+            if tombstoned:
+                edges = Counter({
+                    key: count for key, count in edges.items()
+                    if key not in tombstoned
+                })
+        if edges:
             self._conn.executemany("""
                 INSERT INTO precedes (tag_from, tag_to, count) VALUES (?, ?, ?)
                 ON CONFLICT(tag_from, tag_to) DO UPDATE SET count = count + excluded.count
@@ -428,6 +444,32 @@ class MemoryService:
             (min_count, factor),
         )
         return cur.rowcount
+
+    def remove_outgoing_temporal_edges(self, tag_from: str, durable: bool) -> int:
+        """Delete every outgoing temporal edge for *tag_from*.
+
+        When durable=True, record the deleted (tag_from, tag_to) pairs in
+        `temporal_tombstones` so later `_record_temporal_edges` calls do not
+        recreate them. Tombstones store pair keys only; they carry no counts
+        and are not read by the predictor. When durable=False, delete the rows
+        and record no tombstones. Returns the number of rows deleted.
+        """
+        rows = self._conn.execute(
+            "SELECT tag_to FROM precedes WHERE tag_from = ?", (tag_from,)
+        ).fetchall()
+        cur = self._conn.execute(
+            "DELETE FROM precedes WHERE tag_from = ?", (tag_from,)
+        )
+        removed = cur.rowcount if cur.rowcount and cur.rowcount > 0 else 0
+        if durable and rows:
+            self._conn.executemany(
+                "INSERT OR IGNORE INTO temporal_tombstones (tag_from, tag_to) "
+                "VALUES (?, ?)",
+                [(tag_from, row[0]) for row in rows],
+            )
+        if not self._batching:
+            self._conn.commit()
+        return removed
 
     def recent(self, n: int = 50, event_type: Optional[str] = None) -> list[Event]:
         if event_type:

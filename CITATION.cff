@@ -11,9 +11,9 @@ abstract: >-
   provenance, cognitive isolation, grounded dreaming, epistemic attention, and
   natural selection.
 type: software
-version: 0.16.1
+version: 0.18.0
 # Names the version in this tree: `organica.__version__` and `pyproject.toml`
-# must agree with it (AGENTS rule 10). 0.16.1 is unreleased work on top of the
+# must agree with it (AGENTS rule 10). 0.18.0 is unreleased work on top of the
 # published 0.16.0 record -- tag `v0.16.0` at `ea2a1d5`, released 2026-12-04,
 # version DOI 10.5281/zenodo.24815247 -- so it has no `date-released`; the
 # top-level `doi` is the concept DOI and the record is named under `identifiers`.

@@ -1,0 +1,70 @@
+{
+  "arm": "intervention",
+  "arm_result": {
+    "database": "/tmp/organica_m8ug33za/causal_subject_1783.db",
+    "early_transfer": {
+      "baseline": {
+        "brier": 0.106227,
+        "log_loss": 0.425813,
+        "n": 399
+      },
+      "organica": {
+        "brier": 0.113397,
+        "log_loss": 0.4063,
+        "n": 399
+      }
+    },
+    "edge_counts": {
+      "sham": {
+        "before": 15,
+        "final": 15,
+        "post_removal": 15
+      },
+      "target": {
+        "before": 15,
+        "final": 15,
+        "post_removal": 0
+      }
+    },
+    "edges_removed": 15,
+    "endpoint": "transfer_split_log_loss",
+    "last_cycle": 200,
+    "live_beliefs": 15,
+    "live_theories": 0,
+    "ok": true,
+    "remove_tag": "cedar",
+    "residual_state": "temporal edges removed for the removed tag; co-occurrence counts, tag-frequency counts, and event rows retained",
+    "rows": {
+      "events_total": 31661,
+      "observe_env": 1481
+    },
+    "transfer": {
+      "baseline": {
+        "brier": 0.106227,
+        "log_loss": 0.425813,
+        "n": 399
+      },
+      "margin_baseline_minus_organica": 0.02333,
+      "organica": {
+        "brier": 0.113109,
+        "log_loss": 0.402483,
+        "n": 399
+      }
+    }
+  },
+  "cycles": 200,
+  "engine_commit": "61237950781c1206373b8cb256e4b99014c39e3f",
+  "engine_sha256": "429f7f7506d5a48ea1b6bf08b1078d145908fa15b1502010b448fad7dc67437c",
+  "engine_version": "0.16.1",
+  "held_cell": "p1q1",
+  "kind": "causal_sufficiency_subject_side_cell",
+  "opposite_cell": "p0q0",
+  "prereg_sha256": "50cf7f61e5b20f6ac1f59b55abb06a9c15b0a590f455608b6d9854fa7d3aeb0a",
+  "replicate": false,
+  "runner": "__main__",
+  "seed": 20261102,
+  "sham_cell": "p0q0",
+  "sham_tag": "fern",
+  "target_cell": "p1q1",
+  "target_tag": "cedar"
+}

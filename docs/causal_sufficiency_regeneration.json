@@ -1,0 +1,7319 @@
+{
+  "arms": [
+    "no_removal",
+    "removal_control",
+    "durable_removal"
+  ],
+  "block_label": "RECREATION_REQUIRED",
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20500106,
+  "contrast_class": "PERSISTS",
+  "contrast_p": {
+    "hi": 0.001688,
+    "lo": 0.001453,
+    "mean": 0.001571,
+    "n_values": 5,
+    "replicates": 10000,
+    "seed": 20500106,
+    "values": [
+      0.001434,
+      0.001769,
+      0.001683,
+      0.001536,
+      0.001431
+    ]
+  },
+  "cycles": 200,
+  "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+  "engine_commit": "f6f435df515f550873c9ac9dac38bac66bf4dcce",
+  "engine_sha256": "430db60b2d82a13f98fe3cf5648638e30aa394a70991c19b927d7f00cf0131c8",
+  "engine_version": "0.18.0",
+  "floor": 1e-06,
+  "gates": {
+    "G1_shipped_build_identity": {
+      "build_problems": [],
+      "expected_engine_sha256": "430db60b2d82a13f98fe3cf5648638e30aa394a70991c19b927d7f00cf0131c8",
+      "expected_engine_version": "0.18.0",
+      "part_build_problems": [],
+      "pass": true
+    },
+    "G2_removal_fired": {
+      "details": [
+        {
+          "durable_removal_before": 15,
+          "durable_removal_edges_removed": 15,
+          "durable_removal_post": 0,
+          "no_removal_before": 15,
+          "no_removal_post": 15,
+          "pass": true,
+          "removal_control_before": 15,
+          "removal_control_edges_removed": 15,
+          "removal_control_post": 0,
+          "seed": 20500101,
+          "target_cell": "p0q0",
+          "target_tag": "amber"
+        },
+        {
+          "durable_removal_before": 15,
+          "durable_removal_edges_removed": 15,
+          "durable_removal_post": 0,
+          "no_removal_before": 15,
+          "no_removal_post": 15,
+          "pass": true,
+          "removal_control_before": 15,
+          "removal_control_edges_removed": 15,
+          "removal_control_post": 0,
+          "seed": 20500102,
+          "target_cell": "p1q0",
+          "target_tag": "fern"
+        },
+        {
+          "durable_removal_before": 15,
+          "durable_removal_edges_removed": 15,
+          "durable_removal_post": 0,
+          "no_removal_before": 15,
+          "no_removal_post": 15,
+          "pass": true,
+          "removal_control_before": 15,
+          "removal_control_edges_removed": 15,
+          "removal_control_post": 0,
+          "seed": 20500103,
+          "target_cell": "p0q0",
+          "target_tag": "amber"
+        },
+        {
+          "durable_removal_before": 15,
+          "durable_removal_edges_removed": 15,
+          "durable_removal_post": 0,
+          "no_removal_before": 15,
+          "no_removal_post": 15,
+          "pass": true,
+          "removal_control_before": 15,
+          "removal_control_edges_removed": 15,
+          "removal_control_post": 0,
+          "seed": 20500104,
+          "target_cell": "p1q0",
+          "target_tag": "birch"
+        },
+        {
+          "durable_removal_before": 15,
+          "durable_removal_edges_removed": 15,
+          "durable_removal_post": 0,
+          "no_removal_before": 15,
+          "no_removal_post": 15,
+          "pass": true,
+          "removal_control_before": 15,
+          "removal_control_edges_removed": 15,
+          "removal_control_post": 0,
+          "seed": 20500105,
+          "target_cell": "p0q0",
+          "target_tag": "birch"
+        }
+      ],
+      "pass": true
+    },
+    "G3_same_build_single_variable": {
+      "details": [
+        {
+          "cycle_110_abs_diff": 0.0,
+          "cycle_110_control": 0.402779,
+          "cycle_110_durable": 0.402779,
+          "observe_env": {
+            "durable_removal": 1473,
+            "no_removal": 1473,
+            "removal_control": 1473
+          },
+          "pass": true,
+          "same_world_metadata": true,
+          "seed": 20500101,
+          "target_cell": "p0q0",
+          "target_tag": "amber"
+        },
+        {
+          "cycle_110_abs_diff": 0.0,
+          "cycle_110_control": 0.407024,
+          "cycle_110_durable": 0.407024,
+          "observe_env": {
+            "durable_removal": 1482,
+            "no_removal": 1482,
+            "removal_control": 1482
+          },
+          "pass": true,
+          "same_world_metadata": true,
+          "seed": 20500102,
+          "target_cell": "p1q0",
+          "target_tag": "fern"
+        },
+        {
+          "cycle_110_abs_diff": 0.0,
+          "cycle_110_control": 0.404477,
+          "cycle_110_durable": 0.404477,
+          "observe_env": {
+            "durable_removal": 1485,
+            "no_removal": 1485,
+            "removal_control": 1485
+          },
+          "pass": true,
+          "same_world_metadata": true,
+          "seed": 20500103,
+          "target_cell": "p0q0",
+          "target_tag": "amber"
+        },
+        {
+          "cycle_110_abs_diff": 0.0,
+          "cycle_110_control": 0.401982,
+          "cycle_110_durable": 0.401982,
+          "observe_env": {
+            "durable_removal": 1472,
+            "no_removal": 1472,
+            "removal_control": 1472
+          },
+          "pass": true,
+          "same_world_metadata": true,
+          "seed": 20500104,
+          "target_cell": "p1q0",
+          "target_tag": "birch"
+        },
+        {
+          "cycle_110_abs_diff": 0.0,
+          "cycle_110_control": 0.404741,
+          "cycle_110_durable": 0.404741,
+          "observe_env": {
+            "durable_removal": 1462,
+            "no_removal": 1462,
+            "removal_control": 1462
+          },
+          "pass": true,
+          "same_world_metadata": true,
+          "seed": 20500105,
+          "target_cell": "p0q0",
+          "target_tag": "birch"
+        }
+      ],
+      "pass": true
+    },
+    "G4_initial_effect_present": {
+      "floor": 1e-06,
+      "mean_cycle_110_control_causal_delta": 0.001291,
+      "pass": true,
+      "per_seed_cycle_110_control_causal_delta": [
+        0.001222,
+        0.001564,
+        0.001377,
+        0.00124,
+        0.00105
+      ],
+      "positive_seeds": 5,
+      "total_seeds": 5
+    },
+    "G5_tombstone_live": {
+      "details": [
+        {
+          "durable_all_zero_111_200": true,
+          "durable_edges_removed": 15,
+          "durable_final": 0,
+          "durable_tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "durable_tracked_cycles": 90,
+          "pass": true,
+          "removal_control_final": 15,
+          "seed": 20500101,
+          "target_cell": "p0q0",
+          "target_tag": "amber"
+        },
+        {
+          "durable_all_zero_111_200": true,
+          "durable_edges_removed": 15,
+          "durable_final": 0,
+          "durable_tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "durable_tracked_cycles": 90,
+          "pass": true,
+          "removal_control_final": 15,
+          "seed": 20500102,
+          "target_cell": "p1q0",
+          "target_tag": "fern"
+        },
+        {
+          "durable_all_zero_111_200": true,
+          "durable_edges_removed": 15,
+          "durable_final": 0,
+          "durable_tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "durable_tracked_cycles": 90,
+          "pass": true,
+          "removal_control_final": 15,
+          "seed": 20500103,
+          "target_cell": "p0q0",
+          "target_tag": "amber"
+        },
+        {
+          "durable_all_zero_111_200": true,
+          "durable_edges_removed": 15,
+          "durable_final": 0,
+          "durable_tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "durable_tracked_cycles": 90,
+          "pass": true,
+          "removal_control_final": 15,
+          "seed": 20500104,
+          "target_cell": "p1q0",
+          "target_tag": "birch"
+        },
+        {
+          "durable_all_zero_111_200": true,
+          "durable_edges_removed": 15,
+          "durable_final": 0,
+          "durable_tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "durable_tracked_cycles": 90,
+          "pass": true,
+          "removal_control_final": 15,
+          "seed": 20500105,
+          "target_cell": "p0q0",
+          "target_tag": "birch"
+        }
+      ],
+      "pass": true
+    },
+    "G6_floor_measurable": {
+      "floor": 1e-06,
+      "floor_resolution": 1e-06,
+      "largest_abs_replicate_diff": 0.0,
+      "pairs": [
+        {
+          "abs_diff": 0.0,
+          "kind": "no_removal_transfer_cycle_110",
+          "primary": 0.401557,
+          "replicate": 0.401557
+        },
+        {
+          "abs_diff": 0.0,
+          "kind": "no_removal_transfer_cycle_200",
+          "primary": 0.401452,
+          "replicate": 0.401452
+        },
+        {
+          "abs_diff": 0.0,
+          "kind": "removal_control_transfer_cycle_110",
+          "primary": 0.402779,
+          "replicate": 0.402779
+        },
+        {
+          "abs_diff": 0.0,
+          "kind": "removal_control_transfer_cycle_200",
+          "primary": 0.401452,
+          "replicate": 0.401452
+        },
+        {
+          "abs_diff": 0.0,
+          "kind": "durable_removal_transfer_cycle_110",
+          "primary": 0.402779,
+          "replicate": 0.402779
+        },
+        {
+          "abs_diff": 0.0,
+          "kind": "durable_removal_transfer_cycle_200",
+          "primary": 0.402886,
+          "replicate": 0.402886
+        },
+        {
+          "abs_diff": 0.0,
+          "kind": "derived_primary_contrast_cycle_200",
+          "primary": 0.001434,
+          "replicate": 0.001434
+        }
+      ],
+      "pass": true,
+      "primary_process_ids": [
+        "7293"
+      ],
+      "replicate_process_ids": [
+        "7298"
+      ],
+      "replicate_seed": 20500101,
+      "second_process": true
+    },
+    "G7_endpoint_is_the_claim": {
+      "basis": "transfer_split_log_loss_only",
+      "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+      "pass": true,
+      "primary_cycle": 200
+    },
+    "G8_seed_axis_live": {
+      "distinct_no_removal_cycle_200_log_losses": 5,
+      "distinct_removal_control_cycle_110_causal_deltas": 5,
+      "distinct_world_digests": 5,
+      "pass": true,
+      "primary_seeds": [
+        20500101,
+        20500102,
+        20500103,
+        20500104,
+        20500105
+      ]
+    }
+  },
+  "grant": "docs/AUTHORISATION-CAUSAL-SUFFICIENCY-REGENERATION.md",
+  "harness": "benchmarks/causal_sufficiency_regeneration.py",
+  "harness_sha256": "b3f385db818119245070f5df5c14d8d2bc3f394bea17a0ca53a0eb8fc621769e",
+  "kind": "causal_sufficiency_regeneration",
+  "prereg": "docs/CAUSAL-SUFFICIENCY-REGENERATION-PREREGISTRATION-2026-12-21.md",
+  "prereg_sha256": "cd120138ff0d4b9709a4f6b78e205b4672be3fc6d5dec6f973ff40cb47797f66",
+  "primary_cycle": 200,
+  "reading_rules": {
+    "INCONCLUSIVE": "interval overlaps both the floor and effect region; no decision, remedy is a new pre-registration.",
+    "RECREATION_NOT_REQUIRED": "lo >= -f and hi <= f: the cycle-200 contrast is within the floor while the tombstone is live; the simple store-time re-creation account is refuted.",
+    "RECREATION_OPPOSED": "hi < -f: durable removal makes cycle-200 prediction better than same-build removal beyond the floor; H1 is not supported and the sign needs a new pre-registration.",
+    "RECREATION_REQUIRED": "lo > f: durable removal keeps cycle-200 prediction worse than same-build removal beyond the floor while target outgoing rows stay zero; supports store-time re-creation as necessary for regeneration in this engine/world/build.",
+    "VOID": "a gate failed; no primary contrast or label is read from the block."
+  },
+  "removal_cycle": 110,
+  "replicate_seed": 20500101,
+  "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+  "runner": "benchmarks.causal_sufficiency_regeneration",
+  "seed_rows": [
+    {
+      "arms": {
+        "durable_removal": {
+          "arm": "durable_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.105986,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.412344,
+            "n": 399,
+            "tuning_log_loss": 0.318414
+          },
+          "database": "/tmp/organica_ygrj57l1/causal_regen_durable_removal_7293.db",
+          "durable": true,
+          "edge_counts": {
+            "before": 15,
+            "final": 0,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "amber",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 33951,
+            "observe_env": 1473
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 0,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105986,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.412344,
+              "n": 399,
+              "tuning_log_loss": 0.318414
+            },
+            "margin_baseline_minus_organica": 0.009565,
+            "organica": {
+              "brier": 0.113078,
+              "log_loss": 0.402779,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105986,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.412344,
+              "n": 399,
+              "tuning_log_loss": 0.318414
+            },
+            "margin_baseline_minus_organica": 0.009458,
+            "organica": {
+              "brier": 0.113136,
+              "log_loss": 0.402886,
+              "n": 399
+            }
+          }
+        },
+        "no_removal": {
+          "arm": "no_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.105986,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.412344,
+            "n": 399,
+            "tuning_log_loss": 0.318414
+          },
+          "database": "/tmp/organica_9gehxomk/causal_regen_no_removal_7293.db",
+          "durable": null,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 15
+          },
+          "edges_removed": 0,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": null,
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 34950,
+            "observe_env": 1473
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 15,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105986,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.412344,
+              "n": 399,
+              "tuning_log_loss": 0.318414
+            },
+            "margin_baseline_minus_organica": 0.010787,
+            "organica": {
+              "brier": 0.112981,
+              "log_loss": 0.401557,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105986,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.412344,
+              "n": 399,
+              "tuning_log_loss": 0.318414
+            },
+            "margin_baseline_minus_organica": 0.010892,
+            "organica": {
+              "brier": 0.113024,
+              "log_loss": 0.401452,
+              "n": 399
+            }
+          }
+        },
+        "removal_control": {
+          "arm": "removal_control",
+          "bigram_baseline_transfer": {
+            "brier": 0.105986,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.412344,
+            "n": 399,
+            "tuning_log_loss": 0.318414
+          },
+          "database": "/tmp/organica_4l4ywdr3/causal_regen_removal_control_7293.db",
+          "durable": false,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "amber",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 31530,
+            "observe_env": 1473
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 1,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 9,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 9,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 12,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 13,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 13,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105986,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.412344,
+              "n": 399,
+              "tuning_log_loss": 0.318414
+            },
+            "margin_baseline_minus_organica": 0.009565,
+            "organica": {
+              "brier": 0.113078,
+              "log_loss": 0.402779,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105986,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.412344,
+              "n": 399,
+              "tuning_log_loss": 0.318414
+            },
+            "margin_baseline_minus_organica": 0.010892,
+            "organica": {
+              "brier": 0.113024,
+              "log_loss": 0.401452,
+              "n": 399
+            }
+          }
+        }
+      },
+      "early_causal_delta": {
+        "durable_removal": 0.001222,
+        "removal_control": 0.001222
+      },
+      "edges_removed": {
+        "durable_removal": 15,
+        "removal_control": 15
+      },
+      "held_cell": "p0q0",
+      "late_causal_delta": {
+        "durable_removal": 0.001434,
+        "removal_control": 0.0
+      },
+      "log_loss": {
+        "durable_removal": {
+          "cycle_110": 0.402779,
+          "cycle_200": 0.402886
+        },
+        "no_removal": {
+          "cycle_110": 0.401557,
+          "cycle_200": 0.401452
+        },
+        "removal_control": {
+          "cycle_110": 0.402779,
+          "cycle_200": 0.401452
+        }
+      },
+      "primary_difference": 0.001434,
+      "seed": 20500101,
+      "target_cell": "p0q0",
+      "target_outgoing": {
+        "durable_removal": {
+          "before": 15,
+          "final": 0
+        },
+        "no_removal": {
+          "before": 15,
+          "final": 15
+        },
+        "removal_control": {
+          "before": 15,
+          "final": 15
+        }
+      },
+      "target_tag": "amber",
+      "tombstone_rows": {
+        "durable_removal": {
+          "final": 15,
+          "post_removal": 15
+        },
+        "no_removal": {
+          "final": 0,
+          "post_removal": 0
+        },
+        "removal_control": {
+          "final": 0,
+          "post_removal": 0
+        }
+      },
+      "world_digest": "56f1712eb4be2fab3e38cb4422acfcab0acca3b9a416bb39ec7ffb0468baed22"
+    },
+    {
+      "arms": {
+        "durable_removal": {
+          "arm": "durable_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.107255,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.440477,
+            "n": 399,
+            "tuning_log_loss": 0.311706
+          },
+          "database": "/tmp/organica_oxcjzo6u/causal_regen_durable_removal_7294.db",
+          "durable": true,
+          "edge_counts": {
+            "before": 15,
+            "final": 0,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "fern",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 32483,
+            "observe_env": 1482
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 0,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.107255,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.440477,
+              "n": 399,
+              "tuning_log_loss": 0.311706
+            },
+            "margin_baseline_minus_organica": 0.033453,
+            "organica": {
+              "brier": 0.11352,
+              "log_loss": 0.407024,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.107255,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.440477,
+              "n": 399,
+              "tuning_log_loss": 0.311706
+            },
+            "margin_baseline_minus_organica": 0.034521,
+            "organica": {
+              "brier": 0.113444,
+              "log_loss": 0.405956,
+              "n": 399
+            }
+          }
+        },
+        "no_removal": {
+          "arm": "no_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.107255,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.440477,
+            "n": 399,
+            "tuning_log_loss": 0.311706
+          },
+          "database": "/tmp/organica_ysi47seh/causal_regen_no_removal_7294.db",
+          "durable": null,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 15
+          },
+          "edges_removed": 0,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": null,
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 33687,
+            "observe_env": 1482
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 15,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.107255,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.440477,
+              "n": 399,
+              "tuning_log_loss": 0.311706
+            },
+            "margin_baseline_minus_organica": 0.035017,
+            "organica": {
+              "brier": 0.113397,
+              "log_loss": 0.40546,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.107255,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.440477,
+              "n": 399,
+              "tuning_log_loss": 0.311706
+            },
+            "margin_baseline_minus_organica": 0.03629,
+            "organica": {
+              "brier": 0.113306,
+              "log_loss": 0.404187,
+              "n": 399
+            }
+          }
+        },
+        "removal_control": {
+          "arm": "removal_control",
+          "bigram_baseline_transfer": {
+            "brier": 0.107255,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.440477,
+            "n": 399,
+            "tuning_log_loss": 0.311706
+          },
+          "database": "/tmp/organica_1tq6294x/causal_regen_removal_control_7294.db",
+          "durable": false,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "fern",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 30982,
+            "observe_env": 1482
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 4,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 4,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 7,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 10,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 12,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 12,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 12,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.107255,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.440477,
+              "n": 399,
+              "tuning_log_loss": 0.311706
+            },
+            "margin_baseline_minus_organica": 0.033453,
+            "organica": {
+              "brier": 0.11352,
+              "log_loss": 0.407024,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.107255,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.440477,
+              "n": 399,
+              "tuning_log_loss": 0.311706
+            },
+            "margin_baseline_minus_organica": 0.03629,
+            "organica": {
+              "brier": 0.113306,
+              "log_loss": 0.404187,
+              "n": 399
+            }
+          }
+        }
+      },
+      "early_causal_delta": {
+        "durable_removal": 0.001564,
+        "removal_control": 0.001564
+      },
+      "edges_removed": {
+        "durable_removal": 15,
+        "removal_control": 15
+      },
+      "held_cell": "p1q0",
+      "late_causal_delta": {
+        "durable_removal": 0.001769,
+        "removal_control": 0.0
+      },
+      "log_loss": {
+        "durable_removal": {
+          "cycle_110": 0.407024,
+          "cycle_200": 0.405956
+        },
+        "no_removal": {
+          "cycle_110": 0.40546,
+          "cycle_200": 0.404187
+        },
+        "removal_control": {
+          "cycle_110": 0.407024,
+          "cycle_200": 0.404187
+        }
+      },
+      "primary_difference": 0.001769,
+      "seed": 20500102,
+      "target_cell": "p1q0",
+      "target_outgoing": {
+        "durable_removal": {
+          "before": 15,
+          "final": 0
+        },
+        "no_removal": {
+          "before": 15,
+          "final": 15
+        },
+        "removal_control": {
+          "before": 15,
+          "final": 15
+        }
+      },
+      "target_tag": "fern",
+      "tombstone_rows": {
+        "durable_removal": {
+          "final": 15,
+          "post_removal": 15
+        },
+        "no_removal": {
+          "final": 0,
+          "post_removal": 0
+        },
+        "removal_control": {
+          "final": 0,
+          "post_removal": 0
+        }
+      },
+      "world_digest": "06e57f9bab75276de4954b2cd5c2e79fec90249eb4ba83adb204fae9ebb8abef"
+    },
+    {
+      "arms": {
+        "durable_removal": {
+          "arm": "durable_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.105938,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.419821,
+            "n": 399,
+            "tuning_log_loss": 0.317442
+          },
+          "database": "/tmp/organica_5t9zjb70/causal_regen_durable_removal_7295.db",
+          "durable": true,
+          "edge_counts": {
+            "before": 15,
+            "final": 0,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "amber",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 32270,
+            "observe_env": 1485
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 0,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105938,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.419821,
+              "n": 399,
+              "tuning_log_loss": 0.317442
+            },
+            "margin_baseline_minus_organica": 0.015344,
+            "organica": {
+              "brier": 0.113283,
+              "log_loss": 0.404477,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105938,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.419821,
+              "n": 399,
+              "tuning_log_loss": 0.317442
+            },
+            "margin_baseline_minus_organica": 0.016397,
+            "organica": {
+              "brier": 0.11318,
+              "log_loss": 0.403424,
+              "n": 399
+            }
+          }
+        },
+        "no_removal": {
+          "arm": "no_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.105938,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.419821,
+            "n": 399,
+            "tuning_log_loss": 0.317442
+          },
+          "database": "/tmp/organica_fv5bxj26/causal_regen_no_removal_7295.db",
+          "durable": null,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 15
+          },
+          "edges_removed": 0,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": null,
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 32398,
+            "observe_env": 1485
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 15,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105938,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.419821,
+              "n": 399,
+              "tuning_log_loss": 0.317442
+            },
+            "margin_baseline_minus_organica": 0.016721,
+            "organica": {
+              "brier": 0.113176,
+              "log_loss": 0.4031,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105938,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.419821,
+              "n": 399,
+              "tuning_log_loss": 0.317442
+            },
+            "margin_baseline_minus_organica": 0.01808,
+            "organica": {
+              "brier": 0.113043,
+              "log_loss": 0.401741,
+              "n": 399
+            }
+          }
+        },
+        "removal_control": {
+          "arm": "removal_control",
+          "bigram_baseline_transfer": {
+            "brier": 0.105938,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.419821,
+            "n": 399,
+            "tuning_log_loss": 0.317442
+          },
+          "database": "/tmp/organica_bb9vs5a_/causal_regen_removal_control_7295.db",
+          "durable": false,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "amber",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 29087,
+            "observe_env": 1485
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 7,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 7,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 11,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 13,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 13,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 13,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105938,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.419821,
+              "n": 399,
+              "tuning_log_loss": 0.317442
+            },
+            "margin_baseline_minus_organica": 0.015344,
+            "organica": {
+              "brier": 0.113283,
+              "log_loss": 0.404477,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105938,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.419821,
+              "n": 399,
+              "tuning_log_loss": 0.317442
+            },
+            "margin_baseline_minus_organica": 0.01808,
+            "organica": {
+              "brier": 0.113043,
+              "log_loss": 0.401741,
+              "n": 399
+            }
+          }
+        }
+      },
+      "early_causal_delta": {
+        "durable_removal": 0.001377,
+        "removal_control": 0.001377
+      },
+      "edges_removed": {
+        "durable_removal": 15,
+        "removal_control": 15
+      },
+      "held_cell": "p0q0",
+      "late_causal_delta": {
+        "durable_removal": 0.001683,
+        "removal_control": 0.0
+      },
+      "log_loss": {
+        "durable_removal": {
+          "cycle_110": 0.404477,
+          "cycle_200": 0.403424
+        },
+        "no_removal": {
+          "cycle_110": 0.4031,
+          "cycle_200": 0.401741
+        },
+        "removal_control": {
+          "cycle_110": 0.404477,
+          "cycle_200": 0.401741
+        }
+      },
+      "primary_difference": 0.001683,
+      "seed": 20500103,
+      "target_cell": "p0q0",
+      "target_outgoing": {
+        "durable_removal": {
+          "before": 15,
+          "final": 0
+        },
+        "no_removal": {
+          "before": 15,
+          "final": 15
+        },
+        "removal_control": {
+          "before": 15,
+          "final": 15
+        }
+      },
+      "target_tag": "amber",
+      "tombstone_rows": {
+        "durable_removal": {
+          "final": 15,
+          "post_removal": 15
+        },
+        "no_removal": {
+          "final": 0,
+          "post_removal": 0
+        },
+        "removal_control": {
+          "final": 0,
+          "post_removal": 0
+        }
+      },
+      "world_digest": "8207777933dcec660b6729c99952b485858734131b5429aabc38f2dbf3da87a8"
+    },
+    {
+      "arms": {
+        "durable_removal": {
+          "arm": "durable_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.10482,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.409451,
+            "n": 399,
+            "tuning_log_loss": 0.31192
+          },
+          "database": "/tmp/organica_3jv8wkp_/causal_regen_durable_removal_7296.db",
+          "durable": true,
+          "edge_counts": {
+            "before": 15,
+            "final": 0,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "birch",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 34667,
+            "observe_env": 1472
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 0,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.10482,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.409451,
+              "n": 399,
+              "tuning_log_loss": 0.31192
+            },
+            "margin_baseline_minus_organica": 0.007469,
+            "organica": {
+              "brier": 0.113017,
+              "log_loss": 0.401982,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.10482,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.409451,
+              "n": 399,
+              "tuning_log_loss": 0.31192
+            },
+            "margin_baseline_minus_organica": 0.007573,
+            "organica": {
+              "brier": 0.113031,
+              "log_loss": 0.401878,
+              "n": 399
+            }
+          }
+        },
+        "no_removal": {
+          "arm": "no_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.10482,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.409451,
+            "n": 399,
+            "tuning_log_loss": 0.31192
+          },
+          "database": "/tmp/organica_1tvci2pq/causal_regen_no_removal_7296.db",
+          "durable": null,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 15
+          },
+          "edges_removed": 0,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": null,
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 36207,
+            "observe_env": 1472
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 15,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.10482,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.409451,
+              "n": 399,
+              "tuning_log_loss": 0.31192
+            },
+            "margin_baseline_minus_organica": 0.008709,
+            "organica": {
+              "brier": 0.112919,
+              "log_loss": 0.400742,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.10482,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.409451,
+              "n": 399,
+              "tuning_log_loss": 0.31192
+            },
+            "margin_baseline_minus_organica": 0.009109,
+            "organica": {
+              "brier": 0.112904,
+              "log_loss": 0.400342,
+              "n": 399
+            }
+          }
+        },
+        "removal_control": {
+          "arm": "removal_control",
+          "bigram_baseline_transfer": {
+            "brier": 0.10482,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.409451,
+            "n": 399,
+            "tuning_log_loss": 0.31192
+          },
+          "database": "/tmp/organica_lwm6giw6/causal_regen_removal_control_7296.db",
+          "durable": false,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "birch",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 32212,
+            "observe_env": 1472
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 9,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 12,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 12,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.10482,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.409451,
+              "n": 399,
+              "tuning_log_loss": 0.31192
+            },
+            "margin_baseline_minus_organica": 0.007469,
+            "organica": {
+              "brier": 0.113017,
+              "log_loss": 0.401982,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.10482,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.409451,
+              "n": 399,
+              "tuning_log_loss": 0.31192
+            },
+            "margin_baseline_minus_organica": 0.009109,
+            "organica": {
+              "brier": 0.112904,
+              "log_loss": 0.400342,
+              "n": 399
+            }
+          }
+        }
+      },
+      "early_causal_delta": {
+        "durable_removal": 0.00124,
+        "removal_control": 0.00124
+      },
+      "edges_removed": {
+        "durable_removal": 15,
+        "removal_control": 15
+      },
+      "held_cell": "p1q0",
+      "late_causal_delta": {
+        "durable_removal": 0.001536,
+        "removal_control": 0.0
+      },
+      "log_loss": {
+        "durable_removal": {
+          "cycle_110": 0.401982,
+          "cycle_200": 0.401878
+        },
+        "no_removal": {
+          "cycle_110": 0.400742,
+          "cycle_200": 0.400342
+        },
+        "removal_control": {
+          "cycle_110": 0.401982,
+          "cycle_200": 0.400342
+        }
+      },
+      "primary_difference": 0.001536,
+      "seed": 20500104,
+      "target_cell": "p1q0",
+      "target_outgoing": {
+        "durable_removal": {
+          "before": 15,
+          "final": 0
+        },
+        "no_removal": {
+          "before": 15,
+          "final": 15
+        },
+        "removal_control": {
+          "before": 15,
+          "final": 15
+        }
+      },
+      "target_tag": "birch",
+      "tombstone_rows": {
+        "durable_removal": {
+          "final": 15,
+          "post_removal": 15
+        },
+        "no_removal": {
+          "final": 0,
+          "post_removal": 0
+        },
+        "removal_control": {
+          "final": 0,
+          "post_removal": 0
+        }
+      },
+      "world_digest": "1be31053551ffae92ed7bf40ab1a078ec8c46c67fe70099028c865e52b8ce83f"
+    },
+    {
+      "arms": {
+        "durable_removal": {
+          "arm": "durable_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.105802,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.420289,
+            "n": 399,
+            "tuning_log_loss": 0.325232
+          },
+          "database": "/tmp/organica_u2l9resx/causal_regen_durable_removal_7297.db",
+          "durable": true,
+          "edge_counts": {
+            "before": 15,
+            "final": 0,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "birch",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 34810,
+            "observe_env": 1462
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 0,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 0,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 15,
+            "post_removal": 15
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105802,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.420289,
+              "n": 399,
+              "tuning_log_loss": 0.325232
+            },
+            "margin_baseline_minus_organica": 0.015548,
+            "organica": {
+              "brier": 0.113301,
+              "log_loss": 0.404741,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105802,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.420289,
+              "n": 399,
+              "tuning_log_loss": 0.325232
+            },
+            "margin_baseline_minus_organica": 0.015579,
+            "organica": {
+              "brier": 0.113318,
+              "log_loss": 0.40471,
+              "n": 399
+            }
+          }
+        },
+        "no_removal": {
+          "arm": "no_removal",
+          "bigram_baseline_transfer": {
+            "brier": 0.105802,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.420289,
+            "n": 399,
+            "tuning_log_loss": 0.325232
+          },
+          "database": "/tmp/organica_f4qbbz6n/causal_regen_no_removal_7297.db",
+          "durable": null,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 15
+          },
+          "edges_removed": 0,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": null,
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 36091,
+            "observe_env": 1462
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 15,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105802,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.420289,
+              "n": 399,
+              "tuning_log_loss": 0.325232
+            },
+            "margin_baseline_minus_organica": 0.016598,
+            "organica": {
+              "brier": 0.113217,
+              "log_loss": 0.403691,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105802,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.420289,
+              "n": 399,
+              "tuning_log_loss": 0.325232
+            },
+            "margin_baseline_minus_organica": 0.01701,
+            "organica": {
+              "brier": 0.1132,
+              "log_loss": 0.403279,
+              "n": 399
+            }
+          }
+        },
+        "removal_control": {
+          "arm": "removal_control",
+          "bigram_baseline_transfer": {
+            "brier": 0.105802,
+            "config": {
+              "alpha": 0.1,
+              "half_life": null,
+              "window": 400
+            },
+            "family": "bigram",
+            "log_loss": 0.420289,
+            "n": 399,
+            "tuning_log_loss": 0.325232
+          },
+          "database": "/tmp/organica_jndtoz0p/causal_regen_removal_control_7297.db",
+          "durable": false,
+          "edge_counts": {
+            "before": 15,
+            "final": 15,
+            "post_removal": 0
+          },
+          "edges_removed": 15,
+          "endpoint": "late_transfer_split_log_loss_difference_cycle_200",
+          "memory_class": "organica.memory.MemoryService",
+          "ok": true,
+          "primary_cycle": 200,
+          "remove_tag": "birch",
+          "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; in durable_removal the tombstone table also holds the removed pair keys",
+          "rows": {
+            "events_total": 32910,
+            "observe_env": 1462
+          },
+          "sleep_class": "organica.sleep.SleepService",
+          "target_outgoing_after_each_sleep_cycle": [
+            {
+              "count": 5,
+              "sleep_cycle": 111
+            },
+            {
+              "count": 8,
+              "sleep_cycle": 112
+            },
+            {
+              "count": 9,
+              "sleep_cycle": 113
+            },
+            {
+              "count": 12,
+              "sleep_cycle": 114
+            },
+            {
+              "count": 12,
+              "sleep_cycle": 115
+            },
+            {
+              "count": 13,
+              "sleep_cycle": 116
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 117
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 118
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 119
+            },
+            {
+              "count": 14,
+              "sleep_cycle": 120
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 121
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 122
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 123
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 124
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 125
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 126
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 127
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 128
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 129
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 130
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 131
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 132
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 133
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 134
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 135
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 136
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 137
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 138
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 139
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 140
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 141
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 142
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 143
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 144
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 145
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 146
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 147
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 148
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 149
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 150
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 151
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 152
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 153
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 154
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 155
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 156
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 157
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 158
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 159
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 160
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 161
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 162
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 163
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 164
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 165
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 166
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 167
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 168
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 169
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 170
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 171
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 172
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 173
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 174
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 175
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 176
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 177
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 178
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 179
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 180
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 181
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 182
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 183
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 184
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 185
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 186
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 187
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 188
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 189
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 190
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 191
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 192
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 193
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 194
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 195
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 196
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 197
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 198
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 199
+            },
+            {
+              "count": 15,
+              "sleep_cycle": 200
+            }
+          ],
+          "tombstone_rows": {
+            "final": 0,
+            "post_removal": 0
+          },
+          "transfer_cycle_110": {
+            "baseline": {
+              "brier": 0.105802,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.420289,
+              "n": 399,
+              "tuning_log_loss": 0.325232
+            },
+            "margin_baseline_minus_organica": 0.015548,
+            "organica": {
+              "brier": 0.113301,
+              "log_loss": 0.404741,
+              "n": 399
+            }
+          },
+          "transfer_cycle_200": {
+            "baseline": {
+              "brier": 0.105802,
+              "config": {
+                "alpha": 0.1,
+                "half_life": null,
+                "window": 400
+              },
+              "family": "bigram",
+              "log_loss": 0.420289,
+              "n": 399,
+              "tuning_log_loss": 0.325232
+            },
+            "margin_baseline_minus_organica": 0.01701,
+            "organica": {
+              "brier": 0.1132,
+              "log_loss": 0.403279,
+              "n": 399
+            }
+          }
+        }
+      },
+      "early_causal_delta": {
+        "durable_removal": 0.00105,
+        "removal_control": 0.00105
+      },
+      "edges_removed": {
+        "durable_removal": 15,
+        "removal_control": 15
+      },
+      "held_cell": "p0q0",
+      "late_causal_delta": {
+        "durable_removal": 0.001431,
+        "removal_control": 0.0
+      },
+      "log_loss": {
+        "durable_removal": {
+          "cycle_110": 0.404741,
+          "cycle_200": 0.40471
+        },
+        "no_removal": {
+          "cycle_110": 0.403691,
+          "cycle_200": 0.403279
+        },
+        "removal_control": {
+          "cycle_110": 0.404741,
+          "cycle_200": 0.403279
+        }
+      },
+      "primary_difference": 0.001431,
+      "seed": 20500105,
+      "target_cell": "p0q0",
+      "target_outgoing": {
+        "durable_removal": {
+          "before": 15,
+          "final": 0
+        },
+        "no_removal": {
+          "before": 15,
+          "final": 15
+        },
+        "removal_control": {
+          "before": 15,
+          "final": 15
+        }
+      },
+      "target_tag": "birch",
+      "tombstone_rows": {
+        "durable_removal": {
+          "final": 15,
+          "post_removal": 15
+        },
+        "no_removal": {
+          "final": 0,
+          "post_removal": 0
+        },
+        "removal_control": {
+          "final": 0,
+          "post_removal": 0
+        }
+      },
+      "world_digest": "4c8f025e27346c57468d7ea5747ca8ed1a9e71839f24578c9a273593db422394"
+    }
+  ],
+  "seeds": [
+    20500101,
+    20500102,
+    20500103,
+    20500104,
+    20500105
+  ],
+  "status": "RUN",
+  "transfer_split": [
+    150,
+    200
+  ]
+}

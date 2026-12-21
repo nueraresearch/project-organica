@@ -1,0 +1,504 @@
+{
+  "arm": "no_removal_normal",
+  "arm_result": {
+    "arm": "no_removal_normal",
+    "bigram_baseline_transfer": {
+      "brier": 0.105396,
+      "config": {
+        "alpha": 0.1,
+        "half_life": null,
+        "window": 400
+      },
+      "family": "bigram",
+      "log_loss": 0.418754,
+      "n": 399,
+      "tuning_log_loss": 0.318741
+    },
+    "database": "/tmp/organica_eg07c0m9/causal_regen_source_no_removal_normal_3421.db",
+    "durable": null,
+    "edge_counts": {
+      "before": 15,
+      "final": 15,
+      "post_removal": 15
+    },
+    "edges_removed": 0,
+    "endpoint": "late_transfer_split_log_loss_difference_in_differences_cycle_200",
+    "masked_continuation": false,
+    "masking": {
+      "continuation_held_flip_p_events": 113,
+      "ingested_held_flip_p_events": 113,
+      "masked_continuation": false,
+      "skipped_held_flip_p_events": 0,
+      "trainable_held_flip_p_events": 113
+    },
+    "memory_class": "organica.memory.MemoryService",
+    "ok": true,
+    "primary_cycle": 200,
+    "remove_tag": null,
+    "residual_state": "only the target tag's outgoing temporal rows are deleted; co-occurrence counts, tag-frequency counts and event rows remain; no tombstones are written in any arm",
+    "rows": {
+      "events_total": 33463,
+      "formation_observe_env": 760,
+      "observe_env": 1480
+    },
+    "sleep_class": "organica.sleep.SleepService",
+    "target_outgoing_after_each_sleep_cycle": [
+      {
+        "count": 15,
+        "sleep_cycle": 111
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 112
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 113
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 114
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 115
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 116
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 117
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 118
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 119
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 120
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 121
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 122
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 123
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 124
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 125
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 126
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 127
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 128
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 129
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 130
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 131
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 132
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 133
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 134
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 135
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 136
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 137
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 138
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 139
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 140
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 141
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 142
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 143
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 144
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 145
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 146
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 147
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 148
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 149
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 150
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 151
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 152
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 153
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 154
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 155
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 156
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 157
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 158
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 159
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 160
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 161
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 162
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 163
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 164
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 165
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 166
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 167
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 168
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 169
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 170
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 171
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 172
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 173
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 174
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 175
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 176
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 177
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 178
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 179
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 180
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 181
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 182
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 183
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 184
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 185
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 186
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 187
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 188
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 189
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 190
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 191
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 192
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 193
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 194
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 195
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 196
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 197
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 198
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 199
+      },
+      {
+        "count": 15,
+        "sleep_cycle": 200
+      }
+    ],
+    "target_outgoing_by_destination": {
+      "all_other_tags": {
+        "cycle_110_before_removal": 11,
+        "cycle_110_post_removal": 11,
+        "cycle_200": 11
+      },
+      "held_flip_p": {
+        "cycle_110_before_removal": 4,
+        "cycle_110_post_removal": 4,
+        "cycle_200": 4
+      }
+    },
+    "tombstone_rows": {
+      "final": 0,
+      "post_removal": 0
+    },
+    "transfer_cycle_110": {
+      "baseline": {
+        "brier": 0.105396,
+        "config": {
+          "alpha": 0.1,
+          "half_life": null,
+          "window": 400
+        },
+        "family": "bigram",
+        "log_loss": 0.418754,
+        "n": 399,
+        "tuning_log_loss": 0.318741
+      },
+      "margin_baseline_minus_organica": 0.013441,
+      "organica": {
+        "brier": 0.113331,
+        "log_loss": 0.405313,
+        "n": 399
+      }
+    },
+    "transfer_cycle_200": {
+      "baseline": {
+        "brier": 0.105396,
+        "config": {
+          "alpha": 0.1,
+          "half_life": null,
+          "window": 400
+        },
+        "family": "bigram",
+        "log_loss": 0.418754,
+        "n": 399,
+        "tuning_log_loss": 0.318741
+      },
+      "margin_baseline_minus_organica": 0.01626,
+      "organica": {
+        "brier": 0.113116,
+        "log_loss": 0.402494,
+        "n": 399
+      }
+    }
+  },
+  "cycles": 200,
+  "engine_commit": "f6f435df515f550873c9ac9dac38bac66bf4dcce",
+  "engine_sha256": "430db60b2d82a13f98fe3cf5648638e30aa394a70991c19b927d7f00cf0131c8",
+  "engine_version": "0.18.0",
+  "harness_sha256": "c75814f4133e78ed8256349868c1f478df0290ec963b55c8fac07e4b05d120dc",
+  "held_cell": "p1q0",
+  "held_cell_flip_p": "p0q0",
+  "held_flip_tags": [
+    "maple",
+    "olive",
+    "umber",
+    "willow"
+  ],
+  "kind": "causal_sufficiency_regeneration_source_primary_cell",
+  "prereg_sha256": "e4abe043bdb1f9f8572e90c19cb589fccc314a10808484e08d3b21836d5d3d75",
+  "process_id": 3421,
+  "replicate": false,
+  "run_id": "0fd80548b08247d887481c32351010ef",
+  "runner": "benchmarks.causal_sufficiency_regeneration_source",
+  "seed": 20510005,
+  "target_cell": "p1q0",
+  "target_tag": "crimson",
+  "vocabulary_sha256": "5d912496189ed22953f5248a80985306121fbbbd6647a3c66fc3d53d417af810",
+  "vocabulary_size": 16,
+  "world_config": {
+    "cycles": 200,
+    "events_per_cycle": 8,
+    "held_cell_index": 2,
+    "law_r0": {
+      "flip_p": 0.65,
+      "flip_q": 0.35
+    },
+    "law_r1": {
+      "flip_p": 0.35,
+      "flip_q": 0.65
+    },
+    "regime_cycles": 200,
+    "seed": 20510005
+  },
+  "world_digest": "0e3054972fd0a71a0109a311c4a4348e0e5a7e012786fa30fe110f2a6658b8b0"
+}

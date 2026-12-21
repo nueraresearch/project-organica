@@ -49,4 +49,8 @@ both deltas.
 
 A subject-side intervention removes the structure from the organism's state
 and reruns the world.  That is a separate experiment and needs its own
-pre-registration.
+pre-registration.  That pre-registration is now written:
+`docs/CAUSAL-SUFFICIENCY-SUBJECT-SIDE-PREREGISTRATION.md`.  It fixes the
+arms, target and sham selection, seeds, metric, gates, decision rule and
+time-course classification.  No cell has run; a dated grant and a built
+harness are required before the first cell.
