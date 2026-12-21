@@ -30,7 +30,7 @@ These three completed blocks form the current causal-sufficiency chain on the sh
 | **Durable-removal regeneration** | Is store-time re-creation necessary for the removed structure to return? | Label `RECREATION_REQUIRED`; class `PERSISTS` | cycle-200 difference mean `0.001571`, 95% bootstrap `[0.001453, 0.001688]`, floor `1e-6`; tombstoned target rows stayed `0` through cycles 111–200 while the control returned to `15` | [`CAUSAL-SUFFICIENCY-REGENERATION.md`](CAUSAL-SUFFICIENCY-REGENERATION.md), [`causal_sufficiency_regeneration.json`](causal_sufficiency_regeneration.json) |
 | **Regeneration source** | Does re-creation need new presentations of the held-cell to flip-P transitions during continuation? | Label `NEW_EVIDENCE_REQUIRED`; class `MASKING_INCREASES_EFFECT` | difference-in-differences values `[0.001750, 0.001454, 0.001321, 0.001274, 0.001943]`, mean `0.001548`, 95% bootstrap `[0.001329, 0.001780]`, floor `1e-6`; normal cycle-200 removal effect `0.0` in every seed; masked arms still returned to `14`–`15` target rows | [`CAUSAL-SUFFICIENCY-REGENERATION-SOURCE.md`](CAUSAL-SUFFICIENCY-REGENERATION-SOURCE.md), [`causal_sufficiency_regeneration_source.json`](causal_sufficiency_regeneration_source.json) |
 
-**Next mechanism question, proposed only:** [`docs/CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md`](CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md). It asks whether one new presentation of the held-cell to flip-P transition restores predictive regeneration, or whether repeated presentations are needed. It is **not approved, not frozen and not run**.
+**Next mechanism question, proposed only:** [`docs/CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md`](CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md). It asks whether the first new presentation of the held-cell to flip-P transition alone restores predictive regeneration, or whether later matching presentations are needed. The first-only versus full contrast does not separate exposure amount from early-event decay. The [design audit](CAUSAL-SUFFICIENCY-REGENERATION-DOSE-DESIGN-AUDIT-2026-12-21.md) corrected the proposal before approval. It is **not approved, not frozen and not run**.
 
 ## 4. What the current evidence supports, and what it does not
 
@@ -48,7 +48,7 @@ The new mechanism results are repository artifacts and a next pre-registration p
 
 ## 5. Integrity and reproducibility
 
-- **Engine:** `0.18.0`, commit `f6f435df515f550873c9ac9dac38bac66bf4dcce`, engine SHA-256 `430db60b2d82a13f98fe3cf5648638e30aa394a70991c19b927d7f00cf0131c8`.
+- **Engine:** `0.18.0`, engine SHA-256 `430db60b2d82a13f98fe3cf5648638e30aa394a70991c19b927d7f00cf0131c8`. The `0.18.0` engine bytes and pin landed in commit `8842ae136231a9fad5931050594f9bb4012aca9e` (unreleased; no `v0.18.0` tag). The pin's `head_at_pin` field and the artifact `engine_commit` field read `f6f435df515f550873c9ac9dac38bac66bf4dcce`, the parent commit at which the pin was computed before the `0.18.0` files were committed. That field is pin-head provenance, not the commit that contains the `0.18.0` bytes.
 - **Frozen regeneration-source proposal:** SHA-256 `e4abe043bdb1f9f8572e90c19cb589fccc314a10808484e08d3b21836d5d3d75`; **frozen harness:** `benchmarks/causal_sufficiency_regeneration_source.py`, SHA-256 `c75814f4133e78ed8256349868c1f478df0290ec963b55c8fac07e4b05d120dc`.
 - **Frozen regeneration pre-registration:** SHA-256 `cd120138ff0d4b9709a4f6b78e205b4672be3fc6d5dec6f973ff40cb47797f66`; **frozen harness:** `benchmarks/causal_sufficiency_regeneration.py`, SHA-256 `b3f385db818119245070f5df5c14d8d2bc3f394bea17a0ca53a0eb8fc621769e`.
 - **Artifacts:** every part records its pre-registration hash, its harness hash, its engine stamp and its process identifier; the result artifact records the same provenance and the canonical runner label.
@@ -67,7 +67,7 @@ python -m benchmarks.engine_stamp --check
 - **Theory and framing:** [`papers/00_intelligence_through_structural_descent.md`](../papers/00_intelligence_through_structural_descent.md), [`docs/DESIGN_LAWS.md`](DESIGN_LAWS.md), [`docs/V1-SYNTHESIS.md`](V1-SYNTHESIS.md).
 - **Empirical manuscripts and publication map:** [`papers/README.md`](../papers/README.md), Papers 01, 02 and 07.
 - **Current mechanism pages:** [`CAUSAL-SUFFICIENCY-SUBJECT-SIDE-V2.md`](CAUSAL-SUFFICIENCY-SUBJECT-SIDE-V2.md), [`CAUSAL-SUFFICIENCY-REGENERATION.md`](CAUSAL-SUFFICIENCY-REGENERATION.md), [`CAUSAL-SUFFICIENCY-REGENERATION-SOURCE.md`](CAUSAL-SUFFICIENCY-REGENERATION-SOURCE.md).
-- **Next proposal:** [`CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md`](CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md).
+- **Next proposal:** [`CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md`](CAUSAL-SUFFICIENCY-REGENERATION-DOSE-PREREGISTRATION-2026-12-21.md); **design audit:** [`CAUSAL-SUFFICIENCY-REGENERATION-DOSE-DESIGN-AUDIT-2026-12-21.md`](CAUSAL-SUFFICIENCY-REGENERATION-DOSE-DESIGN-AUDIT-2026-12-21.md).
 - **Operating record:** [`docs/USER-MANUAL.md`](USER-MANUAL.md), including the dated decisions and revision log.
 - **Frozen engine and provenance:** [`docs/V1-FREEZE.md`](V1-FREEZE.md), [`docs/engine_pin.json`](engine_pin.json), [`docs/FACTS-SHEET.md`](FACTS-SHEET.md).
 
